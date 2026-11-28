@@ -170,7 +170,7 @@ export function AboutSection() {
               ))}
             </div>
 
-            <div className="flex justify-center md:justify-start pt-1">
+            <div className="flex justify-center lg:justify-start pt-1">
               <a
                 href={siteConfig.about.bookletHref}
                 target="_blank"
@@ -209,9 +209,9 @@ export function AboutSection() {
           <div className="lg:col-span-6 relative z-30 pt-6 lg:pt-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-[60] -top-4 -left-4 sm:-top-6 sm:-left-6 lg:-top-12 lg:-left-20 w-[120px] sm:w-[165px] lg:w-[205px] xl:w-[250px]"
+              className="pointer-events-none absolute z-[60] -top-5 -left-4 sm:-top-6 sm:-left-6 lg:-top-14 lg:-left-20 w-[115px] sm:w-[155px] lg:w-[205px] xl:w-[235px]"
               style={{
-                transform: `translate3d(0, ${-parallaxOffset * 0.5}px, 0) rotate(12deg)`,
+                transform: `translate3d(0, ${-parallaxOffset * 0.2}px, 0) rotate(12deg)`,
               }}
             >
               <Image
@@ -225,9 +225,9 @@ export function AboutSection() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-[60] -top-4 -right-3 sm:-top-6 sm:-right-5 lg:-top-10 lg:-right-12 xl:-right-16 w-[115px] sm:w-[155px] lg:w-[185px] xl:w-[225px] opacity-90"
+              className="pointer-events-none absolute z-[60] -top-5 -right-3 sm:-top-6 sm:-right-5 lg:-top-12 lg:-right-12 xl:-right-16 w-[110px] sm:w-[150px] lg:w-[180px] xl:w-[215px] opacity-90"
               style={{
-                transform: `translate3d(0, ${parallaxOffset * 0.45}px, 0) rotate(-14deg)`,
+                transform: `translate3d(0, ${parallaxOffset * 0.2}px, 0) rotate(-14deg)`,
               }}
             >
               <Image
@@ -241,9 +241,9 @@ export function AboutSection() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-[60] -bottom-10 sm:-bottom-12 lg:-bottom-14 left-1/2 -translate-x-1/2 w-[170px] sm:w-[215px] lg:w-[235px] xl:w-[270px] opacity-95"
+              className="pointer-events-none absolute z-[60] -bottom-16 sm:-bottom-18 lg:-bottom-20 left-1/2 -translate-x-1/2 w-[165px] sm:w-[205px] lg:w-[225px] xl:w-[260px] opacity-95"
               style={{
-                transform: `translate3d(0, ${-parallaxOffset * 0.35}px, 0)`,
+                transform: `translate3d(0, ${-parallaxOffset * 0.14}px, 0)`,
               }}
             >
               <Image
@@ -261,9 +261,9 @@ export function AboutSection() {
                   key={stat.label}
                   className={`${
                     stat.featured
-                      ? "col-span-2 min-h-[220px]"
-                      : "col-span-1 min-h-[200px]"
-                  } relative overflow-hidden rounded-3xl bg-[#041A3A]/20 backdrop-blur-[40px] border border-white/5 shadow-sm transition-all duration-500 hover:bg-[#041A3A]/35 hover:border-white/10 group flex flex-col items-center justify-center text-center p-6`}
+                      ? "col-span-2 min-h-[235px] pt-6 pb-16"
+                      : "col-span-1 min-h-[200px] p-6"
+                  } relative overflow-hidden rounded-3xl bg-[#041A3A]/20 backdrop-blur-[40px] border border-white/5 shadow-sm transition-all duration-500 hover:bg-[#041A3A]/35 hover:border-white/10 group flex flex-col items-center justify-center text-center px-6`}
                 >
                   <PixelCanvas
                     colors="#1A6FD4,#5BB8FF,#0A3878"
@@ -340,7 +340,7 @@ export function AboutSection() {
             <div className="relative rounded-[2rem] bg-[#010814]/90 p-3 md:p-5 border border-white/5">
               <div
                 ref={playerContainerRef}
-                className="group/player relative aspect-video w-full overflow-hidden rounded-[1.25rem] bg-[#141926] border border-white/10 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]"
+                className="group/player relative aspect-video w-full overflow-hidden rounded-[1.25rem] bg-black border border-white/10 shadow-[inset_0_2px_10px_rgba(0,0,0,0.5)]"
               >
                 <iframe
                   ref={iframeRef}

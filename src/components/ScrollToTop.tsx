@@ -15,8 +15,11 @@ export function ScrollToTop() {
         document.documentElement.scrollHeight - window.innerHeight;
       const ratio =
         docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      const nearFooter =
+        scrollTop + window.innerHeight >=
+        document.documentElement.scrollHeight - 240;
       setProgress(ratio);
-      setVisible(scrollTop > 300);
+      setVisible(scrollTop > 300 && !nearFooter);
     };
 
     handleScroll();

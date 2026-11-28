@@ -149,7 +149,7 @@ export function FooterSection() {
 
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none w-[520px] h-[610px] md:w-[560px] md:h-[660px] z-[3]"
+        className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none w-[520px] h-[610px] md:w-[560px] md:h-[660px] z-[3] opacity-75 md:opacity-100"
       >
         <Image
           src={siteConfig.footer.statueSrc}

@@ -55,8 +55,7 @@ export function PixelCanvas({
 
     let pixels: Pixel[] = [];
     let rafId = 0;
-    let mode: "appear" | "disappear" = "appear";
-    let isHovered = false;
+    let animationMode: "idle" | "appear" | "disappear" = "idle";
     let lastTime = performance.now();
     const frameInterval = 1000 / 60;
 
@@ -86,60 +85,96 @@ export function PixelCanvas({
             x,
             y,
             color,
-            size: Math.random() * maxSize,
-            minSize: 0.4,
+            size: 0,
+            minSize: 0.5,
             maxSize,
-            sizeStep: Math.random() * 0.35 + 0.1,
-            delay: reducedMotion ? 0 : distance * 0.5,
+            sizeStep: Math.random() * 0.4 + 0.15,
+            delay: reducedMotion ? 0 : distance * 0.45,
             counter: 0,
             counterStep: Math.random() * 4 + (width + height) * 0.01,
-            isIdle: false,
-            isReverse: Math.random() > 0.5,
-            isShimmer: true,
+            isIdle: true,
+            isReverse: false,
+            isShimmer: false,
           });
         }
       }
+      ctx.clearRect(0, 0, width, height);
     };
 
     const drawPixel = (p: Pixel) => {
+      if (p.size <= 0) return;
       const offset = Math.floor(2 - p.size * 0.5);
       ctx.fillStyle = p.color;
       ctx.fillRect(p.x + offset, p.y + offset, p.size, p.size);
     };
 
     const step = (now: number) => {
-      rafId = window.requestAnimationFrame(step);
       const elapsed = now - lastTime;
-      if (elapsed < frameInterval) return;
+      if (elapsed < frameInterval) {
+        rafId = window.requestAnimationFrame(step);
+        return;
+      }
       lastTime = now - (elapsed % frameInterval);
 
-      const width = canvas.width;
-      const height = canvas.height;
-      ctx.clearRect(0, 0, width, height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      let allIdle = true;
 
       for (const p of pixels) {
-        if (isHovered || mode === "appear") {
-          const speedFactor = isHovered ? resolvedSpeed * 3 : resolvedSpeed;
-          if (p.size >= p.maxSize) {
-            p.isReverse = true;
-          } else if (p.size <= p.minSize) {
-            p.isReverse = false;
+        if (animationMode === "appear") {
+          p.isIdle = false;
+          if (p.counter <= p.delay) {
+            p.counter += p.counterStep;
+          } else if (p.size >= p.maxSize) {
+            p.isShimmer = true;
           }
-          p.size += p.isReverse ? -speedFactor * 6 : speedFactor * 6;
-          p.size = Math.max(p.minSize, Math.min(p.maxSize, p.size));
+
+          if (p.isShimmer) {
+            if (p.size >= p.maxSize) {
+              p.isReverse = true;
+            } else if (p.size <= p.minSize) {
+              p.isReverse = false;
+            }
+            p.size += p.isReverse ? -resolvedSpeed * 4 : resolvedSpeed * 4;
+          } else if (p.counter > p.delay) {
+            p.size += p.sizeStep;
+          }
+          drawPixel(p);
+          allIdle = false;
+        } else if (animationMode === "disappear") {
+          p.isShimmer = false;
+          p.counter = 0;
+          if (p.size <= 0) {
+            p.size = 0;
+            p.isIdle = true;
+          } else {
+            p.size = Math.max(0, p.size - 0.15);
+            allIdle = false;
+          }
+          drawPixel(p);
         }
-        drawPixel(p);
+      }
+
+      if (allIdle) {
+        animationMode = "idle";
+        rafId = 0;
+        return;
+      }
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const startAnimation = (mode: "appear" | "disappear") => {
+      if (reducedMotion) return;
+      animationMode = mode;
+      if (!rafId) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(step);
       }
     };
 
-    const handleEnter = () => {
-      isHovered = true;
-      mode = "appear";
-    };
-
-    const handleLeave = () => {
-      isHovered = false;
-    };
+    const handleEnter = () => startAnimation("appear");
+    const handleLeave = () => startAnimation("disappear");
 
     buildPixels();
 
@@ -151,16 +186,8 @@ export function PixelCanvas({
     parent.addEventListener("mouseenter", handleEnter);
     parent.addEventListener("mouseleave", handleLeave);
 
-    if (reducedMotion) {
-      for (const p of pixels) {
-        drawPixel(p);
-      }
-    } else {
-      rafId = window.requestAnimationFrame(step);
-    }
-
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       observer.disconnect();
       parent.removeEventListener("mouseenter", handleEnter);
       parent.removeEventListener("mouseleave", handleLeave);

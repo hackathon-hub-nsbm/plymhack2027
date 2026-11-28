@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { type MemoryItem, siteConfig } from "@/data/site";
 
 const MOBILE_INITIAL_INDICES = [5, 6, 7, 0, 1];
@@ -149,59 +150,62 @@ export function MemoriesSection() {
         </div>
       </div>
 
-      {lightboxItem ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.title}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-sm p-4"
-        >
-          <button
-            type="button"
-            aria-label="Close fullscreen preview backdrop"
-            onClick={() => setLightboxItem(null)}
-            className="absolute inset-0 cursor-zoom-out"
-          />
-          <button
-            type="button"
-            aria-label="Close fullscreen memory"
-            onClick={() => setLightboxItem(null)}
-            className="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-white bg-white/5 hover:bg-white/10 p-3 rounded-full backdrop-blur-md transition-all cursor-pointer z-50"
-          >
-            <svg
-              aria-hidden="true"
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+      {lightboxItem && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={lightboxItem.title}
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-sm p-4"
             >
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-          <div className="relative z-20 flex flex-col items-center max-w-5xl w-full pointer-events-none">
-            <Image
-              src={lightboxItem.src}
-              alt={lightboxItem.title}
-              width={1600}
-              height={1067}
-              className="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg shadow-2xl pointer-events-auto"
-            />
-            <div className="mt-4 text-center">
-              <h3 className="text-lg font-bold text-white">
-                {lightboxItem.title}
-              </h3>
-              <p className="text-sm text-white/60 font-light">
-                {lightboxItem.caption}
-              </p>
-            </div>
-          </div>
-        </div>
-      ) : null}
+              <button
+                type="button"
+                aria-label="Close fullscreen preview backdrop"
+                onClick={() => setLightboxItem(null)}
+                className="absolute inset-0 cursor-zoom-out"
+              />
+              <button
+                type="button"
+                aria-label="Close fullscreen memory"
+                onClick={() => setLightboxItem(null)}
+                className="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-white bg-white/5 hover:bg-white/10 p-3 rounded-full backdrop-blur-md transition-all cursor-pointer z-50"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+              <div className="relative z-20 flex flex-col items-center max-w-5xl w-full pointer-events-none">
+                <Image
+                  src={lightboxItem.src}
+                  alt={lightboxItem.title}
+                  width={1600}
+                  height={1067}
+                  className="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg shadow-2xl pointer-events-auto"
+                />
+                <div className="mt-4 text-center">
+                  <h3 className="text-lg font-bold text-white">
+                    {lightboxItem.title}
+                  </h3>
+                  <p className="text-sm text-white/60 font-light">
+                    {lightboxItem.caption}
+                  </p>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </section>
   );
 }

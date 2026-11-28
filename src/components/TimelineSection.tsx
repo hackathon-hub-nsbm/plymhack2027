@@ -21,8 +21,8 @@ const BUBBLES = [
   { left: "94%", size: 9, duration: "9.1s", delay: "3.0s" },
 ];
 
-const MOBILE_MILESTONE_LEFT_VW = [100, 175, 250, 325, 420];
-const MOBILE_BG_LEFT_VW = [74, 149, 224, 299, 370];
+const MOBILE_MILESTONE_LEFT_VW = [95, 180, 265, 350, 445];
+const MOBILE_BG_LEFT_VW = [72, 155, 240, 325, 405];
 
 export function TimelineSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -56,7 +56,7 @@ export function TimelineSection() {
 
   const phase1End = 0.2;
   const phase2End = 0.86;
-  const maxPanVw = isDesktop ? 180 : 370;
+  const maxPanVw = isDesktop ? 180 : 395;
 
   let translateYVh = 0;
   let translateXVw = 0;
@@ -161,13 +161,23 @@ export function TimelineSection() {
                 "linear-gradient(transparent 0%, black 12%, black 80%, transparent 90%)",
             }}
           >
-            <Image
-              src={siteConfig.timeline.mountainSrc}
-              alt=""
-              fill
-              className="w-full h-full object-cover object-top"
-              sizes="120vw"
-            />
+            <div
+              className="relative w-full h-full"
+              style={{
+                WebkitMaskImage:
+                  "linear-gradient(to right, black 0%, black 82%, transparent 100%)",
+                maskImage:
+                  "linear-gradient(to right, black 0%, black 82%, transparent 100%)",
+              }}
+            >
+              <Image
+                src={siteConfig.timeline.mountainSrc}
+                alt=""
+                fill
+                className="w-full h-full object-cover object-top"
+                sizes="120vw"
+              />
+            </div>
           </div>
 
           <div
@@ -290,7 +300,7 @@ export function TimelineSection() {
               width: `${beamWidthVw}vw`,
               height: "3px",
               background: "rgba(91, 184, 255, 0.15)",
-              zIndex: 25,
+              zIndex: 1,
             }}
           >
             <div
@@ -315,22 +325,6 @@ export function TimelineSection() {
             if (milestone.isGrandFinal) {
               return (
                 <div key={milestone.title}>
-                  <div
-                    aria-hidden="true"
-                    className="absolute rounded-full transition-all duration-500"
-                    style={{
-                      left: `${leftVw}vw`,
-                      top: "140vh",
-                      width: "16px",
-                      height: "16px",
-                      transform: "translate(-50%, -50%)",
-                      zIndex: 30,
-                      background: reached ? "#FFF3A0" : "rgba(212,175,55,0.4)",
-                      boxShadow: reached
-                        ? "0 0 22px 6px rgba(212, 175, 55, 0.75)"
-                        : "none",
-                    }}
-                  />
                   <div
                     className="absolute flex flex-col items-center text-center transition-opacity duration-500"
                     style={{

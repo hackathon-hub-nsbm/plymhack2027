@@ -3,6 +3,7 @@ import { siteConfig } from "@/data/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hackx.lk"),
   title: siteConfig.meta.title,
   description: siteConfig.meta.description,
   keywords: [...siteConfig.meta.keywords],
