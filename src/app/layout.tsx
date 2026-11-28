@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: siteConfig.meta.title,
   description: siteConfig.meta.description,
-  keywords: siteConfig.meta.keywords,
+  keywords: [...siteConfig.meta.keywords],
   icons: {
     icon: siteConfig.meta.favicon,
     shortcut: siteConfig.meta.favicon,
