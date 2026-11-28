@@ -3,20 +3,29 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { type MemoryItem, siteConfig } from "@/data/site";
+import { siteConfig } from "@/data/site";
+import { type SiteMemory, useSiteMedia } from "./SiteMediaProvider";
 
-const MOBILE_INITIAL_INDICES = [5, 6, 7, 0, 1];
+const MOBILE_INITIAL_INDICES = [3, 0, 1, 4, 7];
 
 export function MemoriesSection() {
-  const [lightboxItem, setLightboxItem] = useState<MemoryItem | null>(null);
+  const { memories } = useSiteMedia();
+  const visibleMemories = memories.filter(
+    (item): item is SiteMemory & { url: string } => Boolean(item.url),
+  );
+
+  const [lightboxItem, setLightboxItem] = useState<
+    (SiteMemory & { url: string }) | null
+  >(null);
   const [rotationStep, setRotationStep] = useState(0);
 
   useEffect(() => {
+    if (visibleMemories.length === 0) return;
     const interval = window.setInterval(() => {
-      setRotationStep((prev) => (prev + 1) % siteConfig.memories.items.length);
+      setRotationStep((prev) => (prev + 1) % visibleMemories.length);
     }, 5500);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [visibleMemories.length]);
 
   useEffect(() => {
     if (!lightboxItem) return;
@@ -29,10 +38,13 @@ export function MemoriesSection() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [lightboxItem]);
 
-  const total = siteConfig.memories.items.length;
-  const mobileItems = MOBILE_INITIAL_INDICES.map(
-    (baseIdx) => siteConfig.memories.items[(baseIdx + rotationStep) % total],
-  );
+  const total = visibleMemories.length;
+  const mobileItems =
+    total > 0
+      ? MOBILE_INITIAL_INDICES.slice(0, Math.min(5, total)).map(
+          (baseIdx) => visibleMemories[(baseIdx + rotationStep) % total],
+        )
+      : [];
 
   const handleCtaClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -45,30 +57,35 @@ export function MemoriesSection() {
   return (
     <section
       id="memories"
-      className="relative w-full bg-[#010814] pt-12 pb-10 md:py-20 overflow-hidden z-10"
+      className="relative w-full bg-brand-black pt-12 pb-12 md:py-24 overflow-hidden z-10"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-center mb-12 md:mb-16">
-          <h2 className="whitespace-nowrap text-[clamp(1.1rem,4.8vw,2.5rem)] md:text-5xl lg:text-6xl font-extrabold title-gradient tracking-tight leading-[1.05] mb-6 uppercase">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <span className="h-[3px] w-6 bg-brand-crimson" />
+            <span className="eyebrow">{siteConfig.memories.eyebrow}</span>
+            <span className="h-[3px] w-6 bg-brand-crimson" />
+          </div>
+          <h2 className="text-[clamp(1.35rem,4.8vw,2.5rem)] md:text-5xl lg:text-6xl font-black title-gradient tracking-tight leading-[1.05] mb-5 uppercase">
             {siteConfig.memories.heading}
           </h2>
-          <p className="text-white/50 text-sm md:text-base font-light max-w-2xl mx-auto leading-relaxed">
+          <p className="text-brand-paper/55 text-sm md:text-base font-normal max-w-2xl mx-auto leading-relaxed">
             {siteConfig.memories.subtitle}
           </p>
         </div>
 
         <div className="hidden md:grid grid-cols-6 gap-4 auto-rows-[210px]">
-          {siteConfig.memories.items.map((item) => (
+          {visibleMemories.map((item) => (
             <button
-              key={item.title}
+              key={item.slug}
               type="button"
               onClick={() => setLightboxItem(item)}
               className={`${
                 item.featuredDesktop ? "col-span-2 row-span-2" : "col-span-2"
-              } group relative rounded-2xl md:rounded-3xl overflow-hidden border border-white/5 shadow-xl cursor-pointer text-left`}
+              } group relative rounded-2xl overflow-hidden border border-brand-acid/15 hover:border-brand-acid/45 shadow-xl cursor-pointer text-left transition-colors duration-300`}
             >
               <Image
-                src={item.src}
+                src={item.url}
                 alt={item.title}
                 fill
                 className="object-cover transition-all duration-700 grayscale-0 md:grayscale md:group-hover:grayscale-0 md:group-hover:scale-105"
@@ -76,13 +93,16 @@ export function MemoriesSection() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 z-10 bg-gradient-to-t from-[#010814] via-[#010814]/20 to-transparent opacity-90 md:via-transparent md:opacity-70 md:group-hover:opacity-90 transition-opacity duration-300 pointer-events-none"
+                className="absolute inset-0 z-10 bg-gradient-to-t from-[#060a07] via-[#060a07]/25 to-transparent opacity-90 md:via-transparent md:opacity-70 md:group-hover:opacity-90 transition-opacity duration-300 pointer-events-none"
               />
               <div className="absolute inset-0 z-20 flex flex-col justify-end p-4 md:p-6 transition-all duration-300 opacity-100 translate-y-0 md:opacity-0 md:translate-y-3 md:group-hover:opacity-100 md:group-hover:translate-y-0">
-                <h3 className="text-base md:text-xl font-extrabold text-white mb-1 leading-tight">
+                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-brand-acid mb-1">
+                  EXHIBIT {String(item.order).padStart(2, "0")}
+                </span>
+                <h3 className="text-base md:text-lg font-extrabold text-brand-paper mb-1 leading-tight">
                   {item.title}
                 </h3>
-                <p className="text-white/70 text-xs md:text-sm font-light leading-relaxed line-clamp-2">
+                <p className="text-brand-paper/75 text-xs md:text-sm font-normal leading-relaxed line-clamp-2">
                   {item.caption}
                 </p>
               </div>
@@ -93,15 +113,15 @@ export function MemoriesSection() {
         <div className="grid grid-cols-2 gap-3 auto-rows-[160px] md:hidden">
           {mobileItems.map((item, idx) => (
             <button
-              key={item.title}
+              key={item.slug}
               type="button"
               onClick={() => setLightboxItem(item)}
               className={`${
                 idx === 0 ? "col-span-2" : "col-span-1"
-              } group relative rounded-2xl overflow-hidden border border-white/5 shadow-xl cursor-pointer text-left`}
+              } group relative rounded-2xl overflow-hidden border border-brand-acid/15 shadow-xl cursor-pointer text-left`}
             >
               <Image
-                src={item.src}
+                src={item.url}
                 alt={item.title}
                 fill
                 className="object-cover transition-opacity duration-700"
@@ -109,13 +129,13 @@ export function MemoriesSection() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 z-10 bg-gradient-to-t from-[#010814] via-[#010814]/25 to-transparent opacity-90 pointer-events-none"
+                className="absolute inset-0 z-10 bg-gradient-to-t from-[#060a07] via-[#060a07]/30 to-transparent opacity-90 pointer-events-none"
               />
               <div className="absolute inset-0 z-20 flex flex-col justify-end p-4">
-                <h3 className="text-base font-extrabold text-white mb-1 leading-tight">
+                <h3 className="text-sm font-extrabold text-brand-paper mb-1 leading-tight">
                   {item.title}
                 </h3>
-                <p className="text-white/70 text-xs font-light leading-relaxed line-clamp-2">
+                <p className="text-brand-paper/75 text-xs font-normal leading-relaxed line-clamp-2">
                   {item.caption}
                 </p>
               </div>
@@ -124,7 +144,7 @@ export function MemoriesSection() {
         </div>
 
         <div className="mt-14 md:mt-16 text-center flex flex-col items-center">
-          <p className="text-xl text-white font-medium mb-8 max-w-xl">
+          <p className="text-lg md:text-xl text-brand-paper font-medium mb-8 max-w-xl">
             {siteConfig.memories.ctaPrompt}
           </p>
           <a
@@ -156,7 +176,7 @@ export function MemoriesSection() {
               role="dialog"
               aria-modal="true"
               aria-label={lightboxItem.title}
-              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/95 backdrop-blur-sm p-4"
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#060a07]/95 backdrop-blur-sm p-4"
             >
               <button
                 type="button"
@@ -168,7 +188,7 @@ export function MemoriesSection() {
                 type="button"
                 aria-label="Close fullscreen memory"
                 onClick={() => setLightboxItem(null)}
-                className="absolute top-6 right-6 md:top-10 md:right-10 text-white/50 hover:text-white bg-white/5 hover:bg-white/10 p-3 rounded-full backdrop-blur-md transition-all cursor-pointer z-50"
+                className="absolute top-6 right-6 md:top-10 md:right-10 text-brand-paper/70 hover:text-brand-paper bg-brand-panel/80 hover:bg-brand-emerald/30 border border-brand-acid/25 p-3 rounded-full backdrop-blur-md transition-all cursor-pointer z-50"
               >
                 <svg
                   aria-hidden="true"
@@ -187,17 +207,17 @@ export function MemoriesSection() {
               </button>
               <div className="relative z-20 flex flex-col items-center max-w-5xl w-full pointer-events-none">
                 <Image
-                  src={lightboxItem.src}
+                  src={lightboxItem.url}
                   alt={lightboxItem.title}
                   width={1600}
                   height={1067}
-                  className="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg shadow-2xl pointer-events-auto"
+                  className="max-w-full max-h-[82vh] w-auto h-auto object-contain rounded-lg border border-brand-acid/25 shadow-2xl pointer-events-auto"
                 />
                 <div className="mt-4 text-center">
-                  <h3 className="text-lg font-bold text-white">
+                  <h3 className="text-lg font-bold text-brand-paper">
                     {lightboxItem.title}
                   </h3>
-                  <p className="text-sm text-white/60 font-light">
+                  <p className="text-sm text-brand-paper/65 font-normal">
                     {lightboxItem.caption}
                   </p>
                 </div>

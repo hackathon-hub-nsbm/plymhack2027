@@ -38,7 +38,7 @@ export function ScrollToTop() {
       type="button"
       aria-label="Scroll to top"
       onClick={scrollToTop}
-      className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex items-center justify-center rounded-full bg-[#010814]/80 backdrop-blur-md shadow-2xl shadow-[#5BB8FF]/20 group border border-white/10 hover:bg-[#1A6FD4]/20 transition-all duration-300 cursor-pointer ${
+      className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex items-center justify-center rounded-full bg-brand-black/85 backdrop-blur-md shadow-2xl shadow-brand-emerald/25 group border border-brand-acid/20 hover:bg-brand-emerald/25 transition-all duration-300 cursor-pointer ${
         visible
           ? "opacity-100 scale-100 pointer-events-auto"
           : "opacity-0 scale-90 pointer-events-none"
@@ -53,7 +53,7 @@ export function ScrollToTop() {
         viewBox="0 0 48 48"
       >
         <circle
-          className="text-white/10"
+          className="text-brand-paper/10"
           strokeWidth="2.5"
           stroke="currentColor"
           fill="transparent"
@@ -62,7 +62,7 @@ export function ScrollToTop() {
           cy="24"
         />
         <circle
-          className="text-[#5BB8FF] transition-all duration-150 ease-out"
+          className="text-brand-acid transition-all duration-150 ease-out"
           strokeWidth="2.5"
           strokeDasharray={CIRCUMFERENCE}
           strokeDashoffset={dashOffset}
@@ -77,7 +77,7 @@ export function ScrollToTop() {
 
       <svg
         aria-hidden="true"
-        className="w-5 h-5 text-white/80 group-hover:text-white transition-all relative z-10 group-hover:-translate-y-0.5 duration-300"
+        className="w-5 h-5 text-brand-paper/80 group-hover:text-brand-paper transition-all relative z-10 group-hover:-translate-y-0.5 duration-300"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.5"

@@ -3,28 +3,30 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
+import { useSiteMedia } from "./SiteMediaProvider";
 
 const BUBBLES = [
-  { left: "3%", size: 5, duration: "7.2s", delay: "0s" },
-  { left: "10%", size: 9, duration: "9.4s", delay: "1.4s" },
-  { left: "17%", size: 3, duration: "6.1s", delay: "2.8s" },
-  { left: "24%", size: 7, duration: "8.3s", delay: "0.6s" },
-  { left: "31%", size: 11, duration: "10.0s", delay: "3.5s" },
-  { left: "38%", size: 5, duration: "6.8s", delay: "4.9s" },
-  { left: "45%", size: 3, duration: "5.5s", delay: "1.1s" },
-  { left: "52%", size: 9, duration: "8.9s", delay: "5.6s" },
-  { left: "59%", size: 7, duration: "7.6s", delay: "2.2s" },
-  { left: "66%", size: 5, duration: "6.4s", delay: "6.4s" },
-  { left: "73%", size: 11, duration: "9.8s", delay: "0.9s" },
-  { left: "80%", size: 3, duration: "5.9s", delay: "4.1s" },
-  { left: "87%", size: 7, duration: "8.1s", delay: "7.2s" },
-  { left: "94%", size: 9, duration: "9.1s", delay: "3.0s" },
+  { left: "4%", size: 4, duration: "7.2s", delay: "0s" },
+  { left: "12%", size: 7, duration: "9.4s", delay: "1.4s" },
+  { left: "21%", size: 3, duration: "6.1s", delay: "2.8s" },
+  { left: "30%", size: 6, duration: "8.3s", delay: "0.6s" },
+  { left: "40%", size: 8, duration: "10.0s", delay: "3.5s" },
+  { left: "50%", size: 4, duration: "6.8s", delay: "4.9s" },
+  { left: "60%", size: 5, duration: "7.6s", delay: "2.2s" },
+  { left: "70%", size: 7, duration: "8.9s", delay: "5.6s" },
+  { left: "80%", size: 4, duration: "6.4s", delay: "4.1s" },
+  { left: "90%", size: 6, duration: "9.1s", delay: "3.0s" },
 ];
 
 const MOBILE_MILESTONE_LEFT_VW = [95, 180, 265, 350, 445];
 const MOBILE_BG_LEFT_VW = [72, 155, 240, 325, 405];
 
 export function TimelineSection() {
+  const { assets } = useSiteMedia();
+  const mountainUrl = assets[siteConfig.timeline.mountainKey];
+  const ruinsMidUrl = assets[siteConfig.timeline.ruinsMidKey];
+  const ruinsEndUrl = assets[siteConfig.timeline.ruinsEndKey];
+
   const sectionRef = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState(0);
   const [isDesktop, setIsDesktop] = useState(true);
@@ -94,9 +96,9 @@ export function TimelineSection() {
     <section
       id="timeline"
       ref={sectionRef}
-      className="bg-[#010814] w-full relative h-[500vh] lg:h-[900vh]"
+      className="bg-brand-black w-full relative h-[500vh] lg:h-[900vh]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-screen w-full overflow-hidden riddler-halftone">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
@@ -104,14 +106,14 @@ export function TimelineSection() {
           {BUBBLES.map((bubble) => (
             <span
               key={`${bubble.left}-${bubble.delay}`}
-              className="absolute rounded-full"
+              className="absolute rotate-45"
               style={{
                 left: bubble.left,
                 bottom: "-5%",
                 width: `${bubble.size}px`,
                 height: `${bubble.size}px`,
-                background: "rgba(91, 184, 255, 0.07)",
-                border: "1px solid rgba(91, 184, 255, 0.09)",
+                background: "rgba(143, 227, 82, 0.1)",
+                border: "1px solid rgba(143, 227, 82, 0.16)",
                 animation: `rise ${bubble.duration} ease-in ${bubble.delay} infinite`,
               }}
             />
@@ -128,17 +130,19 @@ export function TimelineSection() {
         >
           <div
             className="absolute left-0 w-[100vw] flex flex-col items-center text-center px-6 z-10"
-            style={{ top: "12vh" }}
+            style={{ top: "14vh" }}
           >
-            <h2 className="whitespace-nowrap text-[clamp(1.6rem,5.5vw,3.1rem)] md:text-5xl font-extrabold title-gradient tracking-tight uppercase mb-4">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <span className="h-[3px] w-6 bg-brand-crimson" />
+              <span className="eyebrow">{siteConfig.timeline.eyebrow}</span>
+              <span className="h-[3px] w-6 bg-brand-crimson" />
+            </div>
+            <h2 className="whitespace-nowrap text-[clamp(1.6rem,5.5vw,3.1rem)] md:text-5xl font-black title-gradient tracking-tight uppercase mb-4">
               {siteConfig.timeline.heading}
             </h2>
             <p
-              className="font-light leading-relaxed"
-              style={{
-                color: "rgba(255, 255, 255, 0.6)",
-                fontSize: "clamp(0.95rem, 1.6vw, 1.15rem)",
-              }}
+              className="font-normal leading-relaxed text-brand-paper/60"
+              style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.12rem)" }}
             >
               {siteConfig.timeline.subtitleLine1}
               <br />
@@ -146,66 +150,74 @@ export function TimelineSection() {
             </p>
           </div>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute"
-            style={{
-              left: "-10vw",
-              top: 0,
-              width: "120vw",
-              height: "230vh",
-              zIndex: 20,
-              WebkitMaskImage:
-                "linear-gradient(transparent 0%, black 12%, black 80%, transparent 90%)",
-              maskImage:
-                "linear-gradient(transparent 0%, black 12%, black 80%, transparent 90%)",
-            }}
-          >
+          {mountainUrl ? (
             <div
-              className="relative w-full h-full"
+              aria-hidden="true"
+              className="pointer-events-none absolute"
               style={{
+                left: "-10vw",
+                top: 0,
+                width: "120vw",
+                height: "230vh",
+                zIndex: 20,
                 WebkitMaskImage:
-                  "linear-gradient(to right, black 0%, black 82%, transparent 100%)",
+                  "linear-gradient(transparent 0%, black 12%, black 80%, transparent 90%)",
                 maskImage:
-                  "linear-gradient(to right, black 0%, black 82%, transparent 100%)",
+                  "linear-gradient(transparent 0%, black 12%, black 80%, transparent 90%)",
               }}
             >
-              <Image
-                src={siteConfig.timeline.mountainSrc}
-                alt=""
-                fill
-                className="w-full h-full object-cover object-top"
-                sizes="120vw"
-              />
+              <div
+                className="relative w-full h-full"
+                style={{
+                  WebkitMaskImage:
+                    "linear-gradient(to right, black 0%, black 82%, transparent 100%)",
+                  maskImage:
+                    "linear-gradient(to right, black 0%, black 82%, transparent 100%)",
+                }}
+              >
+                <Image
+                  src={mountainUrl}
+                  alt=""
+                  fill
+                  className="w-full h-full object-cover object-top"
+                  sizes="120vw"
+                />
+              </div>
             </div>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute"
-            style={{
-              left: isDesktop ? "105vw" : "165vw",
-              top: "116vh",
-              height: "80vh",
-              width: isDesktop ? "60vw" : "120vw",
-              zIndex: 3,
-              WebkitMaskImage:
-                "linear-gradient(transparent 0%, black 22%, black 92%, transparent 100%)",
-              maskImage:
-                "linear-gradient(transparent 0%, black 22%, black 92%, transparent 100%)",
-            }}
-          >
+          ) : (
             <div
-              className="relative w-full h-full"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-0 w-[100vw] flex items-center justify-center"
+              style={{ top: "48vh", height: "54vh", zIndex: 5 }}
+            >
+              <div className="size-64 md:size-80 rounded-full border border-brand-acid/15 flex items-center justify-center relative">
+                <div className="size-48 md:size-60 rounded-full border border-dashed border-brand-emerald/25 flex items-center justify-center">
+                  <span className="font-display text-7xl md:text-8xl font-black text-brand-crimson/55">
+                    ?
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {ruinsMidUrl ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute"
               style={{
+                left: isDesktop ? "105vw" : "165vw",
+                top: "116vh",
+                height: "80vh",
+                width: isDesktop ? "60vw" : "120vw",
+                zIndex: 3,
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)",
+                  "linear-gradient(transparent 0%, black 22%, black 92%, transparent 100%)",
                 maskImage:
-                  "linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%)",
+                  "linear-gradient(transparent 0%, black 22%, black 92%, transparent 100%)",
               }}
             >
               <Image
-                src={siteConfig.timeline.ruinsMidSrc}
+                src={ruinsMidUrl}
                 alt=""
                 fill
                 className="object-cover object-bottom"
@@ -213,34 +225,57 @@ export function TimelineSection() {
                 sizes="60vw"
               />
             </div>
-          </div>
+          ) : null}
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute"
-            style={{
-              left: isDesktop ? "160vw" : "305vw",
-              top: "88vh",
-              height: "118vh",
-              width: isDesktop ? "140vw" : "230vw",
-              zIndex: 3,
-              WebkitMaskImage:
-                "linear-gradient(transparent 0%, black 22%, black 100%)",
-              maskImage:
-                "linear-gradient(transparent 0%, black 22%, black 100%)",
-            }}
-          >
-            <Image
-              src={siteConfig.timeline.ruinsEndSrc}
-              alt=""
-              fill
-              className="object-contain object-bottom"
-              style={{ filter: "brightness(0.7) contrast(1.15)" }}
-              sizes="140vw"
-            />
-          </div>
+          {ruinsEndUrl ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute"
+              style={{
+                left: isDesktop ? "160vw" : "305vw",
+                top: "88vh",
+                height: "118vh",
+                width: isDesktop ? "140vw" : "230vw",
+                zIndex: 3,
+                WebkitMaskImage:
+                  "linear-gradient(transparent 0%, black 22%, black 100%)",
+                maskImage:
+                  "linear-gradient(transparent 0%, black 22%, black 100%)",
+              }}
+            >
+              <Image
+                src={ruinsEndUrl}
+                alt=""
+                fill
+                className="object-contain object-bottom"
+                style={{ filter: "brightness(0.7) contrast(1.15)" }}
+                sizes="140vw"
+              />
+            </div>
+          ) : (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute flex items-center justify-center"
+              style={{
+                left: isDesktop ? "230vw" : "445vw",
+                top: "140vh",
+                transform: "translate(-50%, -50%)",
+                zIndex: 2,
+              }}
+            >
+              <div
+                className="w-[380px] h-[380px] md:w-[540px] md:h-[540px] rounded-full blur-[90px]"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(212, 155, 56, 0.22) 0%, rgba(34, 154, 72, 0.14) 50%, transparent 72%)",
+                }}
+              />
+            </div>
+          )}
 
           {siteConfig.timeline.milestones.map((milestone, index) => {
+            const bgUrl = assets[milestone.bgAssetKey];
+            if (!bgUrl) return null;
             const bgLeft = isDesktop
               ? milestone.bgLeftVw
               : (MOBILE_BG_LEFT_VW[index] ?? milestone.bgLeftVw);
@@ -255,7 +290,7 @@ export function TimelineSection() {
                   width: isDesktop ? "42vw" : "75vw",
                   height: "96vh",
                   zIndex: 2,
-                  opacity: 0.16,
+                  opacity: 0.18,
                   WebkitMaskImage:
                     "radial-gradient(55% 55%, rgb(0, 0, 0) 26%, transparent 74%)",
                   maskImage:
@@ -263,7 +298,7 @@ export function TimelineSection() {
                 }}
               >
                 <Image
-                  src={milestone.bgSrc}
+                  src={bgUrl}
                   alt=""
                   fill
                   className="object-cover object-center"
@@ -286,7 +321,7 @@ export function TimelineSection() {
               width: "100%",
               height: "62vh",
               background:
-                "linear-gradient(transparent 0%, rgb(1, 8, 20) 28%, rgb(1, 8, 20) 100%)",
+                "linear-gradient(transparent 0%, #060a07 28%, #060a07 100%)",
               zIndex: 4,
             }}
           />
@@ -299,7 +334,7 @@ export function TimelineSection() {
               top: "140vh",
               width: `${beamWidthVw}vw`,
               height: "3px",
-              background: "rgba(91, 184, 255, 0.15)",
+              background: "rgba(143, 227, 82, 0.16)",
               zIndex: 1,
             }}
           >
@@ -309,9 +344,9 @@ export function TimelineSection() {
                 transformOrigin: "left center",
                 transform: `scaleX(${beamScaleX})`,
                 background:
-                  "linear-gradient(90deg, transparent, rgb(26, 111, 212) 50%, rgb(255, 255, 255))",
+                  "linear-gradient(90deg, transparent, #229a48 48%, #8fe352 88%, #eef2e8)",
                 boxShadow:
-                  "rgba(91, 184, 255, 0.6) 0px 0px 20px 5px, rgba(91, 184, 255, 0.2) 0px 0px 40px 10px",
+                  "rgba(143, 227, 82, 0.55) 0px 0px 20px 5px, rgba(34, 154, 72, 0.25) 0px 0px 40px 10px",
               }}
             />
           </div>
@@ -330,32 +365,32 @@ export function TimelineSection() {
                     style={{
                       left: `${leftVw}vw`,
                       top: "140vh",
-                      marginTop: "-55px",
-                      width: "260px",
-                      maxWidth: "320px",
+                      marginTop: "-68px",
+                      width: "280px",
+                      maxWidth: "330px",
                       transform: "translateX(-50%)",
                       zIndex: 35,
                       opacity: reached ? 1 : 0.45,
                     }}
                   >
-                    <span className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#5BB8FF] mb-2">
-                      {milestone.date}
+                    <span className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-brand-crimson mb-2">
+                      {milestone.caseNumber}
                     </span>
                     <h3
-                      className="text-2xl md:text-3xl font-extrabold mb-3 leading-tight"
+                      className="text-2xl md:text-3xl font-black mb-3 leading-tight uppercase"
                       style={{
                         background:
-                          "linear-gradient(135deg, #D4AF37 0%, #FFF3A0 50%, #AA8825 100%)",
+                          "linear-gradient(135deg, #d49b38 0%, #eef2e8 50%, #8fe352 100%)",
                         WebkitBackgroundClip: "text",
                         backgroundClip: "text",
                         WebkitTextFillColor: "transparent",
                         filter:
-                          "drop-shadow(0 0 20px rgba(212, 175, 55, 0.45))",
+                          "drop-shadow(0 0 20px rgba(212, 155, 56, 0.45))",
                       }}
                     >
                       {milestone.title}
                     </h3>
-                    <p className="text-xs md:text-sm text-white/75 font-light leading-relaxed">
+                    <p className="text-xs md:text-sm text-brand-paper/75 font-normal leading-relaxed">
                       {milestone.description}
                     </p>
                   </div>
@@ -378,11 +413,11 @@ export function TimelineSection() {
                     transform: "translate(-50%, -50%)",
                     zIndex: 30,
                     background: reached
-                      ? "#FFFFFF"
-                      : "rgba(91, 184, 255, 0.35)",
+                      ? "#8fe352"
+                      : "rgba(143, 227, 82, 0.25)",
                     boxShadow: reached
-                      ? "0 0 16px 4px rgba(91, 184, 255, 0.85)"
-                      : "0 0 8px rgba(91, 184, 255, 0.25)",
+                      ? "0 0 16px 4px rgba(143, 227, 82, 0.8)"
+                      : "0 0 8px rgba(34, 154, 72, 0.25)",
                   }}
                 />
                 <div
@@ -392,7 +427,7 @@ export function TimelineSection() {
                     ...(isAbove
                       ? { bottom: "60vh", paddingBottom: "22px" }
                       : { top: "140vh", paddingTop: "22px" }),
-                    width: "220px",
+                    width: "230px",
                     maxWidth: "260px",
                     zIndex: 35,
                     opacity: reached ? 1 : 0.4,
@@ -407,17 +442,17 @@ export function TimelineSection() {
                       height: "16px",
                       ...(isAbove ? { bottom: 0 } : { top: 0 }),
                       background: reached
-                        ? "rgba(91, 184, 255, 0.7)"
-                        : "rgba(91, 184, 255, 0.2)",
+                        ? "rgba(143, 227, 82, 0.8)"
+                        : "rgba(143, 227, 82, 0.22)",
                     }}
                   />
-                  <span className="block text-[11px] font-bold tracking-[0.2em] uppercase text-[#5BB8FF] mb-1.5">
-                    {milestone.date}
+                  <span className="font-mono block text-[11px] font-bold tracking-[0.2em] uppercase text-brand-acid mb-1.5">
+                    {milestone.caseNumber}
                   </span>
-                  <h3 className="text-lg md:text-xl font-extrabold text-white mb-2 leading-snug">
+                  <h3 className="text-lg md:text-xl font-extrabold text-brand-paper mb-2 leading-snug">
                     {milestone.title}
                   </h3>
-                  <p className="text-xs md:text-sm text-white/60 font-light leading-relaxed">
+                  <p className="text-xs md:text-sm text-brand-paper/60 font-normal leading-relaxed">
                     {milestone.description}
                   </p>
                 </div>
@@ -429,7 +464,7 @@ export function TimelineSection() {
         <button
           type="button"
           onClick={handleSkip}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#041a3a]/80 hover:bg-[#041a3a] backdrop-blur-md border border-white/20 text-white shadow-[0_0_20px_rgba(4,26,58,0.8)] transition-all group cursor-pointer pointer-events-auto text-xs sm:text-sm font-semibold"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-panel/90 hover:bg-brand-moss backdrop-blur-md border border-brand-acid/30 text-brand-paper shadow-[0_0_20px_rgba(6,10,7,0.85)] transition-all group cursor-pointer pointer-events-auto text-xs sm:text-sm font-semibold"
         >
           <span>{siteConfig.timeline.skipLabel}</span>
           <svg
@@ -442,7 +477,7 @@ export function TimelineSection() {
             strokeWidth="2.2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="transition-transform duration-300 group-hover:translate-x-0.5"
+            className="transition-transform duration-300 group-hover:translate-x-0.5 text-brand-acid"
           >
             <polyline points="13 17 18 12 13 7" />
             <polyline points="6 17 11 12 6 7" />

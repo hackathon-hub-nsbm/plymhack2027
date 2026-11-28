@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { type SocialItem, siteConfig } from "@/data/site";
+import { useSiteMedia } from "./SiteMediaProvider";
 
 function SocialIcon({ name }: { name: SocialItem["name"] }) {
   switch (name) {
@@ -88,119 +91,188 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
 }
 
 export function FooterSection() {
+  const { assets } = useSiteMedia();
+  const logoUrl = assets[siteConfig.logoAssetKey];
+  const nsbmUrl = assets[siteConfig.nsbmLogoKey];
+  const plymouthUrl = assets[siteConfig.plymouthLogoKey];
+  const circleUrl = assets[siteConfig.footer.circleAssetKey];
+  const pillarUrl = assets[siteConfig.footer.pillarAssetKey];
+  const statueUrl = assets[siteConfig.footer.statueAssetKey];
+
   return (
-    <footer className="w-full relative overflow-hidden bg-[#010814] min-h-[650px] md:min-h-[680px]">
+    <footer className="w-full relative overflow-hidden bg-brand-black border-t border-brand-acid/12 min-h-[540px] md:min-h-[580px] riddler-pinstripe">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[1400px] h-[1400px] translate-y-1/2 z-0"
-        style={{ opacity: 0.3 }}
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[1100px] h-[1100px] translate-y-1/2 z-0"
+        style={{ opacity: 0.25 }}
       >
-        <div className="footer-circle-spin relative w-full h-full">
-          <Image
-            src={siteConfig.footer.circleSrc}
-            alt=""
-            fill
-            className="object-contain"
-            style={{
-              filter:
-                "brightness(0) saturate(100%) invert(30%) sepia(90%) saturate(1500%) hue-rotate(200deg) brightness(1.6) drop-shadow(0 0 40px #1A6FD4) drop-shadow(0 0 80px rgba(26,111,212,0.4))",
-            }}
-            sizes="1400px"
-          />
+        <div className="footer-circle-spin relative w-full h-full flex items-center justify-center">
+          {circleUrl ? (
+            <Image
+              src={circleUrl}
+              alt=""
+              fill
+              className="object-contain"
+              sizes="1100px"
+            />
+          ) : (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 600 600"
+              fill="none"
+              className="w-full h-full"
+            >
+              <circle
+                cx="300"
+                cy="300"
+                r="270"
+                stroke="#229A48"
+                strokeWidth="3"
+                strokeDasharray="18 14"
+              />
+              <circle
+                cx="300"
+                cy="300"
+                r="230"
+                stroke="#8FE352"
+                strokeWidth="1.5"
+                strokeDasharray="6 12"
+              />
+              <circle
+                cx="300"
+                cy="300"
+                r="185"
+                stroke="#C81E24"
+                strokeWidth="2"
+                strokeDasharray="24 24"
+              />
+            </svg>
+          )}
         </div>
       </div>
 
-      <div
-        aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute bottom-0 left-0 w-[400px] h-[420px] translate-y-16 -ml-4 z-[1]"
-        style={{ opacity: 0.95 }}
-      >
-        <Image
-          src={siteConfig.footer.pillarSrc}
-          alt=""
-          fill
-          className="object-contain object-bottom"
-          sizes="400px"
-        />
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="hidden lg:block pointer-events-none absolute bottom-0 right-0 w-[400px] h-[420px] translate-y-16 -mr-4 z-[1]"
-        style={{ opacity: 0.95, transform: "translateY(4rem) scaleX(-1)" }}
-      >
-        <Image
-          src={siteConfig.footer.pillarSrc}
-          alt=""
-          fill
-          className="object-contain object-bottom"
-          sizes="400px"
-        />
-      </div>
+      {pillarUrl ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="hidden lg:block pointer-events-none absolute bottom-0 left-0 w-[380px] h-[400px] translate-y-16 -ml-4 z-[1] opacity-90"
+          >
+            <Image
+              src={pillarUrl}
+              alt=""
+              fill
+              className="object-contain object-bottom"
+              sizes="380px"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            className="hidden lg:block pointer-events-none absolute bottom-0 right-0 w-[380px] h-[400px] translate-y-16 -mr-4 z-[1] opacity-90"
+            style={{ transform: "translateY(4rem) scaleX(-1)" }}
+          >
+            <Image
+              src={pillarUrl}
+              alt=""
+              fill
+              className="object-contain object-bottom"
+              sizes="380px"
+            />
+          </div>
+        </>
+      ) : null}
 
       <div
         aria-hidden="true"
         className="hidden md:block absolute inset-0 pointer-events-none z-[2]"
         style={{
           background:
-            "linear-gradient(to right, #01050A 5%, transparent 28%, transparent 72%, #01050A 95%)",
+            "linear-gradient(to right, #060a07 5%, transparent 28%, transparent 72%, #060a07 95%)",
         }}
       />
 
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none w-[520px] h-[610px] md:w-[560px] md:h-[660px] z-[3] opacity-75 md:opacity-100"
-      >
-        <Image
-          src={siteConfig.footer.statueSrc}
-          alt=""
-          fill
-          className="object-contain object-bottom"
-          sizes="(max-width: 768px) 520px, 560px"
-        />
+      {statueUrl ? (
         <div
-          className="absolute bottom-0 inset-x-0 h-12"
-          style={{
-            background: "linear-gradient(to top, #01050A, transparent)",
-          }}
-        />
-      </div>
+          aria-hidden="true"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none w-[480px] h-[540px] md:w-[540px] md:h-[600px] z-[3] opacity-75 md:opacity-100"
+        >
+          <Image
+            src={statueUrl}
+            alt=""
+            fill
+            className="object-contain object-bottom"
+            sizes="(max-width: 768px) 480px, 540px"
+          />
+        </div>
+      ) : (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-10 flex justify-center z-[2] select-none"
+        >
+          <span className="font-display text-[13rem] md:text-[17rem] font-black leading-none text-brand-emerald/[0.08]">
+            ?
+          </span>
+        </div>
+      )}
 
-      <div className="absolute bottom-0 inset-x-0 pb-8 px-6 md:px-8 lg:px-12 z-[5]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 mb-8 items-end">
+      <div className="relative z-[5] flex flex-col justify-end min-h-[540px] md:min-h-[580px] pb-8 pt-20 px-6 md:px-8 lg:px-12">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8 mb-10 items-end">
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="relative w-[185px] h-[60px] mb-4">
-              <Image
-                src={siteConfig.logo}
-                alt={siteConfig.logoAlt}
-                fill
-                className="object-contain md:object-left"
-                sizes="185px"
-              />
-            </div>
-            <p className="text-xs md:text-sm text-white/55 font-light leading-relaxed max-w-[320px] md:max-w-[240px]">
+            {logoUrl ? (
+              <div className="relative w-[195px] h-[60px] mb-4">
+                <Image
+                  src={logoUrl}
+                  alt={siteConfig.logoAlt}
+                  fill
+                  className="object-contain md:object-left"
+                  sizes="195px"
+                />
+              </div>
+            ) : (
+              <span className="font-display text-2xl font-black tracking-wider text-brand-paper mb-4">
+                PLYM<span className="text-brand-acid">HACK</span>
+              </span>
+            )}
+            <p className="text-xs md:text-sm text-brand-paper/60 font-normal leading-relaxed max-w-[320px] md:max-w-[280px]">
               {siteConfig.footer.leftDescription}
             </p>
           </div>
 
           <div className="flex flex-col items-center md:items-end text-center md:text-right">
-            <p className="text-xs md:text-sm text-white/55 font-light leading-relaxed max-w-[320px] md:max-w-[280px] mb-4">
+            <p className="text-xs md:text-sm text-brand-paper/60 font-normal leading-relaxed max-w-[320px] md:max-w-[320px] mb-5">
               {siteConfig.footer.rightDescription}
             </p>
-            <div className="relative w-[280px] sm:w-[320px] h-[44px] overflow-hidden flex items-center justify-center md:justify-end">
-              <Image
-                src={siteConfig.footer.organizersLogoSrc}
-                alt="Organizers"
-                width={320}
-                height={180}
-                className="w-full h-[140px] object-contain"
-              />
-            </div>
+
+            {nsbmUrl || plymouthUrl ? (
+              <div className="flex items-center justify-center md:justify-end gap-3 flex-wrap">
+                {nsbmUrl ? (
+                  <div className="h-12 px-3.5 py-2 rounded-lg bg-brand-paper border border-brand-acid/30 flex items-center justify-center">
+                    <Image
+                      src={nsbmUrl}
+                      alt="NSBM Green University Town"
+                      width={120}
+                      height={36}
+                      className="h-full w-auto object-contain"
+                    />
+                  </div>
+                ) : null}
+                {plymouthUrl ? (
+                  <div className="h-12 px-3.5 py-2 rounded-lg bg-brand-paper border border-brand-acid/30 flex items-center justify-center">
+                    <Image
+                      src={plymouthUrl}
+                      alt="University of Plymouth"
+                      width={130}
+                      height={36}
+                      className="h-full w-auto object-contain"
+                    />
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto pt-5 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/40 font-normal">
+        <div className="max-w-7xl mx-auto w-full pt-5 border-t border-brand-acid/15 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-mono text-xs text-brand-paper/45 font-normal">
             {siteConfig.footer.copyright}
           </p>
 

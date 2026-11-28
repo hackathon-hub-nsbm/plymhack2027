@@ -4,8 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
+import { useSiteMedia } from "./SiteMediaProvider";
 
 export function Header() {
+  const { assets } = useSiteMedia();
+  const logoUrl = assets[siteConfig.logoAssetKey];
+
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("about");
@@ -79,19 +83,19 @@ export function Header() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative">
         <div
-          className="flex items-center justify-between rounded-full px-4 sm:px-6 py-3 transition-all duration-500 relative z-50"
+          className="flex items-center justify-between rounded-full px-4 sm:px-6 py-2.5 transition-all duration-500 relative z-50"
           style={{
             background: scrolled
-              ? "rgba(1, 8, 20, 0.35)"
-              : "rgba(255, 255, 255, 0.04)",
-            backdropFilter: "blur(28px) saturate(1.8) brightness(1.15)",
-            WebkitBackdropFilter: "blur(28px) saturate(1.8) brightness(1.15)",
+              ? "rgba(6, 10, 7, 0.72)"
+              : "rgba(13, 25, 16, 0.45)",
+            backdropFilter: "blur(24px) saturate(1.5)",
+            WebkitBackdropFilter: "blur(24px) saturate(1.5)",
             border: scrolled
-              ? "1px solid rgba(255, 255, 255, 0.1)"
-              : "1px solid rgba(255, 255, 255, 0.07)",
+              ? "1px solid rgba(143, 227, 82, 0.2)"
+              : "1px solid rgba(143, 227, 82, 0.12)",
             boxShadow: scrolled
-              ? "rgba(0, 0, 0, 0.45) 0px 8px 40px, rgba(255, 255, 255, 0.08) 0px 1px 0px inset, rgba(255, 255, 255, 0.04) 0px 0px 0px 0.5px"
-              : "rgba(0, 0, 0, 0.15) 0px 4px 24px, rgba(255, 255, 255, 0.06) 0px 1px 0px inset",
+              ? "rgba(0, 0, 0, 0.55) 0px 8px 40px, rgba(143, 227, 82, 0.08) 0px 1px 0px inset"
+              : "rgba(0, 0, 0, 0.25) 0px 4px 24px, rgba(238, 242, 232, 0.06) 0px 1px 0px inset",
           }}
         >
           <Link
@@ -99,16 +103,22 @@ export function Header() {
             className="flex items-center group relative z-50"
             onClick={() => setMenuOpen(false)}
           >
-            <div className="relative w-[120px] sm:w-[145px] h-[39px] sm:h-[47px]">
-              <Image
-                src={siteConfig.logo}
-                alt={siteConfig.logoAlt}
-                fill
-                priority
-                className="object-contain object-left"
-                sizes="(max-width: 640px) 120px, 145px"
-              />
-            </div>
+            {logoUrl ? (
+              <div className="relative w-[138px] sm:w-[162px] h-[40px] sm:h-[46px]">
+                <Image
+                  src={logoUrl}
+                  alt={siteConfig.logoAlt}
+                  fill
+                  priority
+                  className="object-contain object-left"
+                  sizes="(max-width: 640px) 138px, 162px"
+                />
+              </div>
+            ) : (
+              <span className="font-display text-sm sm:text-base font-black tracking-wider text-brand-paper">
+                PLYM<span className="text-brand-acid">HACK</span>
+              </span>
+            )}
           </Link>
 
           <nav
@@ -122,12 +132,14 @@ export function Header() {
                   key={item.id}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href, item.id)}
-                  className={`relative px-3 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm xl:text-[15px] font-medium transition-colors duration-300 rounded-full tracking-wide ${
-                    isActive ? "text-white" : "text-white/65 hover:text-white"
+                  className={`relative px-3 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm font-medium transition-colors duration-300 rounded-full tracking-wide ${
+                    isActive
+                      ? "text-brand-paper"
+                      : "text-brand-paper/60 hover:text-brand-paper"
                   }`}
                 >
                   {isActive ? (
-                    <span className="absolute inset-0 bg-white/[0.09] border border-white/[0.14] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),_0_4px_12px_rgba(0,0,0,0.2)]" />
+                    <span className="absolute inset-0 bg-[#229a48]/20 border border-[#8fe352]/35 rounded-full shadow-[inset_0_1px_1px_rgba(143,227,82,0.18),_0_4px_12px_rgba(0,0,0,0.3)]" />
                   ) : null}
                   <span className="relative z-10">{item.label}</span>
                 </a>
@@ -139,10 +151,10 @@ export function Header() {
             <a
               href={siteConfig.contactCta.href}
               onClick={(e) => handleNavClick(e, siteConfig.contactCta.href)}
-              className="hidden md:flex items-center justify-center px-4 lg:px-5 py-1.5 lg:py-2 rounded-full text-[13px] lg:text-sm xl:text-[15px] font-medium text-white/70 hover:text-white transition-all duration-300"
+              className="hidden md:flex items-center justify-center px-4 lg:px-5 py-1.5 lg:py-2 rounded-full text-[13px] lg:text-sm font-semibold text-brand-paper/80 hover:text-brand-paper transition-all duration-300"
               style={{
-                background: "rgba(255, 255, 255, 0.06)",
-                border: "1px solid rgba(255, 255, 255, 0.10)",
+                background: "rgba(200, 30, 36, 0.16)",
+                border: "1px solid rgba(200, 30, 36, 0.45)",
                 backdropFilter: "blur(8px)",
                 WebkitBackdropFilter: "blur(8px)",
               }}
@@ -155,7 +167,7 @@ export function Header() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-brand-moss/60 border border-brand-acid/20 text-brand-paper cursor-pointer"
             >
               {menuOpen ? (
                 <svg
@@ -194,7 +206,7 @@ export function Header() {
         </div>
 
         {menuOpen ? (
-          <div className="absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2 p-4 rounded-3xl bg-[#010814]/40 backdrop-blur-2xl border border-white/10 shadow-2xl lg:hidden z-40">
+          <div className="absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2 p-4 rounded-3xl bg-[#060a07]/85 backdrop-blur-2xl border border-brand-acid/20 shadow-2xl lg:hidden z-40">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
               {siteConfig.nav.map((item) => {
                 const isActive = activeId === item.id;
@@ -205,8 +217,8 @@ export function Header() {
                     onClick={(e) => handleNavClick(e, item.href, item.id)}
                     className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors border ${
                       isActive
-                        ? "text-white bg-[#1A6FD4]/20 border-[#5BB8FF]/20"
-                        : "text-white/80 border-transparent hover:text-white hover:bg-white/5"
+                        ? "text-brand-paper bg-brand-emerald/25 border-brand-acid/35"
+                        : "text-brand-paper/80 border-transparent hover:text-brand-paper hover:bg-brand-moss/60"
                     }`}
                   >
                     {item.label}
@@ -214,12 +226,12 @@ export function Header() {
                 );
               })}
 
-              <div className="h-px w-full bg-white/10 my-2 md:hidden" />
+              <div className="h-px w-full bg-brand-acid/15 my-2 md:hidden" />
 
               <a
                 href={siteConfig.contactCta.href}
                 onClick={(e) => handleNavClick(e, siteConfig.contactCta.href)}
-                className="w-full md:hidden flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-white/70 hover:text-white hover:bg-white/5 transition-colors text-center"
+                className="w-full md:hidden flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-brand-paper bg-brand-crimson/20 border border-brand-crimson/40 hover:bg-brand-crimson/30 transition-colors text-center"
               >
                 {siteConfig.contactCta.label}
               </a>

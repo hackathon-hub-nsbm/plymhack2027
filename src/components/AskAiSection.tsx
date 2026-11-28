@@ -31,7 +31,7 @@ function resolveReply(input: string): string {
   }
   if (
     lower.includes("team") ||
-    lower.includes("solo") ||
+    lower.includes("squad") ||
     lower.includes("member")
   ) {
     return siteConfig.faq.items[1].answer;
@@ -49,8 +49,7 @@ function resolveReply(input: string): string {
   if (
     lower.includes("prize") ||
     lower.includes("award") ||
-    lower.includes("lkr") ||
-    lower.includes("money")
+    lower.includes("bounty")
   ) {
     return siteConfig.askAi.prompts[5].answer;
   }
@@ -58,15 +57,15 @@ function resolveReply(input: string): string {
     lower.includes("date") ||
     lower.includes("when") ||
     lower.includes("schedule") ||
-    lower.includes("deadline")
+    lower.includes("stage")
   ) {
     return siteConfig.askAi.prompts[2].answer;
   }
   if (
     lower.includes("contact") ||
     lower.includes("email") ||
-    lower.includes("phone") ||
-    lower.includes("coordinator")
+    lower.includes("committee") ||
+    lower.includes("president")
   ) {
     return siteConfig.askAi.prompts[6].answer;
   }
@@ -84,15 +83,11 @@ function resolveReply(input: string): string {
   ) {
     return siteConfig.askAi.prompts[1].answer;
   }
-  if (
-    lower.includes("rule") ||
-    lower.includes("complaint") ||
-    lower.includes("guideline")
-  ) {
+  if (lower.includes("rule") || lower.includes("guideline")) {
     return siteConfig.askAi.prompts[3].answer;
   }
 
-  return "hackX 11.0 is Sri Lanka's premier inter-university startup challenge hosted by IMSSA, University of Kelaniya. Participation is free for university undergraduates (solo or teams up to 5), with Grand Finals prizes up to LKR 200,000. For specific inquiries, contact our coordinators in the Contact Us section above.";
+  return "PlymHack 2027 is NSBM's flagship inter-university hackathon organized by Hackathon Hub NSBM in affiliation with NSBM Green University Town and the University of Plymouth. Participation is free for university undergraduates. Check the Contact Us section above to meet our 2026/27 organizing committee.";
 }
 
 export function AskAiSection() {
@@ -159,14 +154,14 @@ export function AskAiSection() {
   return (
     <section
       id="ask-ai"
-      className="relative w-full bg-[#010814] py-16 md:py-20 overflow-hidden z-10"
+      className="relative w-full bg-brand-black py-16 md:py-24 overflow-hidden z-10"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-[12%] top-[55%] w-[360px] h-[360px] rounded-full blur-[110px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(26, 111, 212, 0.22) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(34, 154, 72, 0.24) 0%, transparent 70%)",
         }}
       />
       <div
@@ -174,28 +169,33 @@ export function AskAiSection() {
         className="pointer-events-none absolute right-[12%] top-[45%] w-[320px] h-[320px] rounded-full blur-[110px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(91, 184, 255, 0.14) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(200, 30, 36, 0.14) 0%, transparent 70%)",
         }}
       />
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-center mb-10 md:mb-12">
-          <h2 className="whitespace-nowrap text-[clamp(1.4rem,5.5vw,2.5rem)] md:text-5xl font-extrabold title-gradient tracking-tight uppercase mb-4">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <span className="h-[3px] w-6 bg-brand-crimson" />
+            <span className="eyebrow">{siteConfig.askAi.eyebrow}</span>
+            <span className="h-[3px] w-6 bg-brand-crimson" />
+          </div>
+          <h2 className="whitespace-nowrap text-[clamp(1.4rem,5.5vw,2.5rem)] md:text-5xl font-black title-gradient tracking-tight uppercase mb-4">
             {siteConfig.askAi.heading}
           </h2>
-          <p className="text-white/50 text-sm md:text-base font-light max-w-xl mx-auto leading-relaxed">
+          <p className="text-brand-paper/55 text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
             {siteConfig.askAi.subtitle}
           </p>
         </div>
 
-        <div className="relative w-full max-w-3xl mx-auto rounded-3xl p-[1px] group">
+        <div className="relative w-full max-w-3xl mx-auto rounded-2xl p-[1px] group">
           <div
             aria-hidden="true"
-            className="absolute inset-0 rounded-3xl bg-gradient-to-b from-white/20 via-white/5 to-transparent opacity-50 pointer-events-none"
+            className="absolute inset-0 rounded-2xl bg-gradient-to-b from-brand-acid/30 via-brand-emerald/15 to-transparent opacity-60 pointer-events-none"
           />
 
-          <div className="relative rounded-[23px] bg-[#010814]/80 backdrop-blur-3xl overflow-hidden border border-white/10 shadow-2xl flex flex-col h-[560px] md:h-[660px]">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 bg-white/[0.02]">
+          <div className="relative rounded-[15px] bg-brand-black/90 backdrop-blur-3xl overflow-hidden border border-brand-acid/20 shadow-2xl flex flex-col h-[560px] md:h-[640px]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-brand-acid/12 bg-brand-panel/50">
               <div className="flex items-center gap-3">
                 <span
                   aria-hidden="true"
@@ -205,15 +205,15 @@ export function AskAiSection() {
                   <span className="siri-orb__blob" />
                   <span className="siri-orb__gloss" />
                 </span>
-                <span className="text-sm font-bold text-white tracking-wide">
+                <span className="font-mono text-sm font-bold text-brand-paper tracking-wider uppercase">
                   {siteConfig.askAi.headerTitle}
                 </span>
               </div>
 
               <div className="flex items-center gap-2" aria-hidden="true">
-                <span className="w-3 h-3 rounded-full bg-white/10" />
-                <span className="w-3 h-3 rounded-full bg-white/10" />
-                <span className="w-3 h-3 rounded-full bg-white/10" />
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-crimson/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-emerald/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-acid/70" />
               </div>
             </div>
 
@@ -225,10 +225,10 @@ export function AskAiSection() {
                 if (msg.isGreeting) {
                   return (
                     <div key={msg.id} className="flex justify-start">
-                      <div className="max-w-[88%] md:max-w-[85%] px-5 py-4 rounded-2xl rounded-tl-none bg-[#1A6FD4]/10 backdrop-blur-md border border-[#5BB8FF]/20 text-white/90 shadow-[0_0_20px_rgba(26,111,212,0.15)] text-sm font-light leading-relaxed">
+                      <div className="max-w-[88%] md:max-w-[85%] px-5 py-4 rounded-2xl rounded-tl-none bg-brand-panel/80 backdrop-blur-md border border-brand-acid/25 text-brand-paper/90 shadow-[0_0_20px_rgba(34,154,72,0.16)] text-sm font-normal leading-relaxed">
                         <p className="mb-4">
                           {siteConfig.askAi.greetingPrefix}
-                          <strong className="font-bold text-white">
+                          <strong className="font-bold text-brand-acid">
                             {siteConfig.askAi.greetingBrand}
                           </strong>
                           {siteConfig.askAi.greetingSuffix}
@@ -240,7 +240,7 @@ export function AskAiSection() {
                               key={prompt.label}
                               type="button"
                               onClick={() => handlePromptClick(prompt)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 hover:bg-[#1A6FD4]/20 hover:border-[#5BB8FF]/30 text-white/70 hover:text-white text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-acid/20 bg-brand-black/60 hover:bg-brand-emerald/25 hover:border-brand-acid/50 text-brand-paper/75 hover:text-brand-paper font-mono text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap"
                             >
                               {prompt.label}
                             </button>
@@ -254,7 +254,7 @@ export function AskAiSection() {
                 if (msg.role === "user") {
                   return (
                     <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[82%] px-4 py-3 rounded-2xl rounded-tr-none bg-[#1A6FD4]/30 border border-[#5BB8FF]/30 text-white text-sm font-normal leading-relaxed">
+                      <div className="max-w-[82%] px-4 py-3 rounded-2xl rounded-tr-none bg-brand-emerald/25 border border-brand-acid/35 text-brand-paper text-sm font-normal leading-relaxed">
                         {msg.text}
                       </div>
                     </div>
@@ -263,7 +263,7 @@ export function AskAiSection() {
 
                 return (
                   <div key={msg.id} className="flex justify-start">
-                    <div className="max-w-[85%] px-5 py-4 rounded-2xl rounded-tl-none bg-[#1A6FD4]/10 backdrop-blur-md border border-[#5BB8FF]/20 text-white/90 text-sm font-light leading-relaxed">
+                    <div className="max-w-[85%] px-5 py-4 rounded-2xl rounded-tl-none bg-brand-panel/80 backdrop-blur-md border border-brand-acid/25 text-brand-paper/90 text-sm font-normal leading-relaxed">
                       {msg.text}
                     </div>
                   </div>
@@ -272,10 +272,10 @@ export function AskAiSection() {
 
               {isTyping ? (
                 <div className="flex justify-start">
-                  <div className="px-4 py-3 rounded-2xl rounded-tl-none bg-[#1A6FD4]/10 border border-[#5BB8FF]/20 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#5BB8FF] animate-pulse" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#5BB8FF] animate-pulse [animation-delay:150ms]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#5BB8FF] animate-pulse [animation-delay:300ms]" />
+                  <div className="px-4 py-3 rounded-2xl rounded-tl-none bg-brand-panel/80 border border-brand-acid/25 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-acid animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-acid animate-pulse [animation-delay:150ms]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-acid animate-pulse [animation-delay:300ms]" />
                   </div>
                 </div>
               ) : null}
@@ -283,21 +283,21 @@ export function AskAiSection() {
 
             <form
               onSubmit={handleSubmit}
-              className="p-4 bg-white/[0.02] border-t border-white/5"
+              className="p-4 bg-brand-panel/40 border-t border-brand-acid/12"
             >
-              <div className="flex items-center gap-3 bg-black/40 border border-white/10 rounded-full px-4 py-2 focus-within:border-[#5BB8FF]/50 focus-within:bg-[#041A3A]/40 transition-colors">
+              <div className="flex items-center gap-3 bg-brand-black/80 border border-brand-acid/20 rounded-full px-4 py-2 focus-within:border-brand-acid/55 focus-within:bg-brand-panel/70 transition-colors">
                 <input
                   type="text"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={siteConfig.askAi.placeholder}
                   aria-label={siteConfig.askAi.placeholder}
-                  className="flex-1 bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none py-1"
+                  className="flex-1 bg-transparent text-sm text-brand-paper placeholder:text-brand-paper/35 focus:outline-none py-1"
                 />
                 <button
                   type="submit"
                   aria-label="Send message"
-                  className="w-10 h-10 rounded-full bg-gradient-to-r from-[#1A6FD4] to-[#5BB8FF] flex items-center justify-center text-white shrink-0 hover:scale-105 transition-transform cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-gradient-to-r from-brand-emerald to-brand-acid flex items-center justify-center text-brand-black shrink-0 hover:scale-105 transition-transform cursor-pointer"
                 >
                   <svg
                     aria-hidden="true"
@@ -306,7 +306,7 @@ export function AskAiSection() {
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.2"
+                    strokeWidth="2.4"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
@@ -314,7 +314,7 @@ export function AskAiSection() {
                   </svg>
                 </button>
               </div>
-              <p className="text-center mt-3 text-[10px] text-white/30 uppercase tracking-widest">
+              <p className="font-mono text-center mt-3 text-[10px] text-brand-paper/35 uppercase tracking-widest">
                 {siteConfig.askAi.disclaimer}
               </p>
             </form>
