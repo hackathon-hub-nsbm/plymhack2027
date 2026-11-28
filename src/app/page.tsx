@@ -11,12 +11,16 @@ import { PartnersSection } from "@/components/PartnersSection";
 import { Preloader } from "@/components/Preloader";
 import { RewardsSection } from "@/components/RewardsSection";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { SiteMediaProvider } from "@/components/SiteMediaProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TimelineSection } from "@/components/TimelineSection";
+import { loadPreloadedSiteMedia } from "@/lib/media";
 
-export default function Home() {
+export default async function Home() {
+  const preloaded = await loadPreloadedSiteMedia();
+
   return (
-    <>
+    <SiteMediaProvider preloaded={preloaded}>
       <Preloader />
       <SmoothScroll />
       <Header />
@@ -34,6 +38,6 @@ export default function Home() {
       </main>
       <FooterSection />
       <ScrollToTop />
-    </>
+    </SiteMediaProvider>
   );
 }
