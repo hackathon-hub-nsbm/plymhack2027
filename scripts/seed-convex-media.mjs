@@ -260,10 +260,9 @@ function convexRun(fnName, argsObj = {}) {
     "bunx",
     ["convex", "run", fnName, JSON.stringify(argsObj)],
     { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 },
-  );
-  const lines = output.trim().split("\n");
-  const last = lines[lines.length - 1];
-  return JSON.parse(last);
+  ).trim();
+  const jsonStart = output.search(/[{["\d-]/);
+  return JSON.parse(jsonStart >= 0 ? output.slice(jsonStart) : output);
 }
 
 async function uploadBuffer(buffer, contentType) {

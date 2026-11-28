@@ -8,13 +8,19 @@
  * @module
  */
 
+import type * as media from "../media.js";
+import type * as mediaAdmin from "../mediaAdmin.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  media: typeof media;
+  mediaAdmin: typeof mediaAdmin;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.

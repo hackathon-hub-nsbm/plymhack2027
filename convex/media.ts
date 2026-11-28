@@ -91,7 +91,7 @@ export const getAssetByKey = query({
       .query("siteAssets")
       .withIndex("by_key", (q) => q.eq("key", args.key))
       .unique();
-    if (!row || !row.storageId) {
+    if (!row?.storageId) {
       return null;
     }
     return await ctx.storage.getUrl(row.storageId);
