@@ -60,7 +60,7 @@ export function PartnersSection() {
                   alt="NSBM Green University Town"
                   width={220}
                   height={90}
-                  className="max-h-full max-w-full w-auto h-auto object-contain"
+                  className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply"
                 />
               </a>
             ) : null}
@@ -78,7 +78,7 @@ export function PartnersSection() {
                   alt="University of Plymouth"
                   width={220}
                   height={90}
-                  className="max-h-full max-w-full w-auto h-auto object-contain"
+                  className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply"
                 />
               </a>
             ) : null}

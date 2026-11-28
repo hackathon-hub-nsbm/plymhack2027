@@ -129,13 +129,27 @@ export function MemoriesSection() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 z-10 bg-gradient-to-t from-[#060a07] via-[#060a07]/30 to-transparent opacity-90 pointer-events-none"
+                className="absolute inset-0 z-10 bg-gradient-to-t from-[#060a07]/95 via-[#060a07]/40 to-transparent pointer-events-none"
               />
-              <div className="absolute inset-0 z-20 flex flex-col justify-end p-4">
-                <h3 className="text-sm font-extrabold text-brand-paper mb-1 leading-tight">
+              <div
+                className={`absolute inset-0 z-20 flex flex-col justify-end ${
+                  idx === 0 ? "p-4" : "p-2.5"
+                }`}
+              >
+                <h3
+                  className={`${
+                    idx === 0 ? "text-sm mb-1" : "text-xs mb-0.5"
+                  } font-extrabold text-brand-paper leading-tight`}
+                >
                   {item.title}
                 </h3>
-                <p className="text-brand-paper/75 text-xs font-normal leading-relaxed line-clamp-2">
+                <p
+                  className={`text-brand-paper/75 font-normal leading-snug ${
+                    idx === 0
+                      ? "text-xs line-clamp-2"
+                      : "text-[11px] line-clamp-1"
+                  }`}
+                >
                   {item.caption}
                 </p>
               </div>

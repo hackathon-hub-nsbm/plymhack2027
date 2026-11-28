@@ -251,7 +251,7 @@ export function FooterSection() {
                       alt="NSBM Green University Town"
                       width={120}
                       height={36}
-                      className="h-full w-auto object-contain"
+                      className="h-full w-auto object-contain mix-blend-multiply"
                     />
                   </div>
                 ) : null}
@@ -262,7 +262,7 @@ export function FooterSection() {
                       alt="University of Plymouth"
                       width={130}
                       height={36}
-                      className="h-full w-auto object-contain"
+                      className="h-full w-auto object-contain mix-blend-multiply"
                     />
                   </div>
                 ) : null}

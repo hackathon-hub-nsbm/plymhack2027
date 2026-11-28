@@ -236,7 +236,7 @@ export function OcSection() {
 
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[16%] z-[2] bg-gradient-to-b from-[#060a07] via-[#060a07]/85 to-transparent pointer-events-none"
+                  className="absolute inset-x-0 top-0 h-[7%] z-[2] bg-gradient-to-b from-[#060a07]/65 to-transparent pointer-events-none"
                 />
 
                 <div

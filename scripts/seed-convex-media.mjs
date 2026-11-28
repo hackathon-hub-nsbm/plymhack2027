@@ -279,8 +279,139 @@ async function uploadBuffer(buffer, contentType) {
   return data.storageId;
 }
 
+async function cropAndCleanPortrait(rawBuffer) {
+  const meta = await sharp(rawBuffer).metadata();
+  const width = meta.width ?? 1080;
+  const height = meta.height ?? 1350;
+
+  const cropLeft = Math.round(width * 0.16);
+  const cropTop = Math.round(height * 0.235);
+  const cropWidth = Math.round(width * 0.68);
+  const cropHeight = Math.round(height * 0.445);
+
+  const outW = 640;
+  const outH = 860;
+  const { data } = await sharp(rawBuffer)
+    .extract({
+      left: cropLeft,
+      top: cropTop,
+      width: cropWidth,
+      height: cropHeight,
+    })
+    .resize({ width: outW, height: outH, fit: "cover", position: "top" })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const pixels = Uint8Array.from(data);
+  const maxZoneY = 185;
+  const mask = new Uint8Array(outW * maxZoneY);
+
+  for (let y = 0; y < maxZoneY; y++) {
+    for (let x = 0; x < outW; x++) {
+      const idx = (y * outW + x) * 3;
+      const r = pixels[idx];
+      const g = pixels[idx + 1];
+      const b = pixels[idx + 2];
+
+      const inSideZone = (y < 185 && x < 150) || (y < 155 && x > 440);
+      const inTopCenter = y < 105 && x >= 150 && x <= 440;
+
+      if (inSideZone && g > 46 && b >= r - 18 && g >= r - 10) {
+        mask[y * outW + x] = 1;
+      } else if (
+        inTopCenter &&
+        r > 155 &&
+        g > 160 &&
+        b > 155 &&
+        Math.abs(r - b) < 28
+      ) {
+        mask[y * outW + x] = 1;
+      }
+    }
+  }
+
+  const dilated = new Uint8Array(mask);
+  const radius = 3;
+  for (let y = 0; y < maxZoneY; y++) {
+    for (let x = 0; x < outW; x++) {
+      if (!mask[y * outW + x]) continue;
+      for (let dy = -radius; dy <= radius; dy++) {
+        const ny = y + dy;
+        if (ny < 0 || ny >= maxZoneY) continue;
+        for (let dx = -radius; dx <= radius; dx++) {
+          const nx = x + dx;
+          if (nx < 0 || nx >= outW) continue;
+          dilated[ny * outW + nx] = 1;
+        }
+      }
+    }
+  }
+
+  for (let y = 0; y < maxZoneY; y++) {
+    let sumR = 0;
+    let sumG = 0;
+    let sumB = 0;
+    let count = 0;
+    for (let x = 0; x < outW; x++) {
+      if (dilated[y * outW + x]) continue;
+      if (x > 165 && x < 430) continue;
+      const idx = (y * outW + x) * 3;
+      const r = pixels[idx];
+      const g = pixels[idx + 1];
+      const b = pixels[idx + 2];
+      if (r < 32 && g < 55 && b < 45) {
+        sumR += r;
+        sumG += g;
+        sumB += b;
+        count++;
+      }
+    }
+    const bgR = count > 0 ? Math.round(sumR / count) : 6;
+    const bgG = count > 0 ? Math.round(sumG / count) : 24;
+    const bgB = count > 0 ? Math.round(sumB / count) : 17;
+
+    for (let x = 0; x < outW; x++) {
+      if (!dilated[y * outW + x]) continue;
+      const idx = (y * outW + x) * 3;
+      pixels[idx] = bgR;
+      pixels[idx + 1] = bgG;
+      pixels[idx + 2] = bgB;
+    }
+  }
+
+  const buffer = await sharp(pixels, {
+    raw: { width: outW, height: outH, channels: 3 },
+  })
+    .webp({ quality: 88 })
+    .toBuffer();
+
+  return { buffer, width, height };
+}
+
 async function main() {
   mkdirSync(PREVIEW_DIR, { recursive: true });
+  const previewOnly = process.argv.includes("--preview-only");
+
+  if (previewOnly) {
+    for (const coord of COORDINATORS) {
+      const response = await fetch(coord.imageUrl, {
+        headers: { "User-Agent": "Mozilla/5.0" },
+      });
+      if (!response.ok) {
+        throw new Error(
+          `Failed to fetch ${coord.name} (${response.status}) from ${coord.instagramUrl}`,
+        );
+      }
+      const rawBuffer = Buffer.from(await response.arrayBuffer());
+      const { buffer, width, height } = await cropAndCleanPortrait(rawBuffer);
+      writeFileSync(join(PREVIEW_DIR, `${coord.slug}.webp`), buffer);
+      console.log(
+        `Previewed coordinator ${coord.order}/9: ${coord.name} (${width}x${height})`,
+      );
+    }
+    return;
+  }
 
   const uploadedBrandAssets = [
     {
@@ -378,25 +509,11 @@ async function main() {
       );
     }
     const rawBuffer = Buffer.from(await response.arrayBuffer());
-    const meta = await sharp(rawBuffer).metadata();
-    const width = meta.width ?? 1080;
-    const height = meta.height ?? 1350;
-
-    const cropLeft = Math.round(width * 0.16);
-    const cropTop = Math.round(height * 0.25);
-    const cropWidth = Math.round(width * 0.68);
-    const cropHeight = Math.round(height * 0.43);
-
-    const croppedWebp = await sharp(rawBuffer)
-      .extract({
-        left: cropLeft,
-        top: cropTop,
-        width: cropWidth,
-        height: cropHeight,
-      })
-      .resize({ width: 640, height: 860, fit: "cover", position: "top" })
-      .webp({ quality: 88 })
-      .toBuffer();
+    const {
+      buffer: croppedWebp,
+      width,
+      height,
+    } = await cropAndCleanPortrait(rawBuffer);
 
     writeFileSync(join(PREVIEW_DIR, `${coord.slug}.webp`), croppedWebp);
 
