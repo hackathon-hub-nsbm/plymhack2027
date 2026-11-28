@@ -1,89 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-black: #010814;
-  --color-brand-dark-blue: #041a3a;
-  --color-brand-sky: #5bb8ff;
-  --font-body: "TT Hoves Pro", system-ui, sans-serif;
+  --color-brand-black: #060a07;
+  --color-brand-panel: #0d1910;
+  --color-brand-moss: #132618;
+  --color-brand-emerald: #229a48;
+  --color-brand-acid: #8fe352;
+  --color-brand-crimson: #c81e24;
+  --color-brand-paper: #eef2e8;
+  --color-brand-amber: #d49b38;
+  --font-body: var(--font-space-grotesk), system-ui, sans-serif;
   --font-display:
-    "TT Hoves Pro Expanded", "TT Hoves Pro", system-ui, sans-serif;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro";
-  src: url("/fonts/TT Hoves Pro Trial Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro";
-  src: url("/fonts/TT Hoves Pro Trial Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro";
-  src: url("/fonts/TT Hoves Pro Trial Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro";
-  src: url("/fonts/TT Hoves Pro Trial Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro";
-  src: url("/fonts/TT Hoves Pro Trial ExtraBold.ttf") format("truetype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro";
-  src: url("/fonts/TT Hoves Pro Trial Black.ttf") format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro Expanded";
-  src: url("/fonts/TT Hoves Pro Trial Expanded Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro Expanded";
-  src: url("/fonts/TT Hoves Pro Trial Expanded Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TT Hoves Pro Expanded";
-  src: url("/fonts/TT Hoves Pro Trial Expanded Bold.ttf") format("truetype");
-  font-weight: 700 900;
-  font-style: normal;
-  font-display: swap;
+    var(--font-unbounded), var(--font-space-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
 :root {
-  --background: #010814;
-  --foreground: #ffffff;
+  --background: #060a07;
+  --foreground: #eef2e8;
 }
 
 @layer base {
@@ -96,7 +30,7 @@
   html {
     scrollbar-gutter: stable;
     font-size: 16px;
-    background-color: #010814;
+    background-color: #060a07;
   }
 
   @media (min-width: 768px) {
@@ -124,9 +58,9 @@
   }
 
   body {
-    color: #ffffff;
-    background: #010814;
-    font-family: "TT Hoves Pro", system-ui, sans-serif;
+    color: #eef2e8;
+    background: #060a07;
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -136,8 +70,9 @@
   h2,
   h3,
   h4 {
-    font-family: "TT Hoves Pro Expanded", "TT Hoves Pro", system-ui, sans-serif;
-    font-weight: 700;
+    font-family:
+      var(--font-unbounded), var(--font-space-grotesk), system-ui, sans-serif;
+    font-weight: 800;
   }
 }
 
@@ -156,15 +91,15 @@
   0%,
   to {
     box-shadow:
-      0 0 20px #5bb8ff40,
-      0 0 60px #1a6fd426,
-      inset 0 1px #ffffff26;
+      0 0 20px rgba(143, 227, 82, 0.25),
+      0 0 56px rgba(34, 154, 72, 0.22),
+      inset 0 1px rgba(238, 242, 232, 0.24);
   }
   50% {
     box-shadow:
-      0 0 40px #5bb8ff80,
-      0 0 120px #1a6fd44d,
-      inset 0 1px #ffffff40;
+      0 0 36px rgba(143, 227, 82, 0.5),
+      0 0 96px rgba(34, 154, 72, 0.36),
+      inset 0 1px rgba(238, 242, 232, 0.38);
   }
 }
 
@@ -174,46 +109,6 @@
   }
   to {
     transform: translate(300%) skew(-15deg);
-  }
-}
-
-@keyframes border-flow {
-  0% {
-    background-position: 0%;
-  }
-  50% {
-    background-position: 100%;
-  }
-  to {
-    background-position: 0%;
-  }
-}
-
-@keyframes particle-drift {
-  0% {
-    opacity: 0;
-    transform: translateY(0) translateX(0);
-  }
-  10% {
-    opacity: 0.6;
-  }
-  90% {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-80px) translateX(20px);
-  }
-}
-
-@keyframes text-reveal {
-  0% {
-    clip-path: inset(0 100% 0 0);
-    opacity: 0;
-  }
-  to {
-    clip-path: inset(0 0% 0 0);
-    opacity: 1;
   }
 }
 
@@ -329,13 +224,13 @@
     opacity: 0;
   }
   8% {
-    opacity: 0.5;
+    opacity: 0.45;
   }
   88% {
-    opacity: 0.13;
+    opacity: 0.14;
   }
   100% {
-    transform: translateY(-110vh) scale(1.4);
+    transform: translateY(-110vh) scale(1.3);
     opacity: 0;
   }
 }
@@ -346,18 +241,18 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-15px);
+    transform: translateY(-14px);
   }
 }
 
 @keyframes hero-ray-sway {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.5;
     transform: rotate(var(--ray-from));
   }
   50% {
-    opacity: 0.9;
+    opacity: 0.85;
     transform: rotate(var(--ray-to));
   }
 }
@@ -368,10 +263,10 @@
     transform: translateY(0) translateX(0);
   }
   15% {
-    opacity: 0.65;
+    opacity: 0.55;
   }
   85% {
-    opacity: 0.35;
+    opacity: 0.3;
   }
   100% {
     opacity: 0;
@@ -402,50 +297,67 @@
   }
 }
 
+.riddler-halftone {
+  background-image: radial-gradient(
+    rgba(143, 227, 82, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+.riddler-pinstripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(34, 154, 72, 0.055) 0 1px,
+    transparent 1px 22px
+  );
+}
+
 .eyebrow {
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: #5bb8ff;
-  font-family: "TT Hoves Pro", system-ui, sans-serif;
-  font-size: 0.75rem;
+  color: #8fe352;
+  font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
-  display: block;
+  display: inline-block;
 }
 
 .title-gradient {
   -webkit-text-fill-color: transparent;
-  background: linear-gradient(#ffffff 30%, #041a3a 100%);
+  background: linear-gradient(180deg, #eef2e8 30%, #4ec96c 100%);
   -webkit-background-clip: text;
   background-clip: text;
 }
 
 .glass-card {
-  -webkit-backdrop-filter: blur(20px) saturate(1.8);
-  backdrop-filter: blur(20px) saturate(1.8);
-  background: #041a3a73;
-  border: 1px solid #5bb8ff1f;
-  border-radius: 24px;
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  background: rgba(13, 25, 16, 0.72);
+  border: 1px solid rgba(143, 227, 82, 0.16);
+  border-radius: 20px;
 }
 
 .btn-primary {
-  letter-spacing: 0.02em;
-  color: #ffffff;
+  letter-spacing: 0.04em;
+  color: #eef2e8;
   cursor: pointer;
   background:
-    linear-gradient(135deg, #1a6fd4 0%, #5bb8ff 60%, #1a6fd4 100%) 0 0 / 200%
+    linear-gradient(135deg, #124925 0%, #229a48 56%, #14532d 100%) 0 0 / 200%
     200%;
-  border: 1px solid #ffffff33;
-  border-radius: 100px;
+  border: 1px solid rgba(143, 227, 82, 0.45);
+  border-radius: 9999px;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  padding: 16px 40px;
-  font-size: 1.0625rem;
-  font-weight: 600;
+  padding: 15px 38px;
+  font-size: 1rem;
+  font-weight: 700;
   transition:
     transform 0.25s,
-    opacity 0.25s;
+    opacity 0.25s,
+    border-color 0.25s;
   animation: 3s ease-in-out infinite glow-pulse;
   display: inline-flex;
   position: relative;
@@ -454,7 +366,12 @@
 
 .btn-primary::before {
   content: "";
-  background: linear-gradient(90deg, #00000000, #ffffff59, #00000000);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(238, 242, 232, 0.35),
+    transparent
+  );
   width: 60%;
   height: 100%;
   animation: 3.5s infinite shimmer;
@@ -466,49 +383,35 @@
 
 .btn-primary:hover {
   transform: translateY(-2px) scale(1.03);
+  border-color: rgba(143, 227, 82, 0.85);
 }
 
 .btn-secondary {
-  letter-spacing: 0.03em;
-  color: #ffffffe6;
+  letter-spacing: 0.04em;
+  color: rgba(238, 242, 232, 0.9);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
   cursor: pointer;
-  background: #ffffff0a;
-  border: 1px solid #5bb8ff40;
-  border-radius: 100px;
+  background: rgba(13, 25, 16, 0.5);
+  border: 1px solid rgba(143, 227, 82, 0.28);
+  border-radius: 9999px;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  padding: 15px 40px;
-  font-size: 1.0625rem;
-  font-weight: 500;
+  padding: 14px 36px;
+  font-size: 0.95rem;
+  font-weight: 600;
   transition: all 0.3s;
   display: inline-flex;
   position: relative;
   overflow: hidden;
 }
 
-.btn-secondary::after {
-  content: "";
-  opacity: 0;
-  background: linear-gradient(135deg, #5bb8ff1f 0%, #00000000 100%);
-  border-radius: 100px;
-  transition: opacity 0.3s;
-  position: absolute;
-  inset: 0;
-}
-
 .btn-secondary:hover {
-  color: #ffffff;
-  background: #5bb8ff14;
-  border-color: #5bb8ff8c;
+  color: #eef2e8;
+  background: rgba(34, 154, 72, 0.16);
+  border-color: rgba(143, 227, 82, 0.65);
   transform: translateY(-2px);
-  box-shadow: 0 8px 32px #5bb8ff26;
-}
-
-.btn-secondary:hover::after {
-  opacity: 1;
 }
 
 .dl-icon {
@@ -553,21 +456,21 @@
 
 .siri-orb {
   isolation: isolate;
-  background: radial-gradient(circle, #0a3878, #041a3a);
+  background: radial-gradient(circle, #132618, #060a07);
   border-radius: 9999px;
   flex: none;
   display: inline-block;
   position: relative;
   overflow: hidden;
   box-shadow:
-    0 0 10px #5bb8ff73,
-    inset 0 0 6px #ffffff2e;
+    0 0 12px rgba(143, 227, 82, 0.45),
+    inset 0 0 6px rgba(238, 242, 232, 0.22);
 }
 
 .siri-orb::before {
   content: "";
   filter: blur(5px);
-  background: conic-gradient(#5bb8ff, #1a6fd4, #8b5cf6, #22d3ee, #5bb8ff);
+  background: conic-gradient(#8fe352, #229a48, #c81e24, #14532d, #8fe352);
   animation: 5s linear infinite siri-rotate;
   position: absolute;
   inset: -45%;
@@ -577,8 +480,16 @@
   mix-blend-mode: screen;
   filter: blur(4px);
   background:
-    radial-gradient(40% 40% at 30% 30%, #5bb8fff2, #00000000 60%),
-    radial-gradient(40% 40% at 70% 68%, #8b5cf6bf, #00000000 60%);
+    radial-gradient(
+      40% 40% at 30% 30%,
+      rgba(143, 227, 82, 0.92),
+      transparent 60%
+    ),
+    radial-gradient(
+      40% 40% at 70% 68%,
+      rgba(200, 30, 36, 0.65),
+      transparent 60%
+    );
   animation: 7s ease-in-out infinite siri-drift;
   position: absolute;
   inset: -20%;
@@ -586,7 +497,11 @@
 
 .siri-orb__gloss {
   border-radius: inherit;
-  background: radial-gradient(58% 48% at 34% 26%, #ffffff8c, #00000000 60%);
+  background: radial-gradient(
+    58% 48% at 34% 26%,
+    rgba(238, 242, 232, 0.55),
+    transparent 60%
+  );
   position: absolute;
   inset: 0;
 }
@@ -598,93 +513,8 @@
   }
 }
 
-.vimeo-volume {
-  appearance: none;
-  cursor: pointer;
-  background: #ffffff40;
-  border-radius: 999px;
-  height: 4px;
-}
-
-.vimeo-volume::-webkit-slider-thumb {
-  appearance: none;
-  background: #ffffff;
-  border-radius: 50%;
-  width: 11px;
-  height: 11px;
-  box-shadow: 0 0 6px #5bb8ff99;
-}
-
-.vimeo-volume::-moz-range-thumb {
-  background: #ffffff;
-  border: none;
-  border-radius: 50%;
-  width: 11px;
-  height: 11px;
-  box-shadow: 0 0 6px #5bb8ff99;
-}
-
 .scroll-dot {
   animation: 1.8s ease-in-out infinite scroll-bounce;
-}
-
-.stat-card {
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  background: #0a387814;
-  border: 1px solid #5bb8ff1a;
-  border-radius: 20px;
-  padding: 24px;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
-  box-shadow:
-    0 8px 32px #00000033,
-    0 0 15px #5bb8ff0a;
-}
-
-.stat-card::before {
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  background: linear-gradient(135deg, #5bb8ff1a 0%, #00000000 100%);
-  transition: opacity 0.4s;
-  position: absolute;
-  inset: 0;
-}
-
-.stat-card:hover {
-  background: #0a387826;
-  border-color: #5bb8ff4d;
-  transform: translateY(-5px);
-  box-shadow:
-    0 15px 35px #00000040,
-    0 0 25px #5bb8ff2e;
-}
-
-.stat-card:hover::before {
-  opacity: 1;
-}
-
-.stat-number {
-  -webkit-text-fill-color: transparent;
-  background: linear-gradient(135deg, #ffffff 30%, #5bb8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  margin-bottom: 8px;
-  font-family: "TT Hoves Pro Expanded", "TT Hoves Pro", system-ui, sans-serif;
-  font-size: clamp(2rem, 3vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1;
-  transition: all 0.4s;
-  display: inline-block;
-}
-
-.stat-card:hover .stat-number {
-  -webkit-text-fill-color: transparent;
-  background: linear-gradient(135deg, #5bb8ff 30%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 .footer-circle-spin {
@@ -695,9 +525,9 @@
 .social-glass {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  color: #ffffff80;
-  background: #ffffff0f;
-  border: 1px solid #ffffff26;
+  color: rgba(238, 242, 232, 0.55);
+  background: rgba(238, 242, 232, 0.05);
+  border: 1px solid rgba(143, 227, 82, 0.16);
   border-radius: 50%;
   justify-content: center;
   align-items: center;
@@ -710,23 +540,18 @@
     border-color 0.25s;
   display: flex;
   box-shadow:
-    inset 0 1px #ffffff26,
-    0 4px 20px #0000004d;
+    inset 0 1px rgba(238, 242, 232, 0.14),
+    0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 .social-glass:hover {
-  color: #ffffff;
-  background: #1a6fd440;
-  border-color: #5bb8ff80;
+  color: #eef2e8;
+  background: rgba(34, 154, 72, 0.28);
+  border-color: rgba(143, 227, 82, 0.65);
   box-shadow:
-    inset 0 1px #ffffff33,
-    0 0 20px #1a6fd466,
-    0 4px 20px #0000004d;
-}
-
-.ai-glow-spill-mask {
-  -webkit-mask-image: radial-gradient(100% 100%, #00000000 50%, #000000 100%);
-  mask-image: radial-gradient(100% 100%, #00000000 50%, #000000 100%);
+    inset 0 1px rgba(238, 242, 232, 0.24),
+    0 0 20px rgba(34, 154, 72, 0.45),
+    0 4px 20px rgba(0, 0, 0, 0.45);
 }
 
 .hide-scrollbar {
@@ -741,8 +566,8 @@
 .preloader {
   z-index: 9999;
   opacity: 1;
-  background: #010814
-    radial-gradient(150% 100% at 50% 130%, #041a3a 0%, #010814 60%);
+  background: #060a07
+    radial-gradient(150% 100% at 50% 130%, #0d1910 0%, #060a07 60%);
   justify-content: center;
   align-items: center;
   transition: opacity 0.5s;
@@ -757,7 +582,7 @@
 }
 
 .preloader__logo-wrap {
-  width: clamp(150px, 26vw, 260px);
+  width: clamp(180px, 28vw, 280px);
   position: relative;
 }
 
@@ -779,15 +604,15 @@
   inset: 0;
   -webkit-mask-image: linear-gradient(
     90deg,
-    #00000000 0% 40%,
-    #fffffff2 50%,
-    #00000000 60% 100%
+    transparent 0% 40%,
+    rgba(238, 242, 232, 0.95) 50%,
+    transparent 60% 100%
   );
   mask-image: linear-gradient(
     90deg,
-    #00000000 0% 40%,
-    #fffffff2 50%,
-    #00000000 60% 100%
+    transparent 0% 40%,
+    rgba(238, 242, 232, 0.95) 50%,
+    transparent 60% 100%
   );
   -webkit-mask-position: -140% 0;
   mask-position: -140% 0;
@@ -806,7 +631,7 @@
 
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #5bb8ff2e transparent;
+  scrollbar-color: rgba(143, 227, 82, 0.25) transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -818,17 +643,17 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #5bb8ff2e;
-  border: 1px solid #ffffff0d;
+  background: rgba(143, 227, 82, 0.25);
+  border: 1px solid rgba(238, 242, 232, 0.06);
   border-radius: 999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #5bb8ff61;
+  background: rgba(143, 227, 82, 0.5);
 }
 
 .partners-marquee-track {
-  animation: 42s linear infinite partners-marquee;
+  animation: 38s linear infinite partners-marquee;
   will-change: transform;
 }
 

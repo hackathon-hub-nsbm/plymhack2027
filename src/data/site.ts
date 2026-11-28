@@ -12,20 +12,21 @@ export interface StatItem {
 }
 
 export interface CriteriaItem {
+  code: string;
   title: string;
   description: string;
-  icon: string;
+  assetKey: string;
   gridColor: string;
-  rotation: number;
 }
 
 export interface TimelineMilestone {
+  caseNumber: string;
   date: string;
   title: string;
   description: string;
   position: "above" | "below" | "center";
   leftVw: number;
-  bgSrc: string;
+  bgAssetKey: string;
   bgLeftVw: number;
   isGrandFinal?: boolean;
 }
@@ -36,33 +37,17 @@ export interface AwardItem {
   prize: string;
   sublabel: string;
   footer: string;
-  badge: string;
+  assetKey: string;
   tier: "gold" | "silver" | "bronze";
   colors: string;
   accentHex: string;
   glowRgba: string;
   borderRgba: string;
-  shadowColor: string;
 }
 
-export interface MemoryItem {
-  title: string;
-  caption: string;
-  src: string;
-  featuredDesktop?: boolean;
-}
-
-export interface CoordinatorItem {
+export interface PartnerSlot {
+  key: string;
   name: string;
-  role: string;
-  image: string;
-  email: string;
-  phone?: string;
-}
-
-export interface PartnerItem {
-  name: string;
-  logo: string;
   href?: string;
 }
 
@@ -88,26 +73,24 @@ export interface AiPromptItem {
 
 export const siteConfig = {
   meta: {
-    title:
-      "hackX 11.0 — Sri Lanka's Premier Inter-University Startup Challenge",
+    title: "PlymHack 2027 | NSBM's Premier Inter-University Hackathon",
     description:
-      "Where university students turn bold ideas into real ventures. Backed by the nation. Built by students. Eleven years running.",
+      "Organized by Hackathon Hub NSBM in affiliation with NSBM Green University Town and the University of Plymouth. Solve the riddle, build under pressure, and ship real impact.",
     keywords: [
-      "hackX",
-      "hackX 11.0",
-      "startup challenge",
-      "Sri Lanka",
-      "inter-university",
-      "University of Kelaniya",
-      "student startups",
-      "entrepreneurship",
+      "PlymHack",
+      "PlymHack 2027",
+      "Hackathon Hub NSBM",
+      "NSBM Green University",
+      "University of Plymouth",
+      "Sri Lanka hackathon",
+      "student developers",
     ],
-    siteName: "hackX 11.0",
-    favicon: "/Xlogo-favicon.png",
-    ogImage: "/hackxlogo.webp",
+    siteName: "PlymHack 2027",
   },
-  logo: "/hackxlogo.webp",
-  logoAlt: "hackX Logo",
+  logoAssetKey: "brand.eventLogo",
+  plymouthLogoKey: "brand.plymouthLogo",
+  nsbmLogoKey: "brand.nsbmLogo",
+  logoAlt: "PlymHack 2027 Logo",
   nav: [
     { label: "About", href: "#about", id: "about" },
     { label: "Timeline", href: "#timeline", id: "timeline" },
@@ -120,398 +103,252 @@ export const siteConfig = {
     href: "#oc",
   },
   hero: {
-    line1: "Sri Lanka's Premier",
-    line2: "Inter-University Startup",
-    line3: "Challenge.",
+    caseLabel: "CASE FILE // PLYMHACK 2027",
+    line1: "NSBM's Premier",
+    line2: "Inter-University",
+    line3: "Hackathon.",
     subtitle:
-      "Where university students transform bold ideas into opportunities.",
-    ctaLabel: "Learn More",
+      "Every great breakthrough starts with a harder question. Decode real-world problems and build solutions that hold up under pressure.",
+    ctaLabel: "Enter The Arena",
     ctaHref: "#about",
-    scrollLabel: "Scroll to explore",
-    bgImage: "/Hero - BG Img.webp",
-    frontImage: "/Hero Front Layer New.webp",
+    scrollLabel: "Scroll to investigate",
+    bgAssetKey: "hero.bg",
+    frontAssetKey: "hero.front",
   },
   about: {
+    eyebrow: "DOSSIER 01 // OVERVIEW",
     headingPrefix: "What is",
-    headingBrand: "hackX?",
+    headingBrand: "PlymHack?",
     paragraphs: [
-      "hackX 11.0 is Sri Lanka's premier inter-university startup challenge, organized by the Industrial Management Science Students' Association at the Department of Industrial Management, University of Kelaniya.",
-      "hackX provides a platform for undergraduate students to work in teams and transform real-world problems into innovative solutions with startup potential. Whether it is a product, service, or technology-driven solution, participants will receive guidance, mentorship, and industry exposure through multiple phases of the competition to help develop, validate, and refine their ideas into viable business ventures.",
+      "PlymHack 2027 is an inter-university software engineering and innovation hackathon organized by Hackathon Hub NSBM at NSBM Green University Town, in affiliation with the University of Plymouth.",
+      "Undergraduates team up to crack high-stakes problem statements, architect working prototypes, and pitch before industry engineers and academic mentors. From initial blueprint to final demo, teams test their logic, speed, and craftsmanship against the clock.",
     ],
     bookletLabel: "Delegate Booklet",
-    bookletHref: "/hackX-11.0-Delegate-Booklet.pdf",
     stats: [
       {
-        value: "11",
-        label: "Editions",
-        sublabel: "MORE THAN A DECADE OF INNOVATION",
+        value: "2027",
+        label: "Edition",
+        sublabel: "NEXT CHAPTER AT NSBM",
       },
       {
-        value: "25+",
-        label: "Universities",
-        sublabel: "REPRESENTED NATIONWIDE",
+        value: "24H",
+        label: "Build Sprint",
+        sublabel: "CODE · COMPETE · CONQUER",
       },
       {
-        value: "265+",
-        label: "Teams Participating",
-        sublabel: "REGISTERED IN 2025",
+        value: "100+",
+        label: "Builders",
+        sublabel: "UNDERGRADUATES NATIONWIDE",
         featured: true,
       },
     ] satisfies StatItem[],
     floatingArtifacts: {
-      topLeft: "/section 2/Top left.webp",
-      topRight: "/section 2/Top Right.webp",
-      bottomCenter: "/section 2/Bottom Center.webp",
+      topLeft: "about.topLeft",
+      topRight: "about.topRight",
+      bottomCenter: "about.bottomCenter",
     },
     video: {
-      caption: "Recap of hackX National Hackathon Series 2025",
-      vimeoId: "1203805610",
-      durationSeconds: 65,
+      caption: "PlymHack 2027 Official Recap & Teaser Reel",
+      placeholderTitle: "TRANSMISSION PENDING",
+      placeholderSubtitle:
+        "Official highlight reel will go live here ahead of PlymHack 2027.",
     },
   },
   criteria: {
+    eyebrow: "DOSSIER 02 // ELIGIBILITY",
     heading: "Who Can Compete",
     items: [
       {
-        title: "Go Solo or Build a Team",
+        code: "01",
+        title: "Form Your Squad",
         description:
-          "Participate individually or form a team of two to five members. All team members must be currently enrolled undergraduates from the same university or higher education institute.",
-        icon: "/criteria-images/icon-1.webp",
-        gridColor: "#5BB8FF25",
-        rotation: 20,
+          "Compete in undergraduate teams from recognized universities and higher education institutes across Sri Lanka. Bring engineers, designers, and problem solvers together.",
+        assetKey: "criteria.icon1",
+        gridColor: "#8FE35225",
       },
       {
-        title: "Your Idea",
+        code: "02",
+        title: "Crack The Brief",
         description:
-          "Present an innovative startup idea, product, service, or solution that addresses a real-world problem or creates meaningful value. Your idea should demonstrate originality, practical potential, and the ability to grow into a sustainable venture.",
-        icon: "/criteria-images/icon-2.webp",
-        gridColor: "#1A6FD425",
-        rotation: -20,
+          "Decode the challenge track and deliver a working, testable product that addresses a real problem with originality, clean execution, and practical value.",
+        assetKey: "criteria.icon2",
+        gridColor: "#229A4830",
       },
       {
-        title: "Start Your Journey",
+        code: "03",
+        title: "Zero Entry Fee",
         description:
-          "Participation is completely free with no registration fees or prerequisites. Simply sign up, submit your proposal, and let your idea do the talking.",
-        icon: "/criteria-images/icon-3.webp",
-        gridColor: "#5BB8FF25",
-        rotation: 20,
+          "Participation is free across every round. Register your squad, submit your initial concept, and let your build speak on demo day.",
+        assetKey: "criteria.icon3",
+        gridColor: "#C81E2425",
       },
     ] satisfies CriteriaItem[],
   },
   timeline: {
+    eyebrow: "DOSSIER 03 // SEQUENCE",
     heading: "Your Journey",
-    subtitleLine1: "Every great venture starts somewhere.",
-    subtitleLine2: "Yours starts here.",
+    subtitleLine1: "Every puzzle unfolds in stages.",
+    subtitleLine2: "Follow the trail to the finale.",
     skipLabel: "Skip Timeline",
-    mountainSrc: "/timeline mountain.webp",
-    ruinsMidSrc: "/horizontal timeline/2.webp",
-    ruinsEndSrc: "/horizontal timeline/3.webp",
+    mountainKey: "timeline.mountain",
+    ruinsMidKey: "timeline.ruinsMid",
+    ruinsEndKey: "timeline.ruinsEnd",
     milestones: [
       {
-        date: "July 4",
+        caseNumber: "PHASE 01",
+        date: "Stage 01",
         title: "Registrations Open",
         description:
-          "Create your team and secure your place in Sri Lanka's premier inter-university startup challenge.",
+          "Assemble your team and lock in your spot for PlymHack 2027 at NSBM Green University Town.",
         position: "above",
         leftVw: 90,
-        bgSrc: "/timeline-bgs/registration.webp",
+        bgAssetKey: "timeline.bg1",
         bgLeftVw: 69,
       },
       {
-        date: "Aug 21",
-        title: "Proposal Submission",
+        caseNumber: "PHASE 02",
+        date: "Stage 02",
+        title: "Proposal & Screening",
         description:
-          "Present your concept through a proposal and introductory video showcasing your problem and solution.",
+          "Submit your architecture brief and concept pitch to advance into the main hackathon roster.",
         position: "below",
         leftVw: 115,
-        bgSrc: "/timeline-bgs/Proposal Submission.webp",
+        bgAssetKey: "timeline.bg2",
         bgLeftVw: 94,
       },
       {
-        date: "Sep – Oct",
-        title: "designX Workshops",
+        caseNumber: "PHASE 03",
+        date: "Stage 03",
+        title: "Pre-Hack Workshops",
         description:
-          "Refine your model and gain insights through expert-led startup development workshops.",
+          "Sharpen system design, UI craft, and pitching fundamentals with mentors from industry and academia.",
         position: "above",
         leftVw: 140,
-        bgSrc: "/timeline-bgs/Workshops.webp",
+        bgAssetKey: "timeline.bg3",
         bgLeftVw: 119,
       },
       {
-        date: "October 3",
-        title: "ideaX: Semi-Finals",
+        caseNumber: "PHASE 04",
+        date: "Stage 04",
+        title: "Build Sprint",
         description:
-          "Pitch before an expert judging panel and compete for a place among the nation's top startup teams.",
+          "Ship your working prototype against the clock with live mentor reviews and technical checkpoints.",
         position: "below",
         leftVw: 165,
-        bgSrc: "/timeline-bgs/Semi FInals.webp",
+        bgAssetKey: "timeline.bg4",
         bgLeftVw: 144,
       },
       {
-        date: "November 11",
-        title: "Grand Finals",
+        caseNumber: "FINAL PHASE",
+        date: "Grand Finale",
+        title: "Final Showcase",
         description:
-          "Take the national stage before industry leaders, investors, and distinguished guests.",
+          "Present your finished build on the main stage before judges, industry partners, and university leadership.",
         position: "center",
         leftVw: 230,
-        bgSrc: "/timeline-bgs/Finals.webp",
+        bgAssetKey: "timeline.bg5",
         bgLeftVw: 179,
         isGrandFinal: true,
       },
     ] satisfies TimelineMilestone[],
   },
   rewards: {
-    heading: "hackX 11.0 AWARDS",
+    eyebrow: "DOSSIER 04 // BOUNTY",
+    heading: "PLYMHACK 2027 AWARDS",
     subtitle:
-      "Celebrating innovation with remarkable rewards and opportunities for the next generation of entrepreneurs.",
+      "Recognizing the sharpest teams with cash awards, mentorship, and national industry visibility.",
     perks:
-      "Expert mentorship · Industry networking opportunities · National recognition · Investor exposure · Startup development support",
+      "Industry mentorship · Technical code reviews · Swag & certificates · Recruiting visibility · Community spotlight",
     items: [
       {
         rank: "1st",
         title: "Champions",
-        prize: "LKR 200,000",
-        sublabel: "CASH PRIZE",
-        footer: "GRAND FINALS · hackX 11.0",
-        badge: "/winner-cards/1.webp",
+        prize: "TBA",
+        sublabel: "GRAND PRIZE POOL",
+        footer: "GRAND FINALE · PLYMHACK 2027",
+        assetKey: "rewards.gold",
         tier: "gold",
-        colors: "#D4AF37,#E6C27A,#AA8825,#F3D88D",
-        accentHex: "#D4AF37",
-        glowRgba: "rgba(212, 175, 55, 0.44)",
-        borderRgba: "rgba(212, 175, 55, 0.28)",
-        shadowColor: "rgba(212, 175, 55, 0.16)",
+        colors: "#D49B38,#8FE352,#9B6B1E,#F2D078",
+        accentHex: "#D49B38",
+        glowRgba: "rgba(212, 155, 56, 0.42)",
+        borderRgba: "rgba(212, 155, 56, 0.34)",
       },
       {
         rank: "2nd",
         title: "First Runners-Up",
-        prize: "LKR 150,000",
-        sublabel: "CASH PRIZE",
-        footer: "GRAND FINALS · hackX 11.0",
-        badge: "/winner-cards/2.webp",
+        prize: "TBA",
+        sublabel: "CASH AWARD & PERKS",
+        footer: "GRAND FINALE · PLYMHACK 2027",
+        assetKey: "rewards.silver",
         tier: "silver",
-        colors: "#C0C8D8,#E8ECF4,#9098A8,#D8DDE8",
-        accentHex: "#C0C8D8",
-        glowRgba: "rgba(192, 200, 216, 0.35)",
-        borderRgba: "rgba(192, 200, 216, 0.22)",
-        shadowColor: "rgba(192, 200, 216, 0.12)",
+        colors: "#8FE352,#EEF2E8,#229A48,#B8D8B0",
+        accentHex: "#B8D8B0",
+        glowRgba: "rgba(143, 227, 82, 0.30)",
+        borderRgba: "rgba(143, 227, 82, 0.24)",
       },
       {
         rank: "3rd",
         title: "Second Runners-Up",
-        prize: "LKR 125,000",
-        sublabel: "CASH PRIZE",
-        footer: "GRAND FINALS · hackX 11.0",
-        badge: "/winner-cards/3.webp",
+        prize: "TBA",
+        sublabel: "CASH AWARD & PERKS",
+        footer: "GRAND FINALE · PLYMHACK 2027",
+        assetKey: "rewards.bronze",
         tier: "bronze",
-        colors: "#CD7F32,#E8A060,#A05828,#D4944A",
-        accentHex: "#CD8B4A",
-        glowRgba: "rgba(205, 139, 74, 0.35)",
-        borderRgba: "rgba(205, 139, 74, 0.22)",
-        shadowColor: "rgba(205, 139, 74, 0.12)",
+        colors: "#C81E24,#D49B38,#8E1A1E,#E07A5F",
+        accentHex: "#D97A54",
+        glowRgba: "rgba(200, 30, 36, 0.32)",
+        borderRgba: "rgba(200, 30, 36, 0.26)",
       },
     ] satisfies AwardItem[],
   },
   memories: {
+    eyebrow: "DOSSIER 05 // EVIDENCE",
     heading: "Moments of Innovation",
     subtitle:
-      "Experience the highlights, energy, and unforgettable moments that have defined hackX 10.0 last year.",
-    ctaPrompt: "Every name on that list started with one idea. What is yours?",
-    ctaLabel: "Learn More",
+      "Highlights, late-night builds, and unforgettable scenes from PlymHack at NSBM Green University Town.",
+    ctaPrompt: "Think your squad can crack PlymHack 2027?",
+    ctaLabel: "Meet The Crew",
     ctaHref: "#oc",
-    items: [
-      {
-        title: "Opening Ceremony",
-        caption: "Kicking off a day of innovation",
-        src: "/Memories/Opening Ceremony.webp",
-        featuredDesktop: true,
-      },
-      {
-        title: "Networking Moments",
-        caption: "Building connections beyond the competition",
-        src: "/Memories/Networking Moments.webp",
-      },
-      {
-        title: "Focused Audience",
-        caption: "Engaged minds absorbing every presentation",
-        src: "/Memories/Focused Audience.webp",
-      },
-      {
-        title: "Team Showcase",
-        caption: "Confident innovators ready to make an impact",
-        src: "/Memories/Team Showcase.webp",
-      },
-      {
-        title: "Expert Deliberation",
-        caption: "Judges evaluating ideas with insight",
-        src: "/Memories/Expert Deliberation.webp",
-      },
-      {
-        title: "Prize Presentation",
-        caption: "Celebrating innovation and outstanding achievement",
-        src: "/Memories/Prize Presentation.webp",
-      },
-      {
-        title: "Official Merchandise",
-        caption: "A memory to wear beyond the event",
-        src: "/Memories/Official Merch.webp",
-      },
-      {
-        title: "The Team",
-        caption: "The team behind hackX National Hackathon Series 2025",
-        src: "/Memories/The Team.webp",
-      },
-    ] satisfies MemoryItem[],
   },
   oc: {
+    eyebrow: "DOSSIER 06 // COMMITTEE",
     heading: "Contact Us",
     subtitle:
-      "Have a question? Reach the right person directly. Our team is ready to assist you every step of the way.",
-    members: [
-      {
-        name: "Praveen Madawalage",
-        role: "Chief Coordinator",
-        image: "/OC/Praveen.webp",
-        email: "praveen.hackx@gmail.com",
-        phone: "+94772868600",
-      },
-      {
-        name: "Tharushi Kulathunga",
-        role: "Chief Coordinator",
-        image: "/OC/Tharushi.webp",
-        email: "tharushi.hackx@gmail.com",
-        phone: "+94707253446",
-      },
-      {
-        name: "Sameera Ekanayaka",
-        role: "Financial Coordinator",
-        image: "/OC/Sameera.webp",
-        email: "sameera.hackx@gmail.com",
-      },
-      {
-        name: "Imasha Karunathilaka",
-        role: "Financial Coordinator",
-        image: "/OC/Imasha.webp",
-        email: "imashaa.hackx@gmail.com",
-      },
-      {
-        name: "Tharindu Dhanushka",
-        role: "Partnership Coordinator",
-        image: "/OC/Tharindu.webp",
-        email: "tharindu.hackx@gmail.com",
-      },
-      {
-        name: "Thilini Bhagya",
-        role: "Partnership Coordinator",
-        image: "/OC/Thilini.webp",
-        email: "thilini.hackx@gmail.com",
-      },
-      {
-        name: "Charith Fonseka",
-        role: "Marketing Coordinator",
-        image: "/OC/Charith.webp",
-        email: "charith.hackx@gmail.com",
-      },
-      {
-        name: "Manumi Senevirathna",
-        role: "Marketing Coordinator",
-        image: "/OC/Manumi.webp",
-        email: "manumi.hackx@gmail.com",
-      },
-    ] satisfies CoordinatorItem[],
+      "Meet the Hackathon Hub NSBM 2026/27 executive committee behind PlymHack 2027. Direct contact channels will open soon.",
   },
   partners: {
-    eyebrow: "Backed By",
+    eyebrow: "AFFILIATED & BACKED BY",
     heading: "Our Partners",
-    subtitle: "Powering Sri Lanka's next generation of innovators.",
-    items: [
-      {
-        name: "Ministry of Science & Technology",
-        logo: "/partners-logos/01-ministry.png",
-        href: "https://most.gov.lk",
-      },
-      {
-        name: "National Science Foundation",
-        logo: "/partners-logos/02-nsf.png",
-        href: "https://www.nsf.gov.lk",
-      },
-      {
-        name: "Evonsys",
-        logo: "/partners-logos/03-evonsys.png",
-        href: "https://www.evonsys.com",
-      },
-      {
-        name: "Lionbit",
-        logo: "/partners-logos/04-lionbit.png",
-        href: "https://lionbit.cc",
-      },
-      {
-        name: "nVentures",
-        logo: "/partners-logos/05-nventures.png",
-        href: "https://nventures.sg",
-      },
-      {
-        name: "Generation Alpha",
-        logo: "/partners-logos/06-generation-alpha.png",
-      },
-      {
-        name: "SLASSCOM",
-        logo: "/partners-logos/07-slasscom.png",
-        href: "https://slasscom.lk",
-      },
-      {
-        name: "TiE Colombo",
-        logo: "/partners-logos/08-tie-colombo.png",
-        href: "https://colombo.tie.org",
-      },
-      {
-        name: "Virtusa",
-        logo: "/partners-logos/09-virtusa.png",
-        href: "https://www.virtusa.com",
-      },
-      {
-        name: "Helakuru & Esana",
-        logo: "/partners-logos/10-helakuru-esana.png",
-        href: "https://www.helakuru.lk",
-      },
-      {
-        name: "Escape The Room",
-        logo: "/partners-logos/11-escape-the-room.png",
-        href: "https://escapetheroom.lk",
-      },
-      {
-        name: "Waters Edge",
-        logo: "/partners-logos/12-waters-edge.png",
-        href: "https://www.watersedge.lk",
-      },
-      {
-        name: "XtreamYouth",
-        logo: "/partners-logos/13-xtreamyouth.png",
-        href: "https://www.xtreamyouth.com",
-      },
-      {
-        name: "Perfect Events",
-        logo: "/partners-logos/14-perfect-events.png",
-      },
-    ] satisfies PartnerItem[],
+    subtitle:
+      "Presented in affiliation with NSBM Green University Town and the University of Plymouth, alongside our upcoming industry partners.",
+    slots: [
+      { key: "partners.slot1", name: "Partner 1" },
+      { key: "partners.slot2", name: "Partner 2" },
+      { key: "partners.slot3", name: "Partner 3" },
+      { key: "partners.slot4", name: "Partner 4" },
+      { key: "partners.slot5", name: "Partner 5" },
+      { key: "partners.slot6", name: "Partner 6" },
+    ] as readonly PartnerSlot[],
   },
   faq: {
+    eyebrow: "DOSSIER 07 // INTERROGATION",
     heading: "Frequently Asked Questions",
-    diverImage: "/FAQ Image.webp",
+    characterAssetKey: "faq.character",
     items: [
       {
         number: "01",
         category: "ELIGIBILITY",
-        question: "Who can register for hackX 11.0?",
+        question: "Who can register for PlymHack 2027?",
         answer:
-          "hackX is open to undergraduate students from recognized universities and higher education institutions in Sri Lanka.",
+          "PlymHack 2027 is open to currently enrolled undergraduate students from recognized universities and higher education institutions in Sri Lanka.",
         curveY: 225,
       },
       {
         number: "02",
         category: "TEAMS",
-        question: "How many people can be in a team?",
+        question: "How many members can be on a team?",
         answer:
-          "You can participate individually or as a team of up to five members. All team members must be undergraduates from the same university or higher education institute.",
+          "Students form undergraduate teams according to the official PlymHack 2027 registration guidelines. Full team size rules and track allocations will be published when registrations open.",
         curveY: 20,
       },
       {
@@ -519,135 +356,135 @@ export const siteConfig = {
         category: "FEES",
         question: "Is there a registration fee?",
         answer:
-          "No. Registration is completely free, and no fee is charged at any stage of the competition.",
+          "No. Participation in PlymHack 2027 is completely free across all stages of the event.",
         curveY: -70,
       },
       {
         number: "04",
         category: "PROTOTYPE",
-        question: "Do I need a finished product to register?",
+        question: "Do we need a finished product before the hackathon?",
         answer:
-          "No. A prototype is not required during the initial stages. However, teams that advance to the Semi-Finals and Grand Finals will be expected to demonstrate a fully or partially developed prototype to validate their solution.",
+          "No. Teams submit an initial idea proposal for screening and build their working prototype during the official hackathon sprint before demoing to the judges.",
         curveY: -160,
       },
       {
         number: "05",
-        category: "IDEAS",
-        question: "What type of ideas can be submitted?",
+        category: "TRACKS",
+        question: "What kinds of solutions can we build?",
         answer:
-          "Any innovative startup idea, product, service, or solution that addresses a real-world problem and has the potential to create value and grow into a sustainable venture.",
+          "Any software, AI, web, mobile, or systems solution that answers the released PlymHack 2027 challenge brief with real technical execution and user impact.",
         curveY: -250,
       },
       {
         number: "06",
         category: "FACULTIES",
-        question: "Can students from non-tech faculties participate?",
+        question: "Can students from non-computing faculties join?",
         answer:
-          "Absolutely. hackX welcomes innovation from any discipline. Healthcare, agriculture, finance, education or any other field is fair game as long as there is a technology-driven solution behind it.",
+          "Yes. Interdisciplinary squads combining software engineers, UI designers, and domain thinkers from business, science, or engineering are strongly encouraged.",
         curveY: -340,
       },
       {
         number: "07",
         category: "RULES",
-        question: "What if we have a concern or complaint during the event?",
+        question: "Where do official announcements and rules get published?",
         answer:
-          "Any concerns, complaints or issues must be raised with the Executive Committee on the event day itself, before the final judgement is announced. Complaints raised after the Grand Finals will not be entertained.",
+          "All official timelines, rulebooks, and updates are published on this site and via @hackathonhub.nsbm on Instagram.",
         curveY: -430,
       },
     ] satisfies FaqItem[],
   },
   askAi: {
-    heading: "Ask AI Anything",
+    eyebrow: "DOSSIER 08 // TERMINAL",
+    heading: "Ask Enigma AI",
     subtitle:
-      "Chat with our AI Assistant to get instant answers about hackX 11.0",
-    headerTitle: "Ask AI",
-    placeholder: "Ask a question about hackX...",
+      "Query the PlymHack 2027 briefing assistant for quick details on eligibility, stages, and the organizing team.",
+    headerTitle: "Enigma Terminal",
+    placeholder: "Enter a question about PlymHack 2027...",
     disclaimer:
-      "Powered by AI. For official queries, contact the relative coordinators.",
-    greetingPrefix: "Hi! 👋 Welcome to ",
-    greetingBrand: "hackX 11.0",
+      "AUTOMATED BRIEFING ASSISTANT. FOR OFFICIAL CONFIRMATIONS, CONTACT HACKATHON HUB NSBM.",
+    greetingPrefix: "Question everything. Welcome to ",
+    greetingBrand: "PlymHack 2027",
     greetingSuffix:
-      ", Sri Lanka's premier startup challenge. I'm your AI assistant, here to answer any questions about registration, eligibility, workshops, timelines, or requirements. How can I help you build your startup today?",
+      ", organized by Hackathon Hub NSBM in affiliation with NSBM Green University Town and the University of Plymouth. Pick a dossier topic below or type your question.",
     prompts: [
       {
         label: "Registration",
-        question: "How do I register for hackX 11.0?",
+        question: "How do I register for PlymHack 2027?",
         answer:
-          "Registrations open on July 4 and participation is completely free with no fees at any stage. You can sign up solo or with a team of up to five undergraduates from the same university and submit your proposal and intro video by August 21.",
+          "Registration for PlymHack 2027 is free for university undergraduates. Watch this page and @hackathonhub.nsbm on Instagram for the opening date and team registration link.",
       },
       {
         label: "Eligibility",
-        question: "Who is eligible to participate in hackX 11.0?",
+        question: "Who is eligible to participate in PlymHack 2027?",
         answer:
-          "hackX 11.0 is open to currently enrolled undergraduate students from recognized universities and higher education institutions in Sri Lanka. Students from all faculties, including non-tech disciplines, are welcome as long as the solution has a technology-driven core.",
+          "Undergraduate students from recognized universities and higher education institutions in Sri Lanka are eligible to compete, including interdisciplinary teams across faculties.",
       },
       {
         label: "Timeline",
-        question: "What is the competition timeline for hackX 11.0?",
+        question: "What are the stages of PlymHack 2027?",
         answer:
-          "Key dates for hackX 11.0: July 4 (Registrations Open), August 21 (Proposal Submission), September to October (designX Workshops), October 3 (ideaX: Semi-Finals), and November 11 (Grand Finals).",
+          "PlymHack 2027 runs across five phases: Registrations Open, Proposal & Screening, Pre-Hack Workshops, the live Build Sprint, and the Grand Finale Showcase.",
       },
       {
         label: "Rules & Guidelines",
-        question: "What are the key rules and guidelines?",
+        question: "What are the rules for PlymHack 2027?",
         answer:
-          "Teams may have 1 to 5 undergraduates from the same university. No prototype is needed initially, though Semi-Finalists and Finalists must show a partial or full prototype. Any complaints must be raised with the Executive Committee on event day before final judgement is announced.",
+          "Participation is free, solutions must be built during the competition window against the released brief, and teams demo working prototypes to judges at the finale.",
       },
       {
-        label: "About hackX",
-        question: "What is hackX 11.0?",
+        label: "About PlymHack",
+        question: "What is PlymHack 2027?",
         answer:
-          "hackX 11.0 is Sri Lanka's premier inter-university startup challenge, organized by the Industrial Management Science Students' Association (IMSSA) at the Department of Industrial Management, University of Kelaniya, in collaboration with the Ministry of Science & Technology and the National Science Foundation.",
+          "PlymHack 2027 is an inter-university hackathon organized by Hackathon Hub NSBM at NSBM Green University Town in affiliation with the University of Plymouth.",
       },
       {
         label: "Prizes",
-        question: "What are the prizes for hackX 11.0?",
+        question: "What are the awards for PlymHack 2027?",
         answer:
-          "Grand Finals cash prizes: 1st Place Champions receive LKR 200,000, 2nd Place First Runners-Up receive LKR 150,000, and 3rd Place Second Runners-Up receive LKR 125,000, alongside expert mentorship, investor exposure, national recognition, and startup development support.",
+          "Cash prizes for Champions, First Runners-Up, and Second Runners-Up will be announced ahead of registrations, alongside industry mentorship, code reviews, swag, and certificates.",
       },
       {
         label: "Contact",
-        question: "How can I contact the organizing committee?",
+        question: "Who is on the organizing committee?",
         answer:
-          "You can reach our Chief Coordinators directly: Praveen Madawalage (praveen.hackx@gmail.com, +94772868600) or Tharushi Kulathunga (tharushi.hackx@gmail.com, +94707253446), or scroll up to the Contact Us section for financial, partnership, and marketing coordinators.",
+          "The 2026/27 Hackathon Hub NSBM executive committee is led by President Seniru Samaranayake and Vice President Akash De Silva. Browse the Contact Us carousel above to view all nine leads.",
       },
     ] satisfies AiPromptItem[],
   },
   footer: {
-    circleSrc: "/footer circle.png",
-    pillarSrc: "/footer-side.webp",
-    statueSrc: "/footer-center.webp",
-    organizersLogoSrc: "/allorganizerslogo.webp",
+    circleAssetKey: "footer.circle",
+    pillarAssetKey: "footer.pillar",
+    statueAssetKey: "footer.center",
     leftDescription:
-      "Sri Lanka's premier national startup challenge for undergraduates across all universities.",
+      "NSBM's flagship inter-university hackathon where undergraduate squads decode tough problems and ship real builds.",
     rightDescription:
-      "Organized by the Industrial Management Science Students’ Association, University of Kelaniya in collaboration with the Ministry of Science & Technology and The National Science Foundation of Sri Lanka.",
-    copyright: "© 2026 hackX 11.0.",
+      "Organized by Hackathon Hub NSBM at NSBM Green University Town in affiliation with the University of Plymouth.",
+    copyright: "© 2027 PlymHack · Hackathon Hub NSBM.",
     socials: [
+      {
+        name: "instagram",
+        label: "Instagram",
+        href: "https://www.instagram.com/hackathonhub.nsbm/",
+      },
       {
         name: "linkedin",
         label: "LinkedIn",
-        href: "https://www.linkedin.com/company/hackxuok/",
+        href: "https://www.linkedin.com/",
       },
       {
         name: "facebook",
         label: "Facebook",
-        href: "https://www.facebook.com/imhackx",
-      },
-      {
-        name: "instagram",
-        label: "Instagram",
-        href: "https://www.instagram.com/hackx_uok/",
+        href: "https://www.facebook.com/",
       },
       {
         name: "youtube",
         label: "YouTube",
-        href: "https://www.youtube.com/@hackX_UoK",
+        href: "https://www.youtube.com/",
       },
       {
         name: "tiktok",
         label: "TikTok",
-        href: "https://www.tiktok.com/@hackx_uok",
+        href: "https://www.tiktok.com/",
       },
     ] satisfies SocialItem[],
   },
