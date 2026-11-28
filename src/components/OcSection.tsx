@@ -19,6 +19,7 @@ export function OcSection() {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pausedRef = useRef(false);
+  const manualPauseUntilRef = useRef(0);
   const draggingRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartScrollRef = useRef(0);
@@ -83,7 +84,12 @@ export function OcSection() {
 
       const oneSetWidth = track.scrollWidth / 3;
       if (oneSetWidth > 0) {
-        if (!pausedRef.current && !draggingRef.current && !reducedMotion) {
+        if (
+          !pausedRef.current &&
+          !draggingRef.current &&
+          !reducedMotion &&
+          now >= manualPauseUntilRef.current
+        ) {
           track.scrollLeft += dt * 0.045;
         }
         if (track.scrollLeft >= oneSetWidth * 2) {
@@ -111,6 +117,7 @@ export function OcSection() {
   const scrollByCard = (direction: -1 | 1) => {
     const track = trackRef.current;
     if (!track) return;
+    manualPauseUntilRef.current = performance.now() + 650;
     track.scrollBy({ left: direction * 300, behavior: "smooth" });
   };
 
