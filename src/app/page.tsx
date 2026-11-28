@@ -1,7 +1,39 @@
+import { AboutSection } from "@/components/AboutSection";
+import { AskAiSection } from "@/components/AskAiSection";
+import { CriteriaSection } from "@/components/CriteriaSection";
+import { FaqSection } from "@/components/FaqSection";
+import { FooterSection } from "@/components/FooterSection";
+import { Header } from "@/components/Header";
+import { HeroSection } from "@/components/HeroSection";
+import { MemoriesSection } from "@/components/MemoriesSection";
+import { OcSection } from "@/components/OcSection";
+import { PartnersSection } from "@/components/PartnersSection";
+import { Preloader } from "@/components/Preloader";
+import { RewardsSection } from "@/components/RewardsSection";
+import { ScrollToTop } from "@/components/ScrollToTop";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { TimelineSection } from "@/components/TimelineSection";
+
 export default function Home() {
   return (
-    <main>
-      <div>Hello world!</div>
-    </main>
+    <>
+      <Preloader />
+      <SmoothScroll />
+      <Header />
+      <main>
+        <HeroSection />
+        <AboutSection />
+        <CriteriaSection />
+        <TimelineSection />
+        <RewardsSection />
+        <MemoriesSection />
+        <OcSection />
+        <PartnersSection />
+        <FaqSection />
+        <AskAiSection />
+      </main>
+      <FooterSection />
+      <ScrollToTop />
+    </>
   );
 }

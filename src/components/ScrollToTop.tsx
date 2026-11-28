@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const CIRCUMFERENCE = 2 * Math.PI * 22.75;
+
+export function ScrollToTop() {
+  const [visible, setVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const ratio =
+        docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      setProgress(ratio);
+      setVisible(scrollTop > 300);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const dashOffset = CIRCUMFERENCE * (1 - progress);
+
+  return (
+    <button
+      type="button"
+      aria-label="Scroll to top"
+      onClick={scrollToTop}
+      className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex items-center justify-center rounded-full bg-[#010814]/80 backdrop-blur-md shadow-2xl shadow-[#5BB8FF]/20 group border border-white/10 hover:bg-[#1A6FD4]/20 transition-all duration-300 cursor-pointer ${
+        visible
+          ? "opacity-100 scale-100 pointer-events-auto"
+          : "opacity-0 scale-90 pointer-events-none"
+      }`}
+      style={{ width: "48px", height: "48px" }}
+    >
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 -rotate-90"
+        width="48"
+        height="48"
+        viewBox="0 0 48 48"
+      >
+        <circle
+          className="text-white/10"
+          strokeWidth="2.5"
+          stroke="currentColor"
+          fill="transparent"
+          r="22.75"
+          cx="24"
+          cy="24"
+        />
+        <circle
+          className="text-[#5BB8FF] transition-all duration-150 ease-out"
+          strokeWidth="2.5"
+          strokeDasharray={CIRCUMFERENCE}
+          strokeDashoffset={dashOffset}
+          strokeLinecap="round"
+          stroke="currentColor"
+          fill="transparent"
+          r="22.75"
+          cx="24"
+          cy="24"
+        />
+      </svg>
+
+      <svg
+        aria-hidden="true"
+        className="w-5 h-5 text-white/80 group-hover:text-white transition-all relative z-10 group-hover:-translate-y-0.5 duration-300"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        viewBox="0 0 24 24"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+      </svg>
+    </button>
+  );
+}
