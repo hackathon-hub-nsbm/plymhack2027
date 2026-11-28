@@ -19,7 +19,7 @@ export function OcSection() {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pausedRef = useRef(false);
-  const manualPauseUntilRef = useRef(0);
+  const pendingDeltaRef = useRef(0);
   const draggingRef = useRef(false);
   const dragStartXRef = useRef(0);
   const dragStartScrollRef = useRef(0);
@@ -51,6 +51,7 @@ export function OcSection() {
     const onPointerDown = (event: PointerEvent) => {
       if ((event.target as HTMLElement).closest("a, button")) return;
       draggingRef.current = true;
+      pendingDeltaRef.current = 0;
       dragStartXRef.current = event.clientX;
       dragStartScrollRef.current = track.scrollLeft;
       track.setPointerCapture(event.pointerId);
@@ -77,6 +78,7 @@ export function OcSection() {
 
     let rafId = 0;
     let lastTime = performance.now();
+    let subpixelCarry = 0;
 
     const tick = (now: number) => {
       const dt = Math.min(48, now - lastTime);
@@ -84,14 +86,34 @@ export function OcSection() {
 
       const oneSetWidth = track.scrollWidth / 3;
       if (oneSetWidth > 0) {
-        if (
+        if (Math.abs(pendingDeltaRef.current) > 0.5) {
+          const step = reducedMotion
+            ? pendingDeltaRef.current
+            : pendingDeltaRef.current * Math.min(1, dt * 0.015);
+          const applied =
+            Math.abs(pendingDeltaRef.current) < 1.5
+              ? pendingDeltaRef.current
+              : step;
+          pendingDeltaRef.current -= applied;
+          subpixelCarry += applied;
+          const whole = Math.trunc(subpixelCarry);
+          if (whole !== 0) {
+            track.scrollLeft += whole;
+            subpixelCarry -= whole;
+          }
+        } else if (
           !pausedRef.current &&
           !draggingRef.current &&
-          !reducedMotion &&
-          now >= manualPauseUntilRef.current
+          !reducedMotion
         ) {
-          track.scrollLeft += dt * 0.045;
+          subpixelCarry += dt * 0.045;
+          const whole = Math.trunc(subpixelCarry);
+          if (whole !== 0) {
+            track.scrollLeft += whole;
+            subpixelCarry -= whole;
+          }
         }
+
         if (track.scrollLeft >= oneSetWidth * 2) {
           track.scrollLeft -= oneSetWidth;
         } else if (track.scrollLeft <= oneSetWidth * 0.15) {
@@ -115,10 +137,7 @@ export function OcSection() {
   }, [coordinators.length]);
 
   const scrollByCard = (direction: -1 | 1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    manualPauseUntilRef.current = performance.now() + 650;
-    track.scrollBy({ left: direction * 300, behavior: "smooth" });
+    pendingDeltaRef.current += direction * 296;
   };
 
   return (
