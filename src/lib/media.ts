@@ -1,17 +1,14 @@
 import { api } from "@convex/_generated/api";
-import { fetchQuery, preloadQuery } from "convex/nextjs";
-import { cacheLife } from "next/cache";
+import { preloadedQueryResult, preloadQuery } from "convex/nextjs";
+import { cache } from "react";
 
-export async function loadPreloadedSiteMedia() {
-  "use cache";
-  cacheLife("minutes");
+export const loadPreloadedSiteMedia = cache(async () => {
   return await preloadQuery(api.media.getSiteMedia, {});
-}
+});
 
 export async function loadBrandMetadataAssets() {
-  "use cache";
-  cacheLife("minutes");
-  const media = await fetchQuery(api.media.getSiteMedia, {});
+  const preloaded = await loadPreloadedSiteMedia();
+  const media = preloadedQueryResult(preloaded);
   return {
     favicon: media.assets["brand.favicon"] ?? null,
     eventLogo: media.assets["brand.eventLogo"] ?? null,
