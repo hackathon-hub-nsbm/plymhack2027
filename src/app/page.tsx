@@ -9,10 +9,12 @@ import { MemoriesSection } from "@/components/MemoriesSection";
 import { OcSection } from "@/components/OcSection";
 import { PartnersSection } from "@/components/PartnersSection";
 import { Preloader } from "@/components/Preloader";
+import { RegistrationSection } from "@/components/RegistrationSection";
 import { RewardsSection } from "@/components/RewardsSection";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteMediaProvider } from "@/components/SiteMediaProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { TeamSessionProvider } from "@/components/TeamSessionProvider";
 import { TimelineSection } from "@/components/TimelineSection";
 import { VelocityMarqueeSection } from "@/components/VelocityMarqueeSection";
 import { loadPreloadedSiteMedia } from "@/lib/media";
@@ -22,24 +24,27 @@ export default async function Home() {
 
   return (
     <SiteMediaProvider preloaded={preloaded}>
-      <Preloader />
-      <SmoothScroll />
-      <Header />
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <CriteriaSection />
-        <TimelineSection />
-        <RewardsSection />
-        <VelocityMarqueeSection />
-        <MemoriesSection />
-        <OcSection />
-        <PartnersSection />
-        <FaqSection />
-        <AskAiSection />
-      </main>
-      <FooterSection />
-      <ScrollToTop />
+      <TeamSessionProvider>
+        <Preloader />
+        <SmoothScroll />
+        <Header />
+        <main>
+          <HeroSection />
+          <AboutSection />
+          <CriteriaSection />
+          <RegistrationSection />
+          <TimelineSection />
+          <RewardsSection />
+          <VelocityMarqueeSection />
+          <MemoriesSection />
+          <OcSection />
+          <PartnersSection />
+          <FaqSection />
+          <AskAiSection />
+        </main>
+        <FooterSection />
+        <ScrollToTop />
+      </TeamSessionProvider>
     </SiteMediaProvider>
   );
 }

@@ -219,7 +219,7 @@ An external auth client uses `ConvexProviderWithAuth` with `useAuth`:
 ```tsx
 <ConvexProviderWithAuth client={convex} useAuth={useYourAuthHook}>
   {children}
-</ConvexProviderWithAuth>
+</ConvexProviderWithAuth>;
 ```
 
 A typed ID-keyed map is:
