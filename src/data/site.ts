@@ -36,7 +36,6 @@ export interface AwardItem {
   title: string;
   prize: string;
   sublabel: string;
-  footer: string;
   assetKey: string;
   tier: "gold" | "silver" | "bronze";
   colors: string;
@@ -280,7 +279,6 @@ export const siteConfig = {
         title: "Champions",
         prize: "TBA",
         sublabel: "GRAND PRIZE POOL",
-        footer: "GRAND FINALE · PLYMHACK 2027",
         assetKey: "rewards.gold",
         tier: "gold",
         colors: "#D49B38,#8FE352,#9B6B1E,#F2D078",
@@ -293,7 +291,6 @@ export const siteConfig = {
         title: "First Runners-Up",
         prize: "TBA",
         sublabel: "CASH AWARD & PERKS",
-        footer: "GRAND FINALE · PLYMHACK 2027",
         assetKey: "rewards.silver",
         tier: "silver",
         colors: "#8FE352,#EEF2E8,#229A48,#B8D8B0",
@@ -306,7 +303,6 @@ export const siteConfig = {
         title: "Second Runners-Up",
         prize: "TBA",
         sublabel: "CASH AWARD & PERKS",
-        footer: "GRAND FINALE · PLYMHACK 2027",
         assetKey: "rewards.bronze",
         tier: "bronze",
         colors: "#C81E24,#D49B38,#8E1A1E,#E07A5F",

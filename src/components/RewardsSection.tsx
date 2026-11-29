@@ -41,7 +41,7 @@ export function RewardsSection() {
                 className={`${orderClass} group transition-transform duration-500`}
               >
                 <div
-                  className={`relative h-full rounded-2xl p-6 md:p-8 flex flex-col justify-between overflow-hidden transition-all duration-500 ${
+                  className={`relative h-full rounded-2xl p-6 md:p-8 flex flex-col justify-center overflow-hidden transition-all duration-500 ${
                     isChampion
                       ? "min-h-[440px] md:min-h-[470px]"
                       : "min-h-[370px]"
@@ -167,12 +167,6 @@ export function RewardsSection() {
 
                     <span className="font-mono mt-2.5 text-[10px] font-bold tracking-[0.22em] text-brand-paper/45 uppercase">
                       {award.sublabel}
-                    </span>
-                  </div>
-
-                  <div className="border-t border-brand-acid/10 pt-4 text-center relative z-20">
-                    <span className="font-mono text-[10px] text-brand-paper/35 tracking-widest font-semibold">
-                      {award.footer}
                     </span>
                   </div>
                 </div>
