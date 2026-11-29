@@ -60,7 +60,7 @@ export interface FaqItem {
 }
 
 export interface SocialItem {
-  name: "linkedin" | "facebook" | "instagram" | "youtube" | "tiktok";
+  name: "instagram" | "linkedin" | "facebook" | "github";
   label: string;
   href: string;
 }
@@ -87,9 +87,13 @@ export const siteConfig = {
     ],
     siteName: "PlymHack 2027",
   },
-  logoAssetKey: "brand.eventLogo",
-  plymouthLogoKey: "brand.plymouthLogo",
-  nsbmLogoKey: "brand.nsbmLogo",
+  logos: {
+    plymhack: "/logos/plymhack-lattice.svg",
+    favicon: "/logos/plymhack-favicon.svg",
+    nsbm: "/logos/nsbm-logo.svg",
+    plymouth: "/logos/plymouth-logo.svg",
+    hackathonHub: "/logos/hackathon-hub-logo.svg",
+  },
   logoAlt: "PlymHack 2027 Logo",
   nav: [
     { label: "About", href: "#about", id: "about" },
@@ -301,6 +305,10 @@ export const siteConfig = {
       },
     ] satisfies AwardItem[],
   },
+  marquee: {
+    topRow: ["INNOVATION", "HACKATHON", "PLYMHACK 2027", "NSBM", "PLYMOUTH"],
+    bottomRow: ["BUILD", "LAUNCH", "CODE", "COMPETE", "SHIP", "DECODE"],
+  },
   memories: {
     eyebrow: "DOSSIER 05 // EVIDENCE",
     heading: "Moments of Innovation",
@@ -469,22 +477,17 @@ export const siteConfig = {
       {
         name: "linkedin",
         label: "LinkedIn",
-        href: "https://www.linkedin.com/",
+        href: "https://www.linkedin.com/company/hackathon-hub-nsbm/",
       },
       {
         name: "facebook",
         label: "Facebook",
-        href: "https://www.facebook.com/",
+        href: "https://web.facebook.com/people/Hackathon-Hub/61556983036529/",
       },
       {
-        name: "youtube",
-        label: "YouTube",
-        href: "https://www.youtube.com/",
-      },
-      {
-        name: "tiktok",
-        label: "TikTok",
-        href: "https://www.tiktok.com/",
+        name: "github",
+        label: "GitHub",
+        href: "https://github.com/hackathon-hub-nsbm/",
       },
     ] satisfies SocialItem[],
   },
