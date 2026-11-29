@@ -181,7 +181,7 @@ export function HeroSection() {
   return (
     <div
       ref={sectionRef}
-      className="relative z-[1] w-full h-screen overflow-hidden bg-brand-black riddler-pinstripe"
+      className="relative z-[1] w-full min-h-screen overflow-hidden bg-brand-black riddler-pinstripe"
     >
       <div
         aria-hidden="true"
@@ -318,62 +318,6 @@ export function HeroSection() {
         }}
       />
 
-      <div
-        className="absolute inset-0 z-[5] flex flex-col items-center justify-start pt-[17vh] pb-0 md:pt-[clamp(104px,18vh,205px)]"
-        style={{
-          opacity: contentOpacity,
-          transform: `translate3d(0, ${-scrollProgress * 30}px, 0)`,
-        }}
-      >
-        <div className="flex flex-col items-center gap-2 mb-6 px-4">
-          <span className="h-[3px] w-48 sm:w-64 bg-brand-crimson block" />
-          <span className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-brand-acid text-center">
-            {siteConfig.hero.caseLabel}
-          </span>
-          <span className="h-[3px] w-48 sm:w-64 bg-brand-crimson block" />
-        </div>
-
-        <h1
-          className="font-display font-black text-center uppercase m-0 px-5"
-          style={{
-            lineHeight: 1.05,
-            letterSpacing: "-0.025em",
-          }}
-        >
-          <span
-            style={{
-              display: "block",
-              fontSize: "clamp(1.75rem, 6.4vw, 3.65rem)",
-              color: "#eef2e8",
-            }}
-          >
-            {siteConfig.hero.line1}
-          </span>
-          <span
-            style={{
-              display: "block",
-              fontSize: "clamp(1.75rem, 6.4vw, 3.65rem)",
-              background:
-                "linear-gradient(100deg, #229a48 0%, #8fe352 50%, #229a48 100%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
-            {siteConfig.hero.line2}
-          </span>
-          <span
-            style={{
-              display: "block",
-              fontSize: "clamp(1.75rem, 6.4vw, 3.65rem)",
-              color: "rgba(238, 242, 232, 0.9)",
-            }}
-          >
-            {siteConfig.hero.line3}
-          </span>
-        </h1>
-      </div>
-
       {frontUrl ? (
         <div
           aria-hidden="true"
@@ -429,81 +373,173 @@ export function HeroSection() {
         }}
       />
 
-      <div
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          zIndex: 60,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          paddingBottom: "clamp(28px, 5.5vh, 60px)",
-          opacity: contentOpacity,
-        }}
-      >
-        <p
-          className="text-center max-w-[480px] leading-relaxed px-6 mb-6"
+      <div className="relative z-[60] flex min-h-screen w-full flex-col items-center justify-between pt-28 sm:pt-[clamp(104px,12.5vh,140px)] pb-[clamp(16px,3.2vh,40px)]">
+        <div
+          className="flex flex-col items-center"
           style={{
-            fontSize: "clamp(0.92rem, 1.45vw, 1.08rem)",
-            fontWeight: 400,
-            color: "rgba(238, 242, 232, 0.68)",
+            opacity: contentOpacity,
+            transform: `translate3d(0, ${-scrollProgress * 24}px, 0)`,
           }}
         >
-          {siteConfig.hero.subtitle}
-        </p>
-
-        <div className="flex items-center justify-center w-full px-6 md:px-0 mb-6 relative z-30">
-          <a
-            href={siteConfig.hero.ctaHref}
-            onClick={handleLearnMore}
-            className="btn-primary w-full max-w-[270px] sm:w-[255px] h-[50px] px-5 flex items-center justify-center text-[14px] sm:text-[15px] font-bold whitespace-nowrap gap-2 shrink-0 cursor-pointer"
+          <h1
+            className="font-display font-black text-center uppercase m-0 px-5"
+            style={{
+              lineHeight: 1.04,
+              letterSpacing: "-0.025em",
+            }}
           >
-            <span>{siteConfig.hero.ctaLabel}</span>
-            <svg
-              aria-hidden="true"
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+            <span
+              style={{
+                display: "block",
+                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
+                color: "#eef2e8",
+              }}
             >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </a>
+              {siteConfig.hero.line1}
+            </span>
+            <span
+              style={{
+                display: "block",
+                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
+                background:
+                  "linear-gradient(100deg, #229a48 0%, #8fe352 50%, #229a48 100%)",
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              {siteConfig.hero.line2}
+            </span>
+            <span
+              style={{
+                display: "block",
+                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
+                color: "rgba(238, 242, 232, 0.9)",
+              }}
+            >
+              {siteConfig.hero.line3}
+            </span>
+          </h1>
         </div>
 
         <div
-          className="flex flex-col items-center"
-          style={{ gap: "7px", marginTop: "4px" }}
+          className="my-3 sm:my-4 flex w-full max-w-4xl flex-col items-center gap-2.5 sm:gap-3.5 px-5"
+          style={{
+            opacity: contentOpacity,
+            transform: `translate3d(0, ${-scrollProgress * 16}px, 0)`,
+          }}
         >
-          <span className="font-mono text-[10px] tracking-[0.24em] text-brand-paper/30 uppercase font-medium">
-            {siteConfig.hero.scrollLabel}
+          <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase text-brand-paper/45 text-center">
+            {siteConfig.hero.organizersLabel}
           </span>
-          <div
-            className="flex justify-center"
+          <div className="flex w-full items-center justify-center gap-4 sm:gap-8 md:gap-12">
+            <a
+              href="https://www.plymouth.ac.uk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="University of Plymouth"
+              className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
+            >
+              <Image
+                src={siteConfig.logos.plymouthDark}
+                alt="University of Plymouth"
+                width={866}
+                height={179}
+                priority
+                className="h-[34px] sm:h-[48px] md:h-[54px] lg:h-[60px] xl:h-[74px] w-auto select-none"
+              />
+            </a>
+            <span
+              aria-hidden="true"
+              className="w-px h-9 sm:h-12 md:h-14 xl:h-16 shrink-0 bg-gradient-to-b from-transparent via-brand-acid/45 to-transparent"
+            />
+            <a
+              href="https://www.nsbm.ac.lk"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="NSBM Green University Town"
+              className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
+            >
+              <Image
+                src={siteConfig.logos.nsbmDark}
+                alt="NSBM Green University Town"
+                width={448}
+                height={202}
+                priority
+                className="h-[46px] sm:h-[64px] md:h-[72px] lg:h-[80px] xl:h-[96px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none"
+              />
+            </a>
+          </div>
+        </div>
+
+        <div
+          className="flex w-full flex-col items-center"
+          style={{
+            opacity: contentOpacity,
+          }}
+        >
+          <p
+            className="text-center max-w-[480px] leading-relaxed px-6 mb-4"
             style={{
-              width: "22px",
-              height: "36px",
-              border: "1.5px solid rgba(143, 227, 82, 0.3)",
-              borderRadius: "11px",
-              paddingTop: "5px",
+              fontSize: "clamp(0.9rem, 1.4vw, 1.06rem)",
+              fontWeight: 400,
+              color: "rgba(238, 242, 232, 0.68)",
             }}
           >
+            {siteConfig.hero.subtitle}
+          </p>
+
+          <div className="flex items-center justify-center w-full px-6 md:px-0 mb-4 relative z-30">
+            <a
+              href={siteConfig.hero.ctaHref}
+              onClick={handleLearnMore}
+              className="btn-primary w-full max-w-[270px] sm:w-[255px] h-[50px] px-5 flex items-center justify-center text-[14px] sm:text-[15px] font-bold whitespace-nowrap gap-2 shrink-0 cursor-pointer"
+            >
+              <span>{siteConfig.hero.ctaLabel}</span>
+              <svg
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+
+          <div
+            className="flex flex-col items-center"
+            style={{ gap: "7px", marginTop: "4px" }}
+          >
+            <span className="font-mono text-[10px] tracking-[0.24em] text-brand-paper/30 uppercase font-medium">
+              {siteConfig.hero.scrollLabel}
+            </span>
             <div
-              className="scroll-dot"
+              className="flex justify-center"
               style={{
-                width: "4px",
-                height: "4px",
-                borderRadius: "50%",
-                background: "#8fe352",
-                flexShrink: 0,
+                width: "22px",
+                height: "36px",
+                border: "1.5px solid rgba(143, 227, 82, 0.3)",
+                borderRadius: "11px",
+                paddingTop: "5px",
               }}
-            />
+            >
+              <div
+                className="scroll-dot"
+                style={{
+                  width: "4px",
+                  height: "4px",
+                  borderRadius: "50%",
+                  background: "#8fe352",
+                  flexShrink: 0,
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>

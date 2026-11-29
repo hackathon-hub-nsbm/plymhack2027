@@ -91,7 +91,9 @@ export const siteConfig = {
     plymhack: "/logos/plymhack-lattice.svg",
     favicon: "/logos/plymhack-favicon.svg",
     nsbm: "/logos/nsbm-logo.svg",
+    nsbmDark: "/logos/nsbm-logo-dark.svg",
     plymouth: "/logos/plymouth-logo.svg",
+    plymouthDark: "/logos/plymouth-logo-dark.svg",
     hackathonHub: "/logos/hackathon-hub-logo.svg",
   },
   logoAlt: "PlymHack 2027 Logo",
@@ -107,10 +109,10 @@ export const siteConfig = {
     href: "#oc",
   },
   hero: {
-    caseLabel: "CASE FILE // PLYMHACK 2027",
     line1: "NSBM's Premier",
     line2: "Inter-University",
     line3: "Hackathon.",
+    organizersLabel: "ORGANIZED BY",
     subtitle:
       "Every great breakthrough starts with a harder question. Decode real-world problems and build solutions that hold up under pressure.",
     ctaLabel: "Enter The Arena",
@@ -120,7 +122,6 @@ export const siteConfig = {
     frontAssetKey: "hero.front",
   },
   about: {
-    eyebrow: "DOSSIER 01 // OVERVIEW",
     headingPrefix: "What is",
     headingBrand: "PlymHack?",
     paragraphs: [
@@ -159,7 +160,6 @@ export const siteConfig = {
     },
   },
   criteria: {
-    eyebrow: "DOSSIER 02 // ELIGIBILITY",
     heading: "Who Can Compete",
     items: [
       {
@@ -189,7 +189,6 @@ export const siteConfig = {
     ] satisfies CriteriaItem[],
   },
   timeline: {
-    eyebrow: "DOSSIER 03 // SEQUENCE",
     heading: "Your Journey",
     subtitleLine1: "Every puzzle unfolds in stages.",
     subtitleLine2: "Follow the trail to the finale.",
@@ -257,12 +256,9 @@ export const siteConfig = {
     ] satisfies TimelineMilestone[],
   },
   rewards: {
-    eyebrow: "DOSSIER 04 // BOUNTY",
     heading: "PLYMHACK 2027 AWARDS",
     subtitle:
       "Recognizing the sharpest teams with cash awards, mentorship, and national industry visibility.",
-    perks:
-      "Industry mentorship · Technical code reviews · Swag & certificates · Recruiting visibility · Community spotlight",
     items: [
       {
         rank: "1st",
@@ -310,7 +306,6 @@ export const siteConfig = {
     bottomRow: ["BUILD", "LAUNCH", "CODE", "COMPETE", "SHIP", "DECODE"],
   },
   memories: {
-    eyebrow: "DOSSIER 05 // EVIDENCE",
     heading: "Moments of Innovation",
     subtitle:
       "Highlights, late-night builds, and unforgettable scenes from PlymHack at NSBM Green University Town.",
@@ -319,13 +314,11 @@ export const siteConfig = {
     ctaHref: "#oc",
   },
   oc: {
-    eyebrow: "DOSSIER 06 // COMMITTEE",
     heading: "Contact Us",
     subtitle:
       "Meet the Hackathon Hub NSBM 2026/27 executive committee behind PlymHack 2027. Direct contact channels will open soon.",
   },
   partners: {
-    eyebrow: "AFFILIATED & BACKED BY",
     heading: "Our Partners",
     subtitle:
       "Presented in affiliation with NSBM Green University Town and the University of Plymouth, alongside our upcoming industry partners.",
@@ -339,7 +332,6 @@ export const siteConfig = {
     ] as readonly PartnerSlot[],
   },
   faq: {
-    eyebrow: "DOSSIER 07 // INTERROGATION",
     heading: "Frequently Asked Questions",
     characterAssetKey: "faq.character",
     items: [
@@ -402,7 +394,6 @@ export const siteConfig = {
     ] satisfies FaqItem[],
   },
   askAi: {
-    eyebrow: "DOSSIER 08 // TERMINAL",
     heading: "Ask Enigma AI",
     subtitle:
       "Query the PlymHack 2027 briefing assistant for quick details on eligibility, stages, and the organizing team.",
@@ -460,7 +451,6 @@ export const siteConfig = {
     ] satisfies AiPromptItem[],
   },
   footer: {
-    circleAssetKey: "footer.circle",
     pillarAssetKey: "footer.pillar",
     statueAssetKey: "footer.center",
     leftDescription:

@@ -15,11 +15,6 @@ export function RewardsSection() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-center mb-12 md:mb-16">
-          <div className="inline-flex items-center gap-3 mb-4">
-            <span className="h-[3px] w-6 bg-brand-crimson" />
-            <span className="eyebrow">{siteConfig.rewards.eyebrow}</span>
-            <span className="h-[3px] w-6 bg-brand-crimson" />
-          </div>
           <h2 className="text-[clamp(1.35rem,4.8vw,2.5rem)] md:text-5xl lg:text-6xl font-black title-gradient tracking-tight leading-[1.05] mb-5 uppercase">
             {siteConfig.rewards.heading}
           </h2>
@@ -185,10 +180,6 @@ export function RewardsSection() {
             );
           })}
         </div>
-
-        <p className="font-mono text-center text-brand-paper/45 text-xs mt-12 tracking-wide font-medium leading-relaxed max-w-2xl mx-auto">
-          {siteConfig.rewards.perks}
-        </p>
       </div>
     </section>
   );

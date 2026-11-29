@@ -81,62 +81,11 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
 
 export function FooterSection() {
   const { assets } = useSiteMedia();
-  const circleUrl = assets[siteConfig.footer.circleAssetKey];
   const pillarUrl = assets[siteConfig.footer.pillarAssetKey];
   const statueUrl = assets[siteConfig.footer.statueAssetKey];
 
   return (
     <footer className="w-full relative overflow-hidden bg-brand-black border-t border-brand-acid/12 riddler-pinstripe">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[1100px] h-[1100px] translate-y-1/2 z-0"
-        style={{ opacity: 0.22 }}
-      >
-        <div className="footer-circle-spin relative w-full h-full flex items-center justify-center">
-          {circleUrl ? (
-            <Image
-              src={circleUrl}
-              alt=""
-              fill
-              className="object-contain"
-              sizes="1100px"
-            />
-          ) : (
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 600 600"
-              fill="none"
-              className="w-full h-full"
-            >
-              <circle
-                cx="300"
-                cy="300"
-                r="270"
-                stroke="#229A48"
-                strokeWidth="3"
-                strokeDasharray="18 14"
-              />
-              <circle
-                cx="300"
-                cy="300"
-                r="230"
-                stroke="#8FE352"
-                strokeWidth="1.5"
-                strokeDasharray="6 12"
-              />
-              <circle
-                cx="300"
-                cy="300"
-                r="185"
-                stroke="#C81E24"
-                strokeWidth="2"
-                strokeDasharray="24 24"
-              />
-            </svg>
-          )}
-        </div>
-      </div>
-
       {pillarUrl ? (
         <>
           <div
@@ -204,42 +153,9 @@ export function FooterSection() {
           </div>
 
           <div className="flex flex-col items-center md:items-end text-center md:text-right">
-            <p className="text-xs md:text-sm text-brand-paper/60 font-normal leading-relaxed max-w-[320px] md:max-w-[320px] mb-5">
+            <p className="text-xs md:text-sm text-brand-paper/60 font-normal leading-relaxed max-w-[320px] md:max-w-[320px]">
               {siteConfig.footer.rightDescription}
             </p>
-
-            <div className="flex items-center justify-center md:justify-end gap-3 flex-wrap">
-              <a
-                href="https://www.nsbm.ac.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="NSBM Green University Town"
-                className="h-12 px-3.5 py-2 rounded-lg bg-brand-paper border border-brand-acid/30 flex items-center justify-center transition-transform duration-300 hover:scale-105"
-              >
-                <Image
-                  src={siteConfig.logos.nsbm}
-                  alt="NSBM Green University Town"
-                  width={120}
-                  height={36}
-                  className="h-full w-auto object-contain"
-                />
-              </a>
-              <a
-                href="https://www.plymouth.ac.uk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="University of Plymouth"
-                className="h-12 px-3.5 py-2 rounded-lg bg-brand-paper border border-brand-acid/30 flex items-center justify-center transition-transform duration-300 hover:scale-105"
-              >
-                <Image
-                  src={siteConfig.logos.plymouth}
-                  alt="University of Plymouth"
-                  width={130}
-                  height={36}
-                  className="h-full w-auto object-contain"
-                />
-              </a>
-            </div>
           </div>
         </div>
 

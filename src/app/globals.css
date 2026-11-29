@@ -185,15 +185,6 @@
   }
 }
 
-@keyframes footer-spin {
-  0% {
-    transform: rotate(0);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @keyframes lattice-draw {
   0% {
     stroke-dashoffset: 1;
@@ -335,17 +326,6 @@
     rgba(34, 154, 72, 0.055) 0 1px,
     transparent 1px 22px
   );
-}
-
-.eyebrow {
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #8fe352;
-  font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  font-weight: 700;
-  line-height: 1;
-  display: inline-block;
 }
 
 .title-gradient {
@@ -539,11 +519,6 @@
 
 .scroll-dot {
   animation: 1.8s ease-in-out infinite scroll-bounce;
-}
-
-.footer-circle-spin {
-  will-change: transform;
-  animation: 80s linear infinite footer-spin;
 }
 
 .social-glass {

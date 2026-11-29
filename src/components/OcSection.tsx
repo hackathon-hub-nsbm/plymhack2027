@@ -148,10 +148,6 @@ export function OcSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="text-center md:text-left">
-            <div className="inline-flex items-center gap-3 mb-4">
-              <span className="h-[3px] w-6 bg-brand-crimson" />
-              <span className="eyebrow">{siteConfig.oc.eyebrow}</span>
-            </div>
             <h2 className="whitespace-nowrap text-[clamp(1.4rem,5.5vw,2.5rem)] md:text-5xl font-black title-gradient tracking-tight uppercase mb-4">
               {siteConfig.oc.heading}
             </h2>

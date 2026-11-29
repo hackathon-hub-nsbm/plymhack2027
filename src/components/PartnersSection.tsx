@@ -29,11 +29,6 @@ export function PartnersSection() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="flex flex-col items-center justify-center w-full mb-12 text-center gap-3">
-          <div className="inline-flex items-center gap-3">
-            <span className="h-[3px] w-6 bg-brand-crimson" />
-            <span className="eyebrow">{siteConfig.partners.eyebrow}</span>
-            <span className="h-[3px] w-6 bg-brand-crimson" />
-          </div>
           <h2 className="whitespace-nowrap text-[clamp(1.5rem,6vw,2.5rem)] md:text-5xl xl:text-6xl font-black title-gradient tracking-tight uppercase">
             {siteConfig.partners.heading}
           </h2>
@@ -43,36 +38,36 @@ export function PartnersSection() {
           <div className="mt-2 h-px w-full max-w-sm bg-gradient-to-r from-transparent via-brand-acid/45 to-transparent" />
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-8">
-          <a
-            href="https://www.nsbm.ac.lk"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="NSBM Green University Town"
-            className="flex items-center justify-center h-24 w-56 md:h-28 md:w-64 rounded-xl bg-brand-paper px-6 py-4 border border-brand-acid/35 shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
-          >
-            <Image
-              src={siteConfig.logos.nsbm}
-              alt="NSBM Green University Town"
-              width={220}
-              height={90}
-              className="max-h-full max-w-full w-auto h-auto object-contain"
-            />
-          </a>
-
+        <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-16 mb-8">
           <a
             href="https://www.plymouth.ac.uk"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="University of Plymouth"
-            className="flex items-center justify-center h-24 w-56 md:h-28 md:w-64 rounded-xl bg-brand-paper px-6 py-4 border border-brand-acid/35 shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
+            className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-105"
           >
             <Image
-              src={siteConfig.logos.plymouth}
+              src={siteConfig.logos.plymouthDark}
               alt="University of Plymouth"
-              width={220}
-              height={90}
-              className="max-h-full max-w-full w-auto h-auto object-contain"
+              width={866}
+              height={179}
+              className="h-10 sm:h-12 md:h-14 w-auto select-none"
+            />
+          </a>
+
+          <a
+            href="https://www.nsbm.ac.lk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="NSBM Green University Town"
+            className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-105"
+          >
+            <Image
+              src={siteConfig.logos.nsbmDark}
+              alt="NSBM Green University Town"
+              width={448}
+              height={202}
+              className="h-14 sm:h-16 md:h-[74px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none"
             />
           </a>
         </div>

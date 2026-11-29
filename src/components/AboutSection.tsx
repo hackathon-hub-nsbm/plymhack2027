@@ -58,11 +58,6 @@ export function AboutSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-50">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
           <div className="lg:col-span-6 flex flex-col space-y-6 lg:pt-4">
-            <div className="flex items-center justify-center lg:justify-start gap-3">
-              <span className="h-[3px] w-7 bg-brand-crimson shrink-0" />
-              <span className="eyebrow">{siteConfig.about.eyebrow}</span>
-            </div>
-
             <h2 className="text-[clamp(1.5rem,4.6vw,2.6rem)] md:text-4xl lg:text-5xl font-black title-gradient tracking-tight leading-[1.08] text-center lg:text-left uppercase">
               {siteConfig.about.headingPrefix} {siteConfig.about.headingBrand}
             </h2>
