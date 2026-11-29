@@ -436,6 +436,7 @@ export const siteConfig = {
     ] satisfies AiPromptItem[],
   },
   footer: {
+    circleAssetKey: "footer.circle",
     pillarAssetKey: "footer.pillar",
     statueAssetKey: "footer.center",
     leftDescription:

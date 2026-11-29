@@ -89,7 +89,7 @@ export function AboutSection() {
             {topLeftUrl ? (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute z-[60] -top-5 -left-4 sm:-top-6 sm:-left-6 lg:-top-14 lg:-left-20 w-[115px] sm:w-[155px] lg:w-[205px] xl:w-[235px]"
+                className="pointer-events-none absolute z-[60] -top-11 -left-5 sm:-top-12 sm:-left-9 lg:-top-16 lg:-left-20 w-[84px] sm:w-[110px] lg:w-[140px] xl:w-[155px]"
                 style={{
                   transform: `translate3d(0, ${-parallaxOffset * 0.2}px, 0) rotate(12deg)`,
                 }}
@@ -99,7 +99,7 @@ export function AboutSection() {
                   alt=""
                   width={320}
                   height={320}
-                  className="w-full h-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"
+                  className="w-full h-auto comic-float animate-[float_7s_ease-in-out_infinite] drop-shadow-[0_20px_30px_rgba(0,0,0,0.55)]"
                 />
               </div>
             ) : null}
@@ -107,7 +107,7 @@ export function AboutSection() {
             {topRightUrl ? (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute z-[60] -top-5 -right-3 sm:-top-6 sm:-right-5 lg:-top-12 lg:-right-12 xl:-right-16 w-[110px] sm:w-[150px] lg:w-[180px] xl:w-[215px] opacity-90"
+                className="pointer-events-none absolute z-[60] -top-8 -right-3 sm:-top-9 sm:-right-5 lg:-top-12 lg:-right-12 xl:-right-14 w-[86px] sm:w-[110px] lg:w-[140px] xl:w-[160px] opacity-90"
                 style={{
                   transform: `translate3d(0, ${parallaxOffset * 0.2}px, 0) rotate(-14deg)`,
                 }}
@@ -117,7 +117,7 @@ export function AboutSection() {
                   alt=""
                   width={300}
                   height={300}
-                  className="w-full h-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"
+                  className="w-full h-auto comic-float animate-[float_8.4s_ease-in-out_1.1s_infinite] drop-shadow-[0_20px_30px_rgba(0,0,0,0.55)]"
                 />
               </div>
             ) : null}
@@ -125,7 +125,7 @@ export function AboutSection() {
             {bottomCenterUrl ? (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute z-[60] -bottom-16 sm:-bottom-18 lg:-bottom-20 left-1/2 -translate-x-1/2 w-[165px] sm:w-[205px] lg:w-[225px] xl:w-[260px] opacity-95"
+                className="pointer-events-none absolute z-[60] -bottom-22 sm:-bottom-24 lg:-bottom-28 left-1/2 -translate-x-1/2 w-[132px] sm:w-[155px] lg:w-[175px] xl:w-[195px] opacity-95"
                 style={{
                   transform: `translate3d(0, ${-parallaxOffset * 0.14}px, 0)`,
                 }}
@@ -135,7 +135,7 @@ export function AboutSection() {
                   alt=""
                   width={340}
                   height={220}
-                  className="w-full h-auto drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"
+                  className="w-full h-auto comic-float animate-[float_6.6s_ease-in-out_0.5s_infinite] drop-shadow-[0_20px_30px_rgba(0,0,0,0.55)]"
                 />
               </div>
             ) : null}
@@ -146,7 +146,7 @@ export function AboutSection() {
                   key={stat.label}
                   className={`${
                     stat.featured
-                      ? "col-span-2 min-h-[215px]"
+                      ? "col-span-2 min-h-[240px] pb-16 sm:pb-20"
                       : "col-span-1 min-h-[195px]"
                   } relative overflow-hidden rounded-2xl bg-brand-panel/75 backdrop-blur-xl border border-brand-acid/15 shadow-sm transition-all duration-500 hover:bg-brand-moss/65 hover:border-brand-acid/35 group flex flex-col items-center justify-center text-center p-6`}
                 >
@@ -197,7 +197,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="w-full mt-20 md:mt-24 relative z-50">
+        <div className="w-full mt-28 md:mt-36 relative z-50">
           <p className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-brand-paper/45 mb-6 text-center">
             {siteConfig.about.video.caption}
           </p>

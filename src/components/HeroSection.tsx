@@ -239,7 +239,7 @@ export function HeroSection() {
               alt=""
               fill
               priority
-              className="object-cover object-center"
+              className="object-cover object-center translate-y-[8%] scale-[1.09]"
               sizes="100vw"
             />
           ) : (
@@ -314,7 +314,7 @@ export function HeroSection() {
           zIndex: 4,
           pointerEvents: "none",
           background:
-            "radial-gradient(ellipse 62% 58% at 50% 44%, rgba(6,10,7,0.12) 0%, rgba(6,10,7,0.78) 100%), linear-gradient(to bottom, rgba(6,10,7,0.45) 0%, rgba(13,25,16,0.28) 50%, rgba(6,10,7,0.92) 100%)",
+            "radial-gradient(ellipse 62% 58% at 50% 48%, rgba(6,10,7,0.08) 0%, rgba(6,10,7,0.78) 100%), linear-gradient(to bottom, rgba(6,10,7,0.52) 0%, rgba(13,25,16,0.18) 46%, rgba(6,10,7,0.92) 100%)",
         }}
       />
 
@@ -327,6 +327,7 @@ export function HeroSection() {
             zIndex: 50,
             pointerEvents: "none",
             overflow: "hidden",
+            opacity: 0.85,
           }}
         >
           <div
