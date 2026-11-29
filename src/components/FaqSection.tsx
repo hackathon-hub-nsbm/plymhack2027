@@ -67,7 +67,7 @@ export function FaqSection() {
       if (!cardEl) return item.curveY;
       const cardRect = cardEl.getBoundingClientRect();
       if (cardRect.height === 0) return item.curveY;
-      const startY = cardRect.top + 45;
+      const startY = cardRect.top + 38;
       const delta = targetY - startY;
       return Number.isFinite(delta) ? Math.round(delta) : item.curveY;
     });
@@ -114,7 +114,7 @@ export function FaqSection() {
 
               return (
                 <div
-                  key={item.number}
+                  key={item.question}
                   ref={(el) => {
                     cardRefs.current[idx] = el;
                   }}
@@ -122,7 +122,7 @@ export function FaqSection() {
                 >
                   <div
                     aria-hidden="true"
-                    className="hidden lg:block absolute top-[45px] left-[98%] w-[400px] pointer-events-none z-0"
+                    className="hidden lg:block absolute top-[38px] left-[98%] w-[400px] pointer-events-none z-0"
                   >
                     <svg
                       aria-hidden="true"
@@ -164,18 +164,9 @@ export function FaqSection() {
                       onClick={() => toggleIndex(idx)}
                       className="w-full p-6 flex items-center justify-between gap-4 text-left cursor-pointer"
                     >
-                      <div>
-                        <span
-                          className={`block font-mono text-[11px] tracking-[0.2em] uppercase mb-1.5 ${
-                            isOpen ? "text-brand-acid" : "text-brand-paper/40"
-                          }`}
-                        >
-                          {item.number} {item.category}
-                        </span>
-                        <span className="block font-bold text-sm md:text-base text-brand-paper tracking-tight uppercase leading-snug">
-                          {item.question}
-                        </span>
-                      </div>
+                      <span className="block font-bold text-sm md:text-base text-brand-paper tracking-tight uppercase leading-snug">
+                        {item.question}
+                      </span>
 
                       <span
                         className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
@@ -252,7 +243,7 @@ export function FaqSection() {
               const isOpen = openIndex === idx;
               return (
                 <div
-                  key={`mobile-${item.number}`}
+                  key={`mobile-${item.question}`}
                   className={`rounded-2xl border transition-all duration-300 backdrop-blur-md ${
                     isOpen
                       ? "bg-brand-panel/80 border-brand-acid/40"
@@ -265,18 +256,9 @@ export function FaqSection() {
                     onClick={() => toggleIndex(idx)}
                     className="w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <div>
-                      <span
-                        className={`block font-mono text-[11px] tracking-[0.2em] uppercase mb-1.5 ${
-                          isOpen ? "text-brand-acid" : "text-brand-paper/40"
-                        }`}
-                      >
-                        {item.number} {item.category}
-                      </span>
-                      <span className="block font-bold text-sm sm:text-base text-brand-paper leading-snug">
-                        {item.question}
-                      </span>
-                    </div>
+                    <span className="block font-bold text-sm sm:text-base text-brand-paper leading-snug">
+                      {item.question}
+                    </span>
 
                     <span
                       className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
