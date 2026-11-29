@@ -468,11 +468,11 @@ export function RegistrationSection() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-center mb-10 md:mb-12">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.24em] uppercase text-brand-acid/80 mb-3">
-            {isAuthenticated
-              ? siteConfig.registration.portalEyebrow
-              : siteConfig.registration.eyebrow}
-          </p>
+          {isAuthenticated ? (
+            <p className="font-mono text-[11px] font-semibold tracking-[0.24em] uppercase text-brand-acid/80 mb-3">
+              {siteConfig.registration.portalEyebrow}
+            </p>
+          ) : null}
           <h2 className="text-[clamp(1.45rem,5vw,2.6rem)] md:text-5xl font-black title-gradient tracking-tight uppercase mb-4">
             {isAuthenticated
               ? siteConfig.registration.portalHeading
@@ -492,28 +492,32 @@ export function RegistrationSection() {
           />
 
           <div className="relative rounded-[15px] bg-brand-black/92 backdrop-blur-3xl overflow-hidden border border-brand-acid/20 shadow-2xl">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-brand-acid/12 bg-brand-panel/55">
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="size-2.5 rounded-full bg-brand-acid shadow-[0_0_12px_rgba(143,227,82,0.85)]"
-                />
-                <span className="font-mono text-xs sm:text-sm font-bold text-brand-paper tracking-[0.14em] uppercase">
-                  {isAuthenticated
-                    ? `TEAM PORTAL · ${team.teamCode}`
-                    : "ENROLLMENT TERMINAL"}
-                </span>
-              </div>
-
+            <div
+              className={`flex flex-wrap items-center gap-3 px-5 sm:px-6 py-4 border-b border-brand-acid/12 bg-brand-panel/55 ${
+                isAuthenticated ? "justify-between" : "justify-center"
+              }`}
+            >
               {isAuthenticated ? (
-                <button
-                  type="button"
-                  disabled={isBusy}
-                  onClick={handleLogout}
-                  className="px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-paper/85 bg-brand-crimson/15 border border-brand-crimson/45 hover:bg-brand-crimson/25 disabled:opacity-50 transition-colors cursor-pointer"
-                >
-                  Sign Out
-                </button>
+                <>
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="size-2.5 rounded-full bg-brand-acid shadow-[0_0_12px_rgba(143,227,82,0.85)]"
+                    />
+                    <span className="font-mono text-xs sm:text-sm font-bold text-brand-paper tracking-[0.14em] uppercase">
+                      {`TEAM PORTAL · ${team.teamCode}`}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    onClick={handleLogout}
+                    className="px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-paper/85 bg-brand-crimson/15 border border-brand-crimson/45 hover:bg-brand-crimson/25 disabled:opacity-50 transition-colors cursor-pointer"
+                  >
+                    Sign Out
+                  </button>
+                </>
               ) : (
                 <div
                   role="tablist"
@@ -800,7 +804,7 @@ export function RegistrationSection() {
                                     >
                                       {isLeader
                                         ? "Leader Email (Locked)"
-                                        : "University Email"}
+                                        : "Email Address"}
                                     </label>
                                     <input
                                       id={`edit-m-email-${index}`}
@@ -948,7 +952,7 @@ export function RegistrationSection() {
                       type="email"
                       required
                       autoComplete="email"
-                      placeholder="leader@university.ac.uk"
+                      placeholder="leader@example.com"
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
                       className={INPUT_CLASS}
@@ -1096,22 +1100,21 @@ export function RegistrationSection() {
                             htmlFor="leader-email-start"
                             className={LABEL_CLASS}
                           >
-                            Team or Group Leader University Email
+                            Team or Group Leader Email
                           </label>
                           <input
                             id="leader-email-start"
                             type="email"
                             required
                             autoComplete="email"
-                            placeholder="leader@university.ac.uk"
+                            placeholder="leader@example.com"
                             value={emailInput}
                             onChange={(e) => setEmailInput(e.target.value)}
                             className={INPUT_CLASS}
                           />
                           <p className="text-xs text-brand-paper/50 mt-2 leading-relaxed">
-                            Any university email address is accepted. We will
-                            email a 6-digit code to confirm this address before
-                            unlocking squad registration.
+                            We will email a 6-digit code to confirm this address
+                            before unlocking squad registration.
                           </p>
                         </div>
 
@@ -1256,14 +1259,14 @@ export function RegistrationSection() {
                                   >
                                     {isLeader
                                       ? "Verified Leader Email"
-                                      : "University Email"}
+                                      : "Email Address"}
                                   </label>
                                   <input
                                     id={`reg-email-${index}`}
                                     type="email"
                                     required
                                     readOnly={isLeader}
-                                    placeholder="member@university.ac.uk"
+                                    placeholder="member@example.com"
                                     value={
                                       isLeader
                                         ? pendingVerifiedEmail

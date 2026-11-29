@@ -100,15 +100,17 @@ export const siteConfig = {
   logoAlt: "PlymHack 2027 Logo",
   nav: [
     { label: "About", href: "#about", id: "about" },
-    { label: "Register", href: "#register", id: "register" },
     { label: "Timeline", href: "#timeline", id: "timeline" },
     { label: "Rewards", href: "#rewards", id: "rewards" },
     { label: "Memories", href: "#memories", id: "memories" },
     { label: "FAQ", href: "#faq", id: "faq" },
+    { label: "Contact", href: "#oc", id: "oc" },
   ] satisfies NavItem[],
-  contactCta: {
-    label: "Contact",
-    href: "#oc",
+  registerCta: {
+    id: "register",
+    label: "Register",
+    portalLabel: "Team Portal",
+    href: "#register",
   },
   hero: {
     line1: "International",
@@ -125,7 +127,6 @@ export const siteConfig = {
     frontAssetKey: "hero.front",
   },
   registration: {
-    eyebrow: "Squad Enrollment · 3 to 4 Members",
     heading: "Register Your Squad",
     subtitle:
       "Verify your team leader email to register a squad of 3 to 4 members and unlock your Team Code and Devpost submission portal.",

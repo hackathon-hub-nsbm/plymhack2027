@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
   if (typeof rawEmail !== "string" || !isValidEmail(rawEmail)) {
     return Response.json(
-      { error: "Enter a valid university email address." },
+      { error: "Enter a valid email address." },
       { status: 400 },
     );
   }
