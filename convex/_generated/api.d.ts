@@ -8,6 +8,8 @@
  * @module
  */
 
+import type * as knowledge from "../knowledge.js";
+import type * as knowledgeAdmin from "../knowledgeAdmin.js";
 import type * as media from "../media.js";
 import type * as mediaAdmin from "../mediaAdmin.js";
 
@@ -18,6 +20,8 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  knowledge: typeof knowledge;
+  knowledgeAdmin: typeof knowledgeAdmin;
   media: typeof media;
   mediaAdmin: typeof mediaAdmin;
 }>;

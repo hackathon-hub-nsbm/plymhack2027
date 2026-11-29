@@ -11,7 +11,8 @@
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
+    "ingest:booklet": "bun scripts/ingest-booklet.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "^1.20.19",
@@ -30,6 +31,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "tailwindcss": "4.3.5",
     "typescript": "^7.0.2",
+    "unpdf": "^2.2.3",
     "wrangler": "^4.169.0"
   },
   "packageManager": "bun@1.4.4",

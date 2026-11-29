@@ -8,87 +8,11 @@ interface ChatMessage {
   role: "assistant" | "user";
   text: string;
   isGreeting?: boolean;
+  isError?: boolean;
 }
 
-function resolveReply(input: string): string {
-  const lower = input.toLowerCase();
-
-  for (const prompt of siteConfig.askAi.prompts) {
-    if (
-      lower.includes(prompt.label.toLowerCase()) ||
-      lower === prompt.question.toLowerCase()
-    ) {
-      return prompt.answer;
-    }
-  }
-
-  if (
-    lower.includes("fee") ||
-    lower.includes("cost") ||
-    lower.includes("free")
-  ) {
-    return siteConfig.faq.items[2].answer;
-  }
-  if (
-    lower.includes("team") ||
-    lower.includes("squad") ||
-    lower.includes("member")
-  ) {
-    return siteConfig.faq.items[1].answer;
-  }
-  if (lower.includes("prototype") || lower.includes("product")) {
-    return siteConfig.faq.items[3].answer;
-  }
-  if (
-    lower.includes("non-tech") ||
-    lower.includes("faculty") ||
-    lower.includes("discipline")
-  ) {
-    return siteConfig.faq.items[5].answer;
-  }
-  if (
-    lower.includes("prize") ||
-    lower.includes("award") ||
-    lower.includes("bounty")
-  ) {
-    return siteConfig.askAi.prompts[5].answer;
-  }
-  if (
-    lower.includes("date") ||
-    lower.includes("when") ||
-    lower.includes("schedule") ||
-    lower.includes("stage")
-  ) {
-    return siteConfig.askAi.prompts[2].answer;
-  }
-  if (
-    lower.includes("contact") ||
-    lower.includes("email") ||
-    lower.includes("committee") ||
-    lower.includes("president")
-  ) {
-    return siteConfig.askAi.prompts[6].answer;
-  }
-  if (
-    lower.includes("register") ||
-    lower.includes("sign up") ||
-    lower.includes("apply")
-  ) {
-    return siteConfig.askAi.prompts[0].answer;
-  }
-  if (
-    lower.includes("eligib") ||
-    lower.includes("who can") ||
-    lower.includes("university")
-  ) {
-    return siteConfig.askAi.prompts[1].answer;
-  }
-  if (lower.includes("rule") || lower.includes("guideline")) {
-    return siteConfig.askAi.prompts[3].answer;
-  }
-
-  return "PlymHack 2027 is NSBM's flagship inter-university hackathon organized by Hackathon Hub NSBM in affiliation with NSBM Green University Town and the University of Plymouth. Participation is free for university undergraduates. Check the Contact Us section above to meet our 2026/27 organizing committee.";
-}
+const MAX_INPUT_CHARS = 600;
+const MAX_HISTORY_TURNS = 6;
 
 export function AskAiSection() {
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -112,9 +36,20 @@ export function AskAiSection() {
     });
   };
 
-  const sendMessage = (question: string, presetAnswer?: string) => {
+  const sendMessage = async (question: string) => {
     const trimmed = question.trim();
     if (!trimmed || isTyping) return;
+
+    const history = messages
+      .filter((msg) => !msg.isGreeting && !msg.isError)
+      .map((msg) => ({
+        role: msg.role,
+        content: msg.text,
+      }));
+    const payloadMessages = [
+      ...history,
+      { role: "user" as const, content: trimmed },
+    ].slice(-MAX_HISTORY_TURNS);
 
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -127,28 +62,67 @@ export function AskAiSection() {
     setIsTyping(true);
     scrollToBottom();
 
-    window.setTimeout(() => {
-      const replyText = presetAnswer ?? resolveReply(trimmed);
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ messages: payloadMessages }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        reply?: string;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.reply) {
+        const errorText =
+          data?.error ||
+          "Enigma AI could not complete that request right now. Please try again shortly.";
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `err-${Date.now()}`,
+            role: "assistant",
+            text: errorText,
+            isError: true,
+          },
+        ]);
+        return;
+      }
+
       setMessages((prev) => [
         ...prev,
         {
           id: `ai-${Date.now()}`,
           role: "assistant",
-          text: replyText,
+          text: data.reply as string,
         },
       ]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `err-${Date.now()}`,
+          role: "assistant",
+          text: "Could not reach Enigma AI. Check your connection and try again.",
+          isError: true,
+        },
+      ]);
+    } finally {
       setIsTyping(false);
       scrollToBottom();
-    }, 450);
+    }
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    sendMessage(input);
+    void sendMessage(input);
   };
 
   const handlePromptClick = (prompt: AiPromptItem) => {
-    sendMessage(prompt.question, prompt.answer);
+    void sendMessage(prompt.question);
   };
 
   return (
@@ -234,8 +208,9 @@ export function AskAiSection() {
                             <button
                               key={prompt.label}
                               type="button"
+                              disabled={isTyping}
                               onClick={() => handlePromptClick(prompt)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-acid/20 bg-brand-black/60 hover:bg-brand-emerald/25 hover:border-brand-acid/50 text-brand-paper/75 hover:text-brand-paper font-mono text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-brand-acid/20 bg-brand-black/60 hover:bg-brand-emerald/25 hover:border-brand-acid/50 disabled:opacity-50 disabled:cursor-not-allowed text-brand-paper/75 hover:text-brand-paper font-mono text-[11px] font-medium transition-all cursor-pointer whitespace-nowrap"
                             >
                               {prompt.label}
                             </button>
@@ -249,7 +224,7 @@ export function AskAiSection() {
                 if (msg.role === "user") {
                   return (
                     <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[82%] px-4 py-3 rounded-2xl rounded-tr-none bg-brand-emerald/25 border border-brand-acid/35 text-brand-paper text-sm font-normal leading-relaxed">
+                      <div className="max-w-[82%] px-4 py-3 rounded-2xl rounded-tr-none bg-brand-emerald/25 border border-brand-acid/35 text-brand-paper text-sm font-normal leading-relaxed whitespace-pre-wrap">
                         {msg.text}
                       </div>
                     </div>
@@ -258,7 +233,13 @@ export function AskAiSection() {
 
                 return (
                   <div key={msg.id} className="flex justify-start">
-                    <div className="max-w-[85%] px-5 py-4 rounded-2xl rounded-tl-none bg-brand-panel/80 backdrop-blur-md border border-brand-acid/25 text-brand-paper/90 text-sm font-normal leading-relaxed">
+                    <div
+                      className={`max-w-[85%] px-5 py-4 rounded-2xl rounded-tl-none bg-brand-panel/80 backdrop-blur-md text-sm font-normal leading-relaxed whitespace-pre-wrap ${
+                        msg.isError
+                          ? "border border-brand-crimson/45 text-brand-paper/80"
+                          : "border border-brand-acid/25 text-brand-paper/90"
+                      }`}
+                    >
                       {msg.text}
                     </div>
                   </div>
@@ -284,6 +265,7 @@ export function AskAiSection() {
                 <input
                   type="text"
                   value={input}
+                  maxLength={MAX_INPUT_CHARS}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={siteConfig.askAi.placeholder}
                   aria-label={siteConfig.askAi.placeholder}
@@ -291,8 +273,9 @@ export function AskAiSection() {
                 />
                 <button
                   type="submit"
+                  disabled={isTyping || input.trim().length === 0}
                   aria-label="Send message"
-                  className="w-10 h-10 rounded-full bg-gradient-to-r from-brand-emerald to-brand-acid flex items-center justify-center text-brand-black shrink-0 hover:scale-105 transition-transform cursor-pointer"
+                  className="w-10 h-10 rounded-full bg-gradient-to-r from-brand-emerald to-brand-acid flex items-center justify-center text-brand-black shrink-0 hover:scale-105 disabled:opacity-50 disabled:hover:scale-100 disabled:cursor-not-allowed transition-transform cursor-pointer"
                 >
                   <svg
                     aria-hidden="true"

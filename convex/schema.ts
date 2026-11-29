@@ -47,4 +47,19 @@ export default defineSchema({
   })
     .index("by_slug", ["slug"])
     .index("by_order", ["order"]),
+
+  knowledgeChunks: defineTable({
+    documentId: v.string(),
+    chunkIndex: v.number(),
+    page: v.union(v.number(), v.null()),
+    section: v.union(v.string(), v.null()),
+    text: v.string(),
+    embedding: v.array(v.float64()),
+  })
+    .index("by_documentId", ["documentId"])
+    .vectorIndex("by_embedding", {
+      vectorField: "embedding",
+      dimensions: 768,
+      filterFields: ["documentId"],
+    }),
 });
