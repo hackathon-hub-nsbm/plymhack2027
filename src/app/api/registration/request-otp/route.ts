@@ -82,7 +82,7 @@ export async function POST(request: Request) {
       return Response.json(
         {
           error:
-            "A squad is already registered with this email. Switch to Team Login and sign in with your Team Code.",
+            "A team is already registered with this email. Switch to Team Login and sign in with your Team Code.",
           code: "already_registered",
         },
         { status: 409 },

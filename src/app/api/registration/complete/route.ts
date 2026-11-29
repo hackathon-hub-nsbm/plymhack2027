@@ -47,7 +47,7 @@ export async function POST(request: Request) {
   if (!rawGrantToken) {
     return Response.json(
       {
-        error: "Verify your team leader email before submitting squad details.",
+        error: "Verify your team leader email before submitting team details.",
       },
       { status: 401 },
     );

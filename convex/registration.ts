@@ -56,7 +56,7 @@ function validateRoster(
   leaderEmail: string,
 ): string | null {
   if (members.length < 3 || members.length > 4) {
-    return "A squad must have 3 to 4 members.";
+    return "A team must have 3 to 4 members.";
   }
 
   const leaders = members.filter((member) => member.role === "leader");
@@ -72,7 +72,7 @@ function validateRoster(
   for (const member of members) {
     const normalizedEmail = member.email.trim().toLowerCase();
     if (seenEmails.has(normalizedEmail)) {
-      return "Each squad member must use a unique email address.";
+      return "Each team member must use a unique email address.";
     }
     seenEmails.add(normalizedEmail);
   }
@@ -376,7 +376,7 @@ export const completeRegistration = internalMutation({
         ok: false as const,
         code: "already_registered" as const,
         message:
-          "A squad is already registered with this email. Use Team Login.",
+          "A team is already registered with this email. Use Team Login.",
       };
     }
 
@@ -392,7 +392,7 @@ export const completeRegistration = internalMutation({
       return {
         ok: false as const,
         code: "team_name_taken" as const,
-        message: "That squad name is already taken. Choose another name.",
+        message: "That team name is already taken. Choose another name.",
       };
     }
 
@@ -586,7 +586,7 @@ export const updateTeamDetails = internalMutation({
       return {
         ok: false as const,
         code: "unauthorized" as const,
-        message: "Sign in again to update squad details.",
+        message: "Sign in again to update team details.",
       };
     }
 
@@ -595,7 +595,7 @@ export const updateTeamDetails = internalMutation({
       return {
         ok: false as const,
         code: "unauthorized" as const,
-        message: "Squad record was not found.",
+        message: "Team record was not found.",
       };
     }
 
@@ -611,7 +611,7 @@ export const updateTeamDetails = internalMutation({
       return {
         ok: false as const,
         code: "team_name_taken" as const,
-        message: "That squad name is already taken. Choose another name.",
+        message: "That team name is already taken. Choose another name.",
       };
     }
 

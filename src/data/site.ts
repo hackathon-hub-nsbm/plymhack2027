@@ -125,21 +125,24 @@ export const siteConfig = {
     frontAssetKey: "hero.front",
   },
   registration: {
-    heading: "Register Your Squad",
-    subtitle:
-      "Verify your team leader email to register a squad of 3 to 4 members and unlock your Team Code and Devpost submission portal.",
-    portalEyebrow: "Access Granted · Squad Dossier",
-    portalHeading: "Team Submission Portal",
+    heading: "Register Your Team",
+    subtitle: "Teams of 3 to 4 members.",
+    portalEyebrow: "Access Granted",
+    portalHeading: "Team Portal",
     portalSubtitle:
-      "Your squad is registered for PlymHack 2027. Use your Team Code on Devpost and update your squad details below whenever needed.",
+      "Use your Team Code on Devpost or update team details below.",
     devpostUrl: "https://plymhack-2027.devpost.com/",
+    bgAssetKey: "registration.bg",
+    dossierAssetKey: "registration.dossier",
+    accentTopRightAssetKey: "registration.accentTopRight",
+    accentBottomLeftAssetKey: "registration.accentBottomLeft",
   },
   about: {
     headingPrefix: "What is",
     headingBrand: "PlymHack?",
     paragraphs: [
       "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or an affiliated university collaborate to build working prototypes, followed by a judging week from March 13 to March 20, 2027 during which judges review submitted code and deliver the final judgment.",
-      "From initial blueprint to final submission, interdisciplinary squads tackle real-world briefs against the clock, testing their logic, creativity, and craftsmanship across a global student community.",
+      "From initial blueprint to final submission, interdisciplinary teams tackle real-world briefs against the clock, testing their logic, creativity, and craftsmanship across a global student community.",
     ],
     bookletLabel: "Delegate Booklet",
     stats: [
@@ -177,7 +180,7 @@ export const siteConfig = {
     items: [
       {
         code: "01",
-        title: "Form Your Squad",
+        title: "Form Your Team",
         description:
           "Open to students from any degree program at the University of Plymouth or an affiliated university across the UK, Sri Lanka, Egypt, Malaysia, and Pakistan.",
         assetKey: "criteria.icon1",
@@ -195,7 +198,7 @@ export const siteConfig = {
         code: "03",
         title: "Zero Entry Fee",
         description:
-          "Participation is free across every round. Register your squad, submit your initial concept, and let your build speak on demo day.",
+          "Participation is free across every round. Register your team, submit your initial concept, and let your build speak on demo day.",
         assetKey: "criteria.icon3",
         gridColor: "#C81E2425",
       },
@@ -319,7 +322,7 @@ export const siteConfig = {
     heading: "Moments of Innovation",
     subtitle:
       "Highlights, late-night builds, and unforgettable scenes from PlymHack at NSBM Green University Town.",
-    ctaPrompt: "Think your squad can crack PlymHack 2027?",
+    ctaPrompt: "Think your team can crack PlymHack 2027?",
     ctaLabel: "Meet The Crew",
     ctaHref: "#oc",
   },

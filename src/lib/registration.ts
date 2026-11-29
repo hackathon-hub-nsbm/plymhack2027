@@ -94,7 +94,7 @@ export function validateTeamPayload(
   }
 
   if (!Array.isArray(record.members)) {
-    return { ok: false, error: "Provide 3 to 4 squad members." };
+    return { ok: false, error: "Provide 3 to 4 team members." };
   }
 
   if (
@@ -103,7 +103,7 @@ export function validateTeamPayload(
   ) {
     return {
       ok: false,
-      error: "A squad must consist of 3 to 4 members.",
+      error: "A team must consist of 3 to 4 members.",
     };
   }
 
@@ -151,7 +151,7 @@ export function validateTeamPayload(
     if (seenEmails.has(email)) {
       return {
         ok: false,
-        error: "Each squad member must use a unique email address.",
+        error: "Each team member must use a unique email address.",
       };
     }
 

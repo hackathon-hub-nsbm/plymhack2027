@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 DEFAULT_CBR = "/home/irwtn/Downloads/Batman - One Bad Day - The Riddler 001 (2022) (Digital) (Zone-Empire).cbr"
 PAGE_PREFIX = "Batman - One Bad Day (2022-) - The Riddler 001-"
-REQUIRED_PAGES = [0, 2, 5, 10, 15, 16, 23, 25, 26, 42, 43, 57, 63]
+REQUIRED_PAGES = [0, 2, 5, 10, 15, 16, 23, 25, 26, 42, 43, 57, 58, 63]
 
 
 def ensure_pages(cbr_path, pages_dir):
@@ -781,6 +781,164 @@ def build_footer_pillar(p015):
     return out
 
 
+def build_registration_bg(p058):
+    panel = p058.crop((74, 2420, 1911, 2955))
+    panel = grade_noir_emerald(panel, black_lift=0.06, contrast=1.1, sat=1.06)
+    w, h = panel.size
+    out_h = 840
+    pad = (out_h - h) // 2
+    canvas = Image.new("RGB", (w, out_h), (6, 10, 7))
+    top_ext = panel.crop((0, 0, w, pad + 110)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    bot_ext = panel.crop((0, h - (out_h - h - pad) - 110, w, h)).transpose(
+        Image.Transpose.FLIP_TOP_BOTTOM
+    )
+    canvas.paste(top_ext.filter(ImageFilter.GaussianBlur(radius=14)), (0, 0))
+    canvas.paste(bot_ext.filter(ImageFilter.GaussianBlur(radius=14)), (0, pad + h - 110))
+
+    p_mask = Image.new("L", (w, h), 0)
+    pm_arr = np.ones((h, w), dtype=np.float32)
+    seam = 110
+    r_top = np.linspace(0.0, 1.0, seam, dtype=np.float32)[:, None]
+    r_bot = np.linspace(1.0, 0.0, seam, dtype=np.float32)[:, None]
+    pm_arr[:seam, :] = r_top * r_top * (3.0 - 2.0 * r_top)
+    pm_arr[h - seam :, :] = r_bot * r_bot * (3.0 - 2.0 * r_bot)
+    p_mask = Image.fromarray((pm_arr * 255).astype(np.uint8), "L")
+    canvas.paste(panel, (0, pad), p_mask)
+
+    arr = np.asarray(canvas, dtype=np.float32)
+    bg = np.array([6.0, 10.0, 7.0], dtype=np.float32)
+    yy = np.linspace(0.0, 1.0, out_h, dtype=np.float32)[:, None, None]
+    xx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :, None]
+    v_fade = np.clip(yy / 0.30, 0.0, 1.0) * np.clip((1.0 - yy) / 0.30, 0.0, 1.0)
+    h_fade = np.clip((1.0 - np.abs(xx)) / 0.22, 0.0, 1.0)
+    keep = (v_fade * v_fade * (3.0 - 2.0 * v_fade)) * (h_fade * h_fade * (3.0 - 2.0 * h_fade))
+    arr = bg * (1.0 - keep) + arr * keep
+    out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+    return out.resize((1920, 960), Image.Resampling.LANCZOS)
+
+
+def build_registration_dossier(p057):
+    panel = p057.crop((702, 1172, 1285, 1982))
+    rain_patch = panel.crop((0, 0, 290, 118)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    mask = Image.new("L", (290, 118), 0)
+    mdraw = ImageDraw.Draw(mask)
+    mdraw.rectangle([28, 0, 290, 94], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(radius=14))
+    cleaned = panel.copy()
+    cleaned.paste(rain_patch, (293, 0), mask)
+    cleaned = grade_noir_emerald(cleaned, black_lift=0.04, contrast=1.12, sat=1.08)
+    cleaned = cleaned.filter(ImageFilter.UnsharpMask(radius=1.2, percent=105, threshold=2))
+    return fit_cover(cleaned, 720, 1020, anchor_x=0.5, anchor_y=0.35)
+
+
+def build_registration_drone_feed(p063):
+    crop = p063.crop((1334, 2210, 1865, 2670))
+    pad_l, pad_r = 28, 22
+    padded = Image.new("RGB", (crop.width + pad_l + pad_r, crop.height), (10, 20, 13))
+    padded.paste(crop, (pad_l, 0))
+    rotated = padded.rotate(
+        -8.2, resample=Image.Resampling.BICUBIC, expand=True, fillcolor=(10, 20, 13)
+    )
+    rw, rh = rotated.size
+    screen = rotated.crop((int(rw * 0.085), int(rh * 0.165), int(rw * 0.905), int(rh * 0.77)))
+    arr = np.asarray(screen, dtype=np.float32)
+    sh, sw, _ = arr.shape
+    r, g, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    white_tail = (r > 205) & (g > 205) & (b > 205)
+    tail_zone = np.zeros((sh, sw), dtype=bool)
+    tail_zone[int(sh * 0.65) :, : int(sw * 0.42)] = True
+    bad = white_tail & tail_zone
+    if np.any(bad):
+        bad_im = Image.fromarray((bad.astype(np.uint8) * 255), "L")
+        bad_im = bad_im.filter(ImageFilter.MaxFilter(size=11)).filter(
+            ImageFilter.GaussianBlur(radius=4)
+        )
+        bm = (np.asarray(bad_im, dtype=np.float32) / 255.0)[:, :, None]
+        shifted = np.roll(arr, shift=56, axis=0)
+        arr = arr * (1.0 - bm) + shifted * bm
+
+    cleaned = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+    cleaned = grade_noir_emerald(cleaned, black_lift=0.04, contrast=1.16, sat=1.12)
+    cleaned = cleaned.filter(ImageFilter.UnsharpMask(radius=1.1, percent=115, threshold=2))
+    fitted = cleaned.resize((420, 260), Image.Resampling.LANCZOS)
+
+    mask = Image.new("L", (420, 260), 0)
+    mdraw = ImageDraw.Draw(mask)
+    mdraw.rounded_rectangle([0, 0, 419, 259], radius=24, fill=255)
+    fitted_rgba = fitted.convert("RGBA")
+    fitted_rgba.putalpha(mask)
+
+    out = Image.new("RGBA", (468, 308), (0, 0, 0, 0))
+    frame = Image.new("RGBA", (468, 308), (0, 0, 0, 0))
+    fdraw = ImageDraw.Draw(frame)
+    fdraw.rounded_rectangle([18, 18, 450, 290], radius=28, fill=(8, 16, 10, 235), outline=(143, 227, 82, 165), width=3)
+    glow = frame.filter(ImageFilter.GaussianBlur(radius=9))
+    out = Image.alpha_composite(out, glow)
+    out = Image.alpha_composite(out, frame)
+    out.alpha_composite(fitted_rgba, (24, 24))
+    return out
+
+
+def build_registration_case_seal(q_mask, size=360):
+    canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    cx = cy = size // 2
+
+    glow = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(glow)
+    gdraw.ellipse([cx - 148, cy - 148, cx + 148, cy + 148], fill=(200, 30, 36, 65))
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=22))
+    canvas = Image.alpha_composite(canvas, glow)
+
+    disc = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    ddraw = ImageDraw.Draw(disc)
+    ddraw.ellipse([cx - 146, cy - 146, cx + 146, cy + 146], fill=(9, 18, 12, 238), outline=(143, 227, 82, 195), width=4)
+    ddraw.ellipse([cx - 130, cy - 130, cx + 130, cy + 130], outline=(200, 30, 36, 180), width=3)
+    ddraw.ellipse([cx - 102, cy - 102, cx + 102, cy + 102], outline=(143, 227, 82, 115), width=2)
+
+    for i in range(36):
+        deg = i * 10
+        rad = math.radians(deg)
+        r0 = 132 if i % 3 == 0 else 136
+        r1 = 144
+        ddraw.line(
+            [
+                (cx + math.cos(rad) * r0, cy + math.sin(rad) * r0),
+                (cx + math.cos(rad) * r1, cy + math.sin(rad) * r1),
+            ],
+            fill=(143, 227, 82, 185 if i % 3 == 0 else 110),
+            width=3 if i % 3 == 0 else 2,
+        )
+
+    for deg in [0, 90, 180, 270]:
+        rad = math.radians(deg)
+        px = cx + math.cos(rad) * 116
+        py = cy + math.sin(rad) * 116
+        ddraw.polygon(
+            [(px, py - 7), (px + 7, py), (px, py + 7), (px - 7, py)],
+            fill=(200, 30, 36, 225),
+        )
+
+    canvas = Image.alpha_composite(canvas, disc)
+
+    q_scaled = q_mask.copy()
+    q_scaled.thumbnail((148, 168), Image.Resampling.LANCZOS)
+    qw, qh = q_scaled.size
+    qa = np.asarray(q_scaled, dtype=np.float32) / 255.0
+    grad = np.zeros((qh, qw, 4), dtype=np.uint8)
+    yy = np.linspace(0.0, 1.0, qh, dtype=np.float32)[:, None]
+    grad[:, :, 0] = np.clip(226 * (1.0 - yy) + 175 * yy, 0, 255).astype(np.uint8)
+    grad[:, :, 1] = np.clip(48 * (1.0 - yy) + 22 * yy, 0, 255).astype(np.uint8)
+    grad[:, :, 2] = np.clip(52 * (1.0 - yy) + 28 * yy, 0, 255).astype(np.uint8)
+    grad[:, :, 3] = np.clip(qa * 245.0, 0, 255).astype(np.uint8)
+    q_im = Image.fromarray(grad, "RGBA")
+    q_glow = q_im.filter(ImageFilter.GaussianBlur(radius=6))
+    ox = cx - qw // 2
+    oy = cy - qh // 2 + 2
+    canvas.alpha_composite(q_glow, (ox, oy))
+    canvas.alpha_composite(q_im, (ox, oy))
+    return canvas
+
+
 def make_contact_sheet(assets, sheet_path):
     keys = list(assets.keys())
     cols = 5
@@ -849,6 +1007,10 @@ def main():
             "#8FE352",
             "#C81E24",
         ),
+        "registration.bg": build_registration_bg(pages[58]),
+        "registration.dossier": build_registration_dossier(pages[57]),
+        "registration.accentTopRight": build_registration_drone_feed(pages[63]),
+        "registration.accentBottomLeft": build_registration_case_seal(q_mask),
         "timeline.mountain": build_timeline_mountain(pages[23]),
         "timeline.ruinsMid": build_timeline_ruins_mid(pages[26]),
         "timeline.ruinsEnd": build_timeline_ruins_end(pages[10]),

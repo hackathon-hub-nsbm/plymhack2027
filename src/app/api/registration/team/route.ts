@@ -33,7 +33,7 @@ export async function PATCH(request: Request) {
   const rawSessionToken = await readCookieValue(SESSION_COOKIE);
   if (!rawSessionToken) {
     return Response.json(
-      { error: "Sign in to update squad details." },
+      { error: "Sign in to update team details." },
       { status: 401 },
     );
   }
