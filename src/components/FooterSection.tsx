@@ -81,64 +81,104 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
 
 export function FooterSection() {
   const { assets } = useSiteMedia();
+  const circleUrl = assets[siteConfig.footer.circleAssetKey];
   const pillarUrl = assets[siteConfig.footer.pillarAssetKey];
   const statueUrl = assets[siteConfig.footer.statueAssetKey];
 
   return (
     <footer className="w-full relative overflow-hidden bg-brand-black border-t border-brand-acid/12 riddler-pinstripe">
+      {circleUrl ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-[780px] h-[780px] md:w-[1120px] md:h-[1120px] z-[0] opacity-30"
+        >
+          <Image
+            src={circleUrl}
+            alt=""
+            fill
+            className="object-contain footer-circle-spin"
+            style={{
+              filter:
+                "drop-shadow(0 0 36px rgba(34, 154, 72, 0.45)) drop-shadow(0 0 72px rgba(143, 227, 82, 0.18))",
+            }}
+            sizes="(max-width: 768px) 780px, 1120px"
+          />
+        </div>
+      ) : null}
+
+      <div
+        aria-hidden="true"
+        className="hidden md:block absolute inset-0 pointer-events-none z-[1]"
+        style={{
+          background:
+            "linear-gradient(to right, rgba(6,10,7,0.6) 0%, transparent 24%, transparent 76%, rgba(6,10,7,0.6) 100%)",
+        }}
+      />
+
       {pillarUrl ? (
         <>
           <div
             aria-hidden="true"
-            className="hidden lg:block pointer-events-none absolute bottom-0 left-0 w-[380px] h-[400px] translate-y-16 -ml-4 z-[1] opacity-90"
+            className="hidden lg:block pointer-events-none absolute bottom-0 left-0 w-[340px] h-[420px] translate-y-10 -ml-2 z-[2] opacity-85"
           >
             <Image
               src={pillarUrl}
               alt=""
               fill
               className="object-contain object-bottom"
-              sizes="380px"
+              style={{ filter: "brightness(1.12) contrast(1.06)" }}
+              sizes="340px"
             />
           </div>
           <div
             aria-hidden="true"
-            className="hidden lg:block pointer-events-none absolute bottom-0 right-0 w-[380px] h-[400px] translate-y-16 -mr-4 z-[1] opacity-90"
-            style={{ transform: "translateY(4rem) scaleX(-1)" }}
+            className="hidden lg:block pointer-events-none absolute bottom-0 right-0 w-[340px] h-[420px] translate-y-10 -mr-2 z-[2] opacity-85"
+            style={{ transform: "translateY(2.5rem) scaleX(-1)" }}
           >
             <Image
               src={pillarUrl}
               alt=""
               fill
               className="object-contain object-bottom"
-              sizes="380px"
+              style={{ filter: "brightness(1.12) contrast(1.06)" }}
+              sizes="340px"
             />
           </div>
         </>
       ) : null}
 
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute inset-0 pointer-events-none z-[2]"
-        style={{
-          background:
-            "linear-gradient(to right, #060a07 5%, transparent 28%, transparent 72%, #060a07 95%)",
-        }}
-      />
-
       {statueUrl ? (
         <div
           aria-hidden="true"
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none w-[480px] h-[540px] md:w-[540px] md:h-[600px] z-[3] opacity-75 md:opacity-100"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none w-[440px] h-[500px] md:w-[540px] md:h-[600px] z-[3] opacity-35 md:opacity-90"
         >
           <Image
             src={statueUrl}
             alt=""
             fill
             className="object-contain object-bottom"
-            sizes="(max-width: 768px) 480px, 540px"
+            sizes="(max-width: 768px) 440px, 540px"
           />
         </div>
       ) : null}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 z-[4]"
+        style={{
+          background:
+            "linear-gradient(to bottom, #060a07 0%, transparent 100%)",
+        }}
+      />
+
+      <div
+        aria-hidden="true"
+        className="md:hidden pointer-events-none absolute inset-0 z-[4]"
+        style={{
+          background:
+            "radial-gradient(ellipse 85% 60% at 50% 48%, rgba(6,10,7,0.48) 0%, rgba(6,10,7,0.72) 100%)",
+        }}
+      />
 
       <div className="relative z-[5] flex flex-col pt-16 md:pt-24 pb-6 md:pb-10 px-6 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8 mb-10 items-end">
@@ -147,20 +187,20 @@ export function FooterSection() {
               label={siteConfig.logoAlt}
               className="h-16 w-auto mb-5"
             />
-            <p className="text-xs md:text-sm text-brand-paper/60 font-normal leading-relaxed max-w-[320px] md:max-w-[280px]">
+            <p className="text-xs md:text-sm text-brand-paper/75 font-normal leading-relaxed max-w-[320px] md:max-w-[280px] [text-shadow:0_2px_14px_rgba(6,10,7,0.95)]">
               {siteConfig.footer.leftDescription}
             </p>
           </div>
 
           <div className="flex flex-col items-center md:items-end text-center md:text-right">
-            <p className="text-xs md:text-sm text-brand-paper/60 font-normal leading-relaxed max-w-[320px] md:max-w-[320px]">
+            <p className="text-xs md:text-sm text-brand-paper/75 font-normal leading-relaxed max-w-[320px] md:max-w-[320px] [text-shadow:0_2px_14px_rgba(6,10,7,0.95)]">
               {siteConfig.footer.rightDescription}
             </p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto w-full pt-5 border-t border-brand-acid/15 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-mono text-xs text-brand-paper/45 font-normal">
+          <p className="font-mono text-xs text-brand-paper/65 font-normal [text-shadow:0_2px_12px_rgba(6,10,7,0.95)]">
             {siteConfig.footer.copyright}
           </p>
 

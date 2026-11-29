@@ -666,3 +666,20 @@
 .oc-ring {
   animation: 5.6s ease-out infinite oc-ring-pulse;
 }
+
+@keyframes footer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.footer-circle-spin {
+  animation: 80s linear infinite footer-spin;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-circle-spin,
+  .comic-float {
+    animation: none;
+  }
+}
