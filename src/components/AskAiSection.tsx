@@ -175,11 +175,6 @@ export function AskAiSection() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-center mb-10 md:mb-12">
-          <div className="inline-flex items-center gap-3 mb-4">
-            <span className="h-[3px] w-6 bg-brand-crimson" />
-            <span className="eyebrow">{siteConfig.askAi.eyebrow}</span>
-            <span className="h-[3px] w-6 bg-brand-crimson" />
-          </div>
           <h2 className="whitespace-nowrap text-[clamp(1.4rem,5.5vw,2.5rem)] md:text-5xl font-black title-gradient tracking-tight uppercase mb-4">
             {siteConfig.askAi.heading}
           </h2>

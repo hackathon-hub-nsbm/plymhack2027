@@ -132,11 +132,6 @@ export function TimelineSection() {
             className="absolute left-0 w-[100vw] flex flex-col items-center text-center px-6 z-10"
             style={{ top: "14vh" }}
           >
-            <div className="inline-flex items-center gap-3 mb-4">
-              <span className="h-[3px] w-6 bg-brand-crimson" />
-              <span className="eyebrow">{siteConfig.timeline.eyebrow}</span>
-              <span className="h-[3px] w-6 bg-brand-crimson" />
-            </div>
             <h2 className="whitespace-nowrap text-[clamp(1.6rem,5.5vw,3.1rem)] md:text-5xl font-black title-gradient tracking-tight uppercase mb-4">
               {siteConfig.timeline.heading}
             </h2>
