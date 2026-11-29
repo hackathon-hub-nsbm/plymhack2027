@@ -38,7 +38,7 @@ const MEMORIES = [
     order: 1,
     title: "PlymHack Entrance",
     caption: "Stepping into the PlymHack arena",
-    featuredDesktop: true,
+    featuredDesktop: false,
     file: join(UPLOADED_DIR, "media_1795862039331_2ece3464.png"),
   },
   {
@@ -50,36 +50,37 @@ const MEMORIES = [
     file: join(UPLOADED_DIR, "media_1795862039359_1506efaf.jpg"),
   },
   {
-    slug: "paper-plane-challenge",
+    slug: "plymhack-2026-champions",
     order: 3,
+    title: "PlymHack 2026 Champions",
+    caption: "Local and international first-place winners of PlymHack 2026",
+    featuredDesktop: true,
+    file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/scratch/ig-slide-1.jpg",
+  },
+  {
+    slug: "peninsula-college-sprint",
+    order: 4,
+    title: "Peninsula College Sprint",
+    caption:
+      "Peninsula College Georgetown students building during the 24-hour sprint",
+    featuredDesktop: false,
+    file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/scratch/ig-pcg-slide-3.jpg",
+  },
+  {
+    slug: "paper-plane-challenge",
+    order: 5,
     title: "Paper Plane Challenge",
     caption: "Taking a breather from coding on the balcony",
     featuredDesktop: false,
     file: join(UPLOADED_DIR, "media_1795862039359_4cbda6fb.png"),
   },
   {
-    slug: "the-organizing-team",
-    order: 4,
-    title: "The Organizing Team",
-    caption: "The Hackathon Hub NSBM crew behind PlymHack",
-    featuredDesktop: false,
-    file: join(UPLOADED_DIR, "media_1795862039437_8a0cb647.jpg"),
-  },
-  {
-    slug: "mid-hack-mini-games",
-    order: 5,
-    title: "Mid-Hack Mini Games",
-    caption: "Blindfolded whiteboard challenge keeping spirits high",
-    featuredDesktop: false,
-    file: join(UPLOADED_DIR, "media_1795862039466_1706f5be.jpg"),
-  },
-  {
-    slug: "opening-address",
+    slug: "plymhack-squad",
     order: 6,
-    title: "Opening Address",
-    caption: "Setting the stage for the hackathon kick-off",
+    title: "PlymHack Squad",
+    caption: "Competing team ready for the 24-hour PlymHack sprint",
     featuredDesktop: false,
-    file: join(UPLOADED_DIR, "media_1795862039467_334fb135.png"),
+    file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/.user_uploaded/media_1795961361834_9d38e65f.jpg",
   },
   {
     slug: "tokens-of-appreciation",
@@ -90,28 +91,12 @@ const MEMORIES = [
     file: join(UPLOADED_DIR, "media_1795862039472_f606fd07.png"),
   },
   {
-    slug: "plymhack-2026-champions",
-    order: 8,
-    title: "PlymHack 2026 Champions",
-    caption: "Local and international first-place winners of PlymHack 2026",
-    featuredDesktop: true,
-    file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/scratch/ig-slide-1.jpg",
-  },
-  {
     slug: "mentorship-code-review",
-    order: 9,
+    order: 8,
     title: "Mentorship & Code Review",
     caption: "Organizers guiding teams through technical hurdles",
     featuredDesktop: false,
     file: join(UPLOADED_DIR, "media_1795862039478_66a03925.jpg"),
-  },
-  {
-    slug: "plymhack-squad",
-    order: 10,
-    title: "PlymHack Squad",
-    caption: "Competing team ready for the 24-hour PlymHack sprint",
-    featuredDesktop: false,
-    file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/.user_uploaded/media_1795961361834_9d38e65f.jpg",
   },
 ];
 
@@ -413,6 +398,7 @@ async function main() {
   mkdirSync(PREVIEW_DIR, { recursive: true });
   const previewOnly = process.argv.includes("--preview-only");
   const onlyMemories = process.argv.includes("--only-memories");
+  const pruneMemories = process.argv.includes("--prune");
   const isProd = process.argv.includes("--prod");
   const slugsIdx = process.argv.indexOf("--slugs");
   const slugFilter =
@@ -450,6 +436,28 @@ async function main() {
       console.log(
         `Seeded memory ${mem.order}/${MEMORIES.length}: ${mem.title}`,
       );
+    }
+    if (pruneMemories) {
+      const current = convexRun("media:getSiteMedia", {}, isProd);
+      const keepAssetKeys = Object.keys(current.assets ?? {});
+      const keepCoordinatorSlugs = (current.coordinators ?? []).map(
+        (c) => c.slug,
+      );
+      if (keepAssetKeys.length === 0 || keepCoordinatorSlugs.length === 0) {
+        throw new Error(
+          "Refusing to prune memories because existing assets or coordinators came back empty.",
+        );
+      }
+      const pruned = convexRun(
+        "mediaAdmin:pruneRecords",
+        {
+          keepAssetKeys,
+          keepMemorySlugs: MEMORIES.map((mem) => mem.slug),
+          keepCoordinatorSlugs,
+        },
+        isProd,
+      );
+      console.log("Prune result:", JSON.stringify(pruned));
     }
     return;
   }
