@@ -74,7 +74,7 @@ export const siteConfig = {
   meta: {
     title: "PlymHack 2027 | International Inter-University Hackathon",
     description:
-      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University.",
+      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University.",
     keywords: [
       "PlymHack",
       "PlymHack 2027",
@@ -93,6 +93,9 @@ export const siteConfig = {
     nsbmDark: "/logos/nsbm-logo-dark.svg",
     plymouth: "/logos/plymouth-logo.svg",
     plymouthDark: "/logos/plymouth-logo-dark.svg",
+    deltaUniversity: "/logos/delta-university-logo.svg",
+    peninsulaCollege: "/logos/peninsula-college-logo.svg",
+    universityOfLahore: "/logos/uol-logo.svg",
     hackathonHub: "/logos/hackathon-hub-logo.svg",
   },
   logoAlt: "PlymHack 2027 Logo",
@@ -137,7 +140,7 @@ export const siteConfig = {
     headingPrefix: "What is",
     headingBrand: "PlymHack?",
     paragraphs: [
-      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or an affiliated university collaborate to build working prototypes, followed by a judging week from March 13 to March 20, 2027 during which judges review submitted code and deliver the final judgment.",
+      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or an affiliated university collaborate to build working prototypes, followed by a judging week from March 13 to March 20, 2027 during which judges review submitted code and deliver the final judgment.",
       "From initial blueprint to final submission, interdisciplinary squads tackle real-world briefs against the clock, testing their logic, creativity, and craftsmanship across a global student community.",
     ],
     bookletLabel: "Delegate Booklet",
@@ -153,9 +156,9 @@ export const siteConfig = {
         sublabel: "CODE · COMPETE · CONQUER",
       },
       {
-        value: "4",
+        value: "5",
         label: "Countries",
-        sublabel: "UK · SRI LANKA · EGYPT · MALAYSIA",
+        sublabel: "UK · SRI LANKA · EGYPT · MALAYSIA · PAKISTAN",
         featured: true,
       },
     ] satisfies StatItem[],
@@ -178,7 +181,7 @@ export const siteConfig = {
         code: "01",
         title: "Form Your Squad",
         description:
-          "Open to students from any degree program at the University of Plymouth or an affiliated university across the UK, Sri Lanka, Egypt, and Malaysia.",
+          "Open to students from any degree program at the University of Plymouth or an affiliated university across the UK, Sri Lanka, Egypt, Malaysia, and Pakistan.",
         assetKey: "criteria.icon1",
         gridColor: "#8FE35225",
       },
@@ -333,7 +336,7 @@ export const siteConfig = {
   partners: {
     heading: "Our Partners",
     subtitle:
-      "Organized by the University of Plymouth alongside affiliated partner NSBM Green University Town and our upcoming industry partners.",
+      "Organized by the University of Plymouth alongside our affiliated partner universities and upcoming industry partners.",
     slots: [
       { key: "partners.slot1", name: "Partner 1" },
       { key: "partners.slot2", name: "Partner 2" },
@@ -352,7 +355,7 @@ export const siteConfig = {
         category: "ELIGIBILITY",
         question: "Who can register for PlymHack 2027?",
         answer:
-          "PlymHack 2027 is open to students from any degree program at the University of Plymouth (UK) or any affiliated partner university across the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University.",
+          "PlymHack 2027 is open to students from any degree program at the University of Plymouth (UK) or any affiliated partner university across the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University.",
         curveY: 225,
       },
       {
@@ -411,12 +414,10 @@ export const siteConfig = {
       "Query the PlymHack 2027 briefing assistant for details sourced from the official Delegate Booklet.",
     headerTitle: "Enigma Terminal",
     placeholder: "Enter a question about PlymHack 2027...",
-    disclaimer:
-      "AUTOMATED BRIEFING ASSISTANT. ANSWERS ARE SOURCED FROM THE OFFICIAL PLYMHACK 2027 DELEGATE BOOKLET.",
     greetingPrefix: "Question everything. Welcome to ",
     greetingBrand: "PlymHack 2027",
     greetingSuffix:
-      ", the international 24-hour hackathon organized by the University of Plymouth on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University. Pick a topic below or type your question.",
+      ", the international 24-hour hackathon organized by the University of Plymouth on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Pick a topic below or type your question.",
     prompts: [
       {
         label: "Registration",

@@ -292,9 +292,6 @@ export function AskAiSection() {
                   </svg>
                 </button>
               </div>
-              <p className="font-mono text-center mt-3 text-[10px] text-brand-paper/35 uppercase tracking-widest">
-                {siteConfig.askAi.disclaimer}
-              </p>
             </form>
           </div>
         </div>

@@ -38,7 +38,7 @@ export function PartnersSection() {
           <div className="mt-2 h-px w-full max-w-sm bg-gradient-to-r from-transparent via-brand-acid/45 to-transparent" />
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-16 mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-16 mb-8 sm:mb-10">
           <a
             href="https://www.plymouth.ac.uk"
             target="_blank"
@@ -72,8 +72,58 @@ export function PartnersSection() {
           </a>
         </div>
 
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-7 sm:gap-x-12 sm:gap-y-8 md:gap-x-14">
+          <a
+            href="https://new.deltauniv.edu.eg"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Delta University for Science and Technology"
+            className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-105"
+          >
+            <Image
+              src={siteConfig.logos.deltaUniversity}
+              alt="Delta University for Science and Technology"
+              width={2777}
+              height={589}
+              className="h-11 sm:h-[54px] md:h-[60px] w-auto select-none"
+            />
+          </a>
+
+          <a
+            href="https://peninsulacollege.edu.my"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Peninsula College"
+            className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-105"
+          >
+            <Image
+              src={siteConfig.logos.peninsulaCollege}
+              alt="Peninsula College"
+              width={937}
+              height={193}
+              className="h-9 sm:h-11 md:h-[52px] w-auto select-none"
+            />
+          </a>
+
+          <a
+            href="https://uol.edu.pk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="The University of Lahore"
+            className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-105"
+          >
+            <Image
+              src={siteConfig.logos.universityOfLahore}
+              alt="The University of Lahore"
+              width={190}
+              height={81}
+              className="h-11 sm:h-[54px] md:h-[62px] w-auto select-none"
+            />
+          </a>
+        </div>
+
         {repeatedSponsors.length > 0 ? (
-          <div className="overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+          <div className="mt-8 overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
             <div
               className="partners-marquee-track flex w-max items-center"
               style={{ gap: "72px" }}
@@ -113,11 +163,7 @@ export function PartnersSection() {
               )}
             </div>
           </div>
-        ) : (
-          <p className="font-mono text-center text-[11px] tracking-[0.22em] uppercase text-brand-paper/35 mt-4">
-            INDUSTRY PARTNER ANNOUNCEMENTS COMING SOON
-          </p>
-        )}
+        ) : null}
       </div>
     </section>
   );
