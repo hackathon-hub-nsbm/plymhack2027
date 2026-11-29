@@ -1,10 +1,27 @@
 "use client";
 
+import gsap from "gsap";
 import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
 import { useSiteMedia } from "./SiteMediaProvider";
 import { useTeamSession } from "./TeamSessionProvider";
+
+interface HeroCharItem {
+  id: string;
+  char: string;
+}
+
+function toHeroChars(prefix: string, text: string): HeroCharItem[] {
+  return Array.from(text).map((char, idx) => ({
+    id: `${prefix}-${idx}-${char}`,
+    char,
+  }));
+}
+
+const HERO_LINE1_CHARS = toHeroChars("l1", siteConfig.hero.line1);
+const HERO_LINE2_CHARS = toHeroChars("l2", siteConfig.hero.line2);
+const HERO_LINE3_CHARS = toHeroChars("l3", siteConfig.hero.line3);
 
 const VOLUMETRIC_RAYS = [
   {
@@ -164,6 +181,64 @@ export function HeroSection() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
+  }, []);
+
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      gsap.set(".hero-char", {
+        yPercent: 118,
+        rotateX: -52,
+        opacity: 0,
+        transformOrigin: "50% 100%",
+      });
+      gsap.set(".hero-org-item", { y: 18, opacity: 0 });
+      gsap.set(".hero-bottom-item", { y: 20, opacity: 0 });
+
+      const tl = gsap.timeline({ delay: 1.15 });
+      tl.to(".hero-char", {
+        yPercent: 0,
+        rotateX: 0,
+        opacity: 1,
+        duration: 0.72,
+        ease: "power4.out",
+        stagger: 0.017,
+        clearProps: "transform",
+      })
+        .to(
+          ".hero-org-item",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            ease: "power3.out",
+            stagger: 0.08,
+            clearProps: "opacity,transform",
+          },
+          "-=0.38",
+        )
+        .to(
+          ".hero-bottom-item",
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: "power3.out",
+            stagger: 0.09,
+            clearProps: "opacity,transform",
+          },
+          "-=0.4",
+        );
+    }, root);
+
+    return () => ctx.revert();
   }, []);
 
   const bgScale = 1 + scrollProgress * 0.14;
@@ -377,176 +452,235 @@ export function HeroSection() {
         }}
       />
 
-      <div className="relative z-[60] flex min-h-screen w-full flex-col items-center justify-between pt-28 sm:pt-[clamp(104px,12.5vh,140px)] pb-[clamp(16px,3.2vh,40px)]">
+      <div className="relative z-[60] flex min-h-screen w-full flex-col items-center justify-between pt-28 sm:pt-[clamp(108px,13vh,148px)] pb-[clamp(20px,3.6vh,40px)]">
         <div
-          className="flex flex-col items-center"
+          className="flex flex-1 flex-col items-center justify-center w-full gap-7 sm:gap-9 md:gap-11 py-4"
           style={{
             opacity: contentOpacity,
-            transform: `translate3d(0, ${-scrollProgress * 24}px, 0)`,
+            transform: `translate3d(0, ${-scrollProgress * 22}px, 0)`,
           }}
         >
           <h1
+            aria-label={`${siteConfig.hero.line1} ${siteConfig.hero.line2} ${siteConfig.hero.line3}`}
             className="font-display font-black text-center uppercase m-0 px-5"
             style={{
-              lineHeight: 1.04,
+              lineHeight: 1.06,
               letterSpacing: "-0.025em",
+              perspective: "900px",
             }}
           >
             <span
+              aria-hidden="true"
+              className="block overflow-hidden py-[0.04em]"
               style={{
-                display: "block",
                 fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
                 color: "#eef2e8",
               }}
             >
-              {siteConfig.hero.line1}
+              {HERO_LINE1_CHARS.map((item) => (
+                <span
+                  key={item.id}
+                  className="hero-char inline-block will-change-transform"
+                >
+                  {item.char === " " ? "\u00A0" : item.char}
+                </span>
+              ))}
             </span>
-            <span
-              style={{
-                display: "block",
-                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
-                background:
-                  "linear-gradient(100deg, #229a48 0%, #8fe352 50%, #229a48 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              {siteConfig.hero.line2}
-            </span>
-            <span
-              style={{
-                display: "block",
-                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
-                color: "rgba(238, 242, 232, 0.9)",
-              }}
-            >
-              {siteConfig.hero.line3}
-            </span>
-          </h1>
-        </div>
-
-        <div
-          className="my-3 sm:my-4 flex w-full max-w-4xl flex-col items-center gap-2.5 sm:gap-3.5 px-5"
-          style={{
-            opacity: contentOpacity,
-            transform: `translate3d(0, ${-scrollProgress * 16}px, 0)`,
-          }}
-        >
-          <span className="font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase text-brand-paper/45 text-center">
-            {siteConfig.hero.organizersLabel}
-          </span>
-          <div className="flex w-full items-center justify-center gap-4 sm:gap-8 md:gap-12">
-            <a
-              href="https://www.plymouth.ac.uk"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="University of Plymouth"
-              className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
-            >
-              <Image
-                src={siteConfig.logos.plymouthDark}
-                alt="University of Plymouth"
-                width={866}
-                height={179}
-                priority
-                className="h-[34px] sm:h-[48px] md:h-[54px] lg:h-[60px] xl:h-[74px] w-auto select-none"
-              />
-            </a>
             <span
               aria-hidden="true"
-              className="w-px h-9 sm:h-12 md:h-14 xl:h-16 shrink-0 bg-gradient-to-b from-transparent via-brand-acid/45 to-transparent"
-            />
-            <a
-              href="https://www.nsbm.ac.lk"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="NSBM Green University Town"
-              className="opacity-95 hover:opacity-100 transition-all duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
+              className="block overflow-hidden py-[0.04em]"
+              style={{
+                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
+              }}
             >
-              <Image
-                src={siteConfig.logos.nsbmDark}
-                alt="NSBM Green University Town"
-                width={448}
-                height={202}
-                priority
-                className="h-[46px] sm:h-[64px] md:h-[72px] lg:h-[80px] xl:h-[96px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none"
+              {HERO_LINE2_CHARS.map((item) => (
+                <span
+                  key={item.id}
+                  className="hero-char inline-block will-change-transform"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #a8f06e 0%, #8fe352 46%, #229a48 100%)",
+                    WebkitBackgroundClip: "text",
+                    backgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  {item.char === " " ? "\u00A0" : item.char}
+                </span>
+              ))}
+            </span>
+            <span
+              aria-hidden="true"
+              className="block overflow-hidden py-[0.04em]"
+              style={{
+                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
+                color: "rgba(238, 242, 232, 0.92)",
+              }}
+            >
+              {HERO_LINE3_CHARS.map((item) => (
+                <span
+                  key={item.id}
+                  className="hero-char inline-block will-change-transform"
+                  style={item.char === "." ? { color: "#8fe352" } : undefined}
+                >
+                  {item.char === " " ? "\u00A0" : item.char}
+                </span>
+              ))}
+            </span>
+          </h1>
+
+          <div className="flex w-full max-w-4xl flex-col items-center gap-2.5 sm:gap-3.5 px-5">
+            <span className="hero-org-item font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase text-brand-paper/45 text-center">
+              {siteConfig.hero.organizersLabel}
+            </span>
+            <div className="flex w-full items-center justify-center gap-4 sm:gap-8 md:gap-12">
+              <a
+                href="https://www.plymouth.ac.uk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="University of Plymouth"
+                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
+              >
+                <Image
+                  src={siteConfig.logos.plymouthDark}
+                  alt="University of Plymouth"
+                  width={866}
+                  height={179}
+                  priority
+                  className="h-[34px] sm:h-[48px] md:h-[54px] lg:h-[60px] xl:h-[74px] w-auto select-none"
+                />
+              </a>
+              <span
+                aria-hidden="true"
+                className="hero-org-item w-px h-9 sm:h-12 md:h-14 xl:h-16 shrink-0 bg-gradient-to-b from-transparent via-brand-acid/45 to-transparent"
               />
-            </a>
+              <a
+                href="https://www.nsbm.ac.lk"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="NSBM Green University Town"
+                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
+              >
+                <Image
+                  src={siteConfig.logos.nsbmDark}
+                  alt="NSBM Green University Town"
+                  width={448}
+                  height={202}
+                  priority
+                  className="h-[46px] sm:h-[64px] md:h-[72px] lg:h-[80px] xl:h-[96px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none"
+                />
+              </a>
+            </div>
           </div>
         </div>
 
         <div
-          className="flex w-full flex-col items-center"
+          className="w-full max-w-7xl mx-auto px-6 md:px-8 lg:px-12"
           style={{
             opacity: contentOpacity,
           }}
         >
-          <p
-            className="text-center max-w-[480px] leading-relaxed px-6 mb-4"
-            style={{
-              fontSize: "clamp(0.9rem, 1.4vw, 1.06rem)",
-              fontWeight: 400,
-              color: "rgba(238, 242, 232, 0.68)",
-            }}
-          >
-            {siteConfig.hero.subtitle}
-          </p>
+          <div className="border-t border-brand-acid/15 pt-5 md:pt-6 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-5 md:gap-8">
+            <p className="hero-bottom-item text-center md:text-left max-w-[430px] mx-auto md:mx-0 leading-relaxed text-[0.9rem] md:text-[0.98rem] font-normal text-brand-paper/70">
+              {siteConfig.hero.subtitle}
+            </p>
 
-          <div className="flex items-center justify-center w-full px-6 md:px-0 mb-4 relative z-30">
-            <a
-              href={siteConfig.hero.ctaHref}
-              onClick={handleLearnMore}
-              className="btn-primary w-full max-w-[270px] sm:w-[255px] h-[50px] px-5 flex items-center justify-center text-[14px] sm:text-[15px] font-bold whitespace-nowrap gap-2 shrink-0 cursor-pointer"
-            >
-              <span>
-                {status === "authenticated"
-                  ? siteConfig.hero.portalCtaLabel
-                  : siteConfig.hero.ctaLabel}
+            <div className="hero-bottom-item hidden md:flex flex-col items-center gap-1.5">
+              <span className="font-mono text-[10px] tracking-[0.24em] text-brand-paper/35 uppercase font-medium">
+                {siteConfig.hero.scrollLabel}
               </span>
-              <svg
-                aria-hidden="true"
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </a>
-          </div>
-
-          <div
-            className="flex flex-col items-center"
-            style={{ gap: "7px", marginTop: "4px" }}
-          >
-            <span className="font-mono text-[10px] tracking-[0.24em] text-brand-paper/30 uppercase font-medium">
-              {siteConfig.hero.scrollLabel}
-            </span>
-            <div
-              className="flex justify-center"
-              style={{
-                width: "22px",
-                height: "36px",
-                border: "1.5px solid rgba(143, 227, 82, 0.3)",
-                borderRadius: "11px",
-                paddingTop: "5px",
-              }}
-            >
               <div
-                className="scroll-dot"
+                className="flex justify-center"
                 style={{
-                  width: "4px",
-                  height: "4px",
-                  borderRadius: "50%",
-                  background: "#8fe352",
-                  flexShrink: 0,
+                  width: "22px",
+                  height: "36px",
+                  border: "1.5px solid rgba(143, 227, 82, 0.35)",
+                  borderRadius: "11px",
+                  paddingTop: "5px",
                 }}
-              />
+              >
+                <div
+                  className="scroll-dot"
+                  style={{
+                    width: "4px",
+                    height: "4px",
+                    borderRadius: "50%",
+                    background: "#8fe352",
+                    flexShrink: 0,
+                  }}
+                />
+              </div>
+            </div>
+
+            <div className="hero-bottom-item flex items-center justify-center md:justify-end relative z-30">
+              <a
+                href={siteConfig.hero.ctaHref}
+                onClick={handleLearnMore}
+                className="btn-hero-stroke w-full max-w-[270px] sm:w-auto sm:min-w-[244px] h-[54px] whitespace-nowrap"
+              >
+                <span>
+                  {status === "authenticated"
+                    ? siteConfig.hero.portalCtaLabel
+                    : siteConfig.hero.ctaLabel}
+                </span>
+                <span aria-hidden="true" className="btn-hero-stroke__badge">
+                  <svg
+                    aria-hidden="true"
+                    className="btn-hero-stroke__arrow btn-hero-stroke__arrow--primary"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                  <svg
+                    aria-hidden="true"
+                    className="btn-hero-stroke__arrow btn-hero-stroke__arrow--secondary"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <div className="hero-bottom-item flex md:hidden flex-col items-center gap-1.5 pt-1">
+              <span className="font-mono text-[10px] tracking-[0.24em] text-brand-paper/35 uppercase font-medium">
+                {siteConfig.hero.scrollLabel}
+              </span>
+              <div
+                className="flex justify-center"
+                style={{
+                  width: "22px",
+                  height: "36px",
+                  border: "1.5px solid rgba(143, 227, 82, 0.35)",
+                  borderRadius: "11px",
+                  paddingTop: "5px",
+                }}
+              >
+                <div
+                  className="scroll-dot"
+                  style={{
+                    width: "4px",
+                    height: "4px",
+                    borderRadius: "50%",
+                    background: "#8fe352",
+                    flexShrink: 0,
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
