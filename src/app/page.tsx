@@ -14,6 +14,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 import { SiteMediaProvider } from "@/components/SiteMediaProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TimelineSection } from "@/components/TimelineSection";
+import { VelocityMarqueeSection } from "@/components/VelocityMarqueeSection";
 import { loadPreloadedSiteMedia } from "@/lib/media";
 
 export default async function Home() {
@@ -30,6 +31,7 @@ export default async function Home() {
         <CriteriaSection />
         <TimelineSection />
         <RewardsSection />
+        <VelocityMarqueeSection />
         <MemoriesSection />
         <OcSection />
         <PartnersSection />

@@ -1,15 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
-import { useSiteMedia } from "./SiteMediaProvider";
+import { LatticeMark } from "./LatticeMark";
 
 export function Header() {
-  const { assets } = useSiteMedia();
-  const logoUrl = assets[siteConfig.logoAssetKey];
-
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("about");
@@ -100,25 +96,11 @@ export function Header() {
         >
           <Link
             href="/"
-            className="flex items-center group relative z-50"
+            aria-label={siteConfig.logoAlt}
+            className="flex items-center group relative z-50 pl-1"
             onClick={() => setMenuOpen(false)}
           >
-            {logoUrl ? (
-              <div className="relative w-[138px] sm:w-[162px] h-[40px] sm:h-[46px]">
-                <Image
-                  src={logoUrl}
-                  alt={siteConfig.logoAlt}
-                  fill
-                  priority
-                  className="object-contain object-left"
-                  sizes="(max-width: 640px) 138px, 162px"
-                />
-              </div>
-            ) : (
-              <span className="font-display text-sm sm:text-base font-black tracking-wider text-brand-paper">
-                PLYM<span className="text-brand-acid">HACK</span>
-              </span>
-            )}
+            <LatticeMark className="h-9 sm:h-10 w-auto transition-transform duration-300 group-hover:scale-105" />
           </Link>
 
           <nav

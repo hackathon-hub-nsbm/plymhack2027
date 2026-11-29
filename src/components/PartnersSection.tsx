@@ -6,8 +6,6 @@ import { useSiteMedia } from "./SiteMediaProvider";
 
 export function PartnersSection() {
   const { assets } = useSiteMedia();
-  const nsbmUrl = assets[siteConfig.nsbmLogoKey];
-  const plymouthUrl = assets[siteConfig.plymouthLogoKey];
 
   const activeSponsors = siteConfig.partners.slots
     .map((slot) => ({
@@ -45,45 +43,39 @@ export function PartnersSection() {
           <div className="mt-2 h-px w-full max-w-sm bg-gradient-to-r from-transparent via-brand-acid/45 to-transparent" />
         </div>
 
-        {nsbmUrl || plymouthUrl ? (
-          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-8">
-            {nsbmUrl ? (
-              <a
-                href="https://www.nsbm.ac.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="NSBM Green University Town"
-                className="flex items-center justify-center h-24 w-56 md:h-28 md:w-64 rounded-xl bg-brand-paper px-6 py-4 border border-brand-acid/35 shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
-              >
-                <Image
-                  src={nsbmUrl}
-                  alt="NSBM Green University Town"
-                  width={220}
-                  height={90}
-                  className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply"
-                />
-              </a>
-            ) : null}
+        <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10 mb-8">
+          <a
+            href="https://www.nsbm.ac.lk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="NSBM Green University Town"
+            className="flex items-center justify-center h-24 w-56 md:h-28 md:w-64 rounded-xl bg-brand-paper px-6 py-4 border border-brand-acid/35 shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
+          >
+            <Image
+              src={siteConfig.logos.nsbm}
+              alt="NSBM Green University Town"
+              width={220}
+              height={90}
+              className="max-h-full max-w-full w-auto h-auto object-contain"
+            />
+          </a>
 
-            {plymouthUrl ? (
-              <a
-                href="https://www.plymouth.ac.uk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="University of Plymouth"
-                className="flex items-center justify-center h-24 w-56 md:h-28 md:w-64 rounded-xl bg-brand-paper px-6 py-4 border border-brand-acid/35 shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
-              >
-                <Image
-                  src={plymouthUrl}
-                  alt="University of Plymouth"
-                  width={220}
-                  height={90}
-                  className="max-h-full max-w-full w-auto h-auto object-contain mix-blend-multiply"
-                />
-              </a>
-            ) : null}
-          </div>
-        ) : null}
+          <a
+            href="https://www.plymouth.ac.uk"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="University of Plymouth"
+            className="flex items-center justify-center h-24 w-56 md:h-28 md:w-64 rounded-xl bg-brand-paper px-6 py-4 border border-brand-acid/35 shadow-[0_12px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-105"
+          >
+            <Image
+              src={siteConfig.logos.plymouth}
+              alt="University of Plymouth"
+              width={220}
+              height={90}
+              className="max-h-full max-w-full w-auto h-auto object-contain"
+            />
+          </a>
+        </div>
 
         {repeatedSponsors.length > 0 ? (
           <div className="overflow-hidden py-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
