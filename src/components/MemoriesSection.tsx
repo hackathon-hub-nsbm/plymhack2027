@@ -83,7 +83,9 @@ export function MemoriesSection() {
                 src={item.url}
                 alt={item.title}
                 fill
-                className="object-cover transition-all duration-700 grayscale-0 md:grayscale md:group-hover:grayscale-0 md:group-hover:scale-105"
+                className={`object-cover ${
+                  item.featuredDesktop ? "object-[50%_26%]" : ""
+                } transition-all duration-700 grayscale-0 md:grayscale md:group-hover:grayscale-0 md:group-hover:scale-105`}
                 sizes="(max-width: 1280px) 33vw, 420px"
               />
               <div
@@ -91,9 +93,6 @@ export function MemoriesSection() {
                 className="absolute inset-0 z-10 bg-gradient-to-t from-[#060a07] via-[#060a07]/25 to-transparent opacity-90 md:via-transparent md:opacity-70 md:group-hover:opacity-90 transition-opacity duration-300 pointer-events-none"
               />
               <div className="absolute inset-0 z-20 flex flex-col justify-end p-4 md:p-6 transition-all duration-300 opacity-100 translate-y-0 md:opacity-0 md:translate-y-3 md:group-hover:opacity-100 md:group-hover:translate-y-0">
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-brand-acid mb-1">
-                  EXHIBIT {String(item.order).padStart(2, "0")}
-                </span>
                 <h3 className="text-base md:text-lg font-extrabold text-brand-paper mb-1 leading-tight">
                   {item.title}
                 </h3>
@@ -119,7 +118,9 @@ export function MemoriesSection() {
                 src={item.url}
                 alt={item.title}
                 fill
-                className="object-cover transition-opacity duration-700"
+                className={`object-cover ${
+                  item.featuredDesktop ? "object-[50%_26%]" : ""
+                } transition-opacity duration-700`}
                 sizes={idx === 0 ? "100vw" : "50vw"}
               />
               <div

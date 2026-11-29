@@ -90,12 +90,28 @@ const MEMORIES = [
     file: join(UPLOADED_DIR, "media_1795862039472_f606fd07.png"),
   },
   {
-    slug: "mentorship-code-review",
+    slug: "plymhack-2026-champions",
     order: 8,
+    title: "PlymHack 2026 Champions",
+    caption: "Local and international first-place winners of PlymHack 2026",
+    featuredDesktop: true,
+    file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/scratch/ig-slide-1.jpg",
+  },
+  {
+    slug: "mentorship-code-review",
+    order: 9,
     title: "Mentorship & Code Review",
     caption: "Organizers guiding teams through technical hurdles",
     featuredDesktop: false,
     file: join(UPLOADED_DIR, "media_1795862039478_66a03925.jpg"),
+  },
+  {
+    slug: "plymhack-squad",
+    order: 10,
+    title: "PlymHack Squad",
+    caption: "Competing team ready for the 24-hour PlymHack sprint",
+    featuredDesktop: false,
+    file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/.user_uploaded/media_1795961361834_9d38e65f.jpg",
   },
 ];
 
@@ -255,18 +271,22 @@ const EMPTY_SITE_ASSETS = [
   },
 ];
 
-function convexRun(fnName, argsObj = {}) {
-  const output = execFileSync(
-    "bunx",
-    ["convex", "run", fnName, JSON.stringify(argsObj)],
-    { encoding: "utf8", maxBuffer: 10 * 1024 * 1024 },
-  ).trim();
+function convexRun(fnName, argsObj = {}, isProd = false) {
+  const args = ["convex", "run"];
+  if (isProd) {
+    args.push("--prod");
+  }
+  args.push(fnName, JSON.stringify(argsObj));
+  const output = execFileSync("bunx", args, {
+    encoding: "utf8",
+    maxBuffer: 10 * 1024 * 1024,
+  }).trim();
   const jsonStart = output.search(/[{["\d-]/);
   return JSON.parse(jsonStart >= 0 ? output.slice(jsonStart) : output);
 }
 
-async function uploadBuffer(buffer, contentType) {
-  const uploadUrl = convexRun("mediaAdmin:generateUploadUrl", {});
+async function uploadBuffer(buffer, contentType, isProd = false) {
+  const uploadUrl = convexRun("mediaAdmin:generateUploadUrl", {}, isProd);
   const res = await fetch(uploadUrl, {
     method: "POST",
     headers: { "Content-Type": contentType },
@@ -392,6 +412,47 @@ async function cropAndCleanPortrait(rawBuffer) {
 async function main() {
   mkdirSync(PREVIEW_DIR, { recursive: true });
   const previewOnly = process.argv.includes("--preview-only");
+  const onlyMemories = process.argv.includes("--only-memories");
+  const isProd = process.argv.includes("--prod");
+  const slugsIdx = process.argv.indexOf("--slugs");
+  const slugFilter =
+    slugsIdx >= 0 && process.argv[slugsIdx + 1]
+      ? new Set(
+          process.argv[slugsIdx + 1]
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+        )
+      : null;
+
+  if (onlyMemories) {
+    const selected = slugFilter
+      ? MEMORIES.filter((mem) => slugFilter.has(mem.slug))
+      : MEMORIES;
+    for (const mem of selected) {
+      const webpBuffer = await sharp(readFileSync(mem.file))
+        .rotate()
+        .webp({ quality: 86 })
+        .toBuffer();
+      const storageId = await uploadBuffer(webpBuffer, "image/webp", isProd);
+      convexRun(
+        "mediaAdmin:upsertMemory",
+        {
+          slug: mem.slug,
+          order: mem.order,
+          title: mem.title,
+          caption: mem.caption,
+          featuredDesktop: mem.featuredDesktop,
+          storageId,
+        },
+        isProd,
+      );
+      console.log(
+        `Seeded memory ${mem.order}/${MEMORIES.length}: ${mem.title}`,
+      );
+    }
+    return;
+  }
 
   if (previewOnly) {
     for (const coord of COORDINATORS) {
