@@ -187,7 +187,11 @@ export function AboutSection() {
                     <span className="text-sm md:text-base font-semibold text-brand-paper/90 mb-1.5">
                       {stat.label}
                     </span>
-                    <span className="font-mono text-[10px] md:text-[11px] font-medium tracking-[0.16em] uppercase text-brand-acid/55 max-w-[200px] leading-relaxed">
+                    <span
+                      className={`font-mono text-[10px] md:text-[11px] font-medium tracking-[0.16em] uppercase text-brand-acid/55 ${
+                        stat.featured ? "max-w-[280px]" : "max-w-[200px]"
+                      } leading-relaxed`}
+                    >
                       {stat.sublabel}
                     </span>
                   </div>

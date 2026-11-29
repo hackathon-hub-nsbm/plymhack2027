@@ -1,5 +1,5 @@
 export const EVENT_OVERVIEW =
-  "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or an affiliated university collaborate to build working prototypes, followed by a judging week from March 13 to March 20, 2027 during which judges review submitted code and deliver the final judgment.";
+  "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or an affiliated university collaborate to build working prototypes, followed by a judging week from March 13 to March 20, 2027 during which judges review submitted code and deliver the final judgment.";
 
 export const EMBEDDING_DIMENSIONS = 768;
 export const DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001";
