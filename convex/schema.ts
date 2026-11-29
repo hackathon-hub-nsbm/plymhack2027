@@ -13,6 +13,13 @@ export const assetCategoryValidator = v.union(
   v.literal("footer"),
 );
 
+export const teamMemberValidator = v.object({
+  role: v.union(v.literal("leader"), v.literal("member")),
+  name: v.string(),
+  email: v.string(),
+  whatsapp: v.string(),
+});
+
 export default defineSchema({
   siteAssets: defineTable({
     key: v.string(),
@@ -62,4 +69,41 @@ export default defineSchema({
       dimensions: 768,
       filterFields: ["documentId"],
     }),
+
+  teams: defineTable({
+    teamCode: v.string(),
+    teamName: v.string(),
+    teamNameLower: v.string(),
+    university: v.string(),
+    leaderEmail: v.string(),
+    members: v.array(teamMemberValidator),
+    createdAt: v.number(),
+    updatedAt: v.number(),
+  })
+    .index("by_teamCode", ["teamCode"])
+    .index("by_leaderEmail", ["leaderEmail"])
+    .index("by_teamNameLower", ["teamNameLower"]),
+
+  emailVerifications: defineTable({
+    email: v.string(),
+    codeHash: v.string(),
+    expiresAt: v.number(),
+    attempts: v.number(),
+    grantTokenHash: v.union(v.string(), v.null()),
+    grantExpiresAt: v.union(v.number(), v.null()),
+    createdAt: v.number(),
+  })
+    .index("by_email", ["email"])
+    .index("by_grantTokenHash", ["grantTokenHash"])
+    .index("by_expiresAt", ["expiresAt"]),
+
+  teamSessions: defineTable({
+    teamId: v.id("teams"),
+    tokenHash: v.string(),
+    createdAt: v.number(),
+    expiresAt: v.number(),
+  })
+    .index("by_tokenHash", ["tokenHash"])
+    .index("by_teamId", ["teamId"])
+    .index("by_expiresAt", ["expiresAt"]),
 });

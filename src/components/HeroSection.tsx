@@ -4,6 +4,7 @@ import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
 import { useSiteMedia } from "./SiteMediaProvider";
+import { useTeamSession } from "./TeamSessionProvider";
 
 const VOLUMETRIC_RAYS = [
   {
@@ -71,6 +72,7 @@ const HERO_FLECKS = [
 
 export function HeroSection() {
   const { assets } = useSiteMedia();
+  const { status } = useTeamSession();
   const bgUrl = assets[siteConfig.hero.bgAssetKey];
   const frontUrl = assets[siteConfig.hero.frontAssetKey];
 
@@ -172,7 +174,8 @@ export function HeroSection() {
 
   const handleLearnMore = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    const target = document.getElementById("about");
+    const targetId = siteConfig.hero.ctaHref.replace(/^#/, "");
+    const target = document.getElementById(targetId);
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -496,7 +499,11 @@ export function HeroSection() {
               onClick={handleLearnMore}
               className="btn-primary w-full max-w-[270px] sm:w-[255px] h-[50px] px-5 flex items-center justify-center text-[14px] sm:text-[15px] font-bold whitespace-nowrap gap-2 shrink-0 cursor-pointer"
             >
-              <span>{siteConfig.hero.ctaLabel}</span>
+              <span>
+                {status === "authenticated"
+                  ? siteConfig.hero.portalCtaLabel
+                  : siteConfig.hero.ctaLabel}
+              </span>
               <svg
                 aria-hidden="true"
                 width="15"

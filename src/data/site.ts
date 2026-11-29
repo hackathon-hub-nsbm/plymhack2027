@@ -98,6 +98,7 @@ export const siteConfig = {
   logoAlt: "PlymHack 2027 Logo",
   nav: [
     { label: "About", href: "#about", id: "about" },
+    { label: "Register", href: "#register", id: "register" },
     { label: "Timeline", href: "#timeline", id: "timeline" },
     { label: "Rewards", href: "#rewards", id: "rewards" },
     { label: "Memories", href: "#memories", id: "memories" },
@@ -115,10 +116,22 @@ export const siteConfig = {
     subtitle:
       "Every great breakthrough starts with a harder question. Decode real-world problems and build solutions that hold up under pressure.",
     ctaLabel: "Enter The Arena",
-    ctaHref: "#about",
+    ctaHref: "#register",
+    portalCtaLabel: "Open Team Portal",
     scrollLabel: "Scroll to investigate",
     bgAssetKey: "hero.bg",
     frontAssetKey: "hero.front",
+  },
+  registration: {
+    eyebrow: "Squad Enrollment · 3 to 4 Members",
+    heading: "Register Your Squad",
+    subtitle:
+      "Verify your team leader email to register a squad of 3 to 4 members and unlock your Team Code and Devpost submission portal.",
+    portalEyebrow: "Access Granted · Squad Dossier",
+    portalHeading: "Team Submission Portal",
+    portalSubtitle:
+      "Your squad is registered for PlymHack 2027. Use your Team Code on Devpost and update your squad details below whenever needed.",
+    devpostUrl: "https://plymhack-2027.devpost.com/",
   },
   about: {
     headingPrefix: "What is",

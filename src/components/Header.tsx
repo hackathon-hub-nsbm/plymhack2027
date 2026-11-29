@@ -4,8 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { siteConfig } from "@/data/site";
 import { LatticeMark } from "./LatticeMark";
+import { useTeamSession } from "./TeamSessionProvider";
 
 export function Header() {
+  const { status } = useTeamSession();
+  const isLoggedIn = status === "authenticated";
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("about");
@@ -109,6 +112,10 @@ export function Header() {
           >
             {siteConfig.nav.map((item) => {
               const isActive = activeId === item.id;
+              const label =
+                item.id === "register" && isLoggedIn
+                  ? "Team Portal"
+                  : item.label;
               return (
                 <a
                   key={item.id}
@@ -123,7 +130,15 @@ export function Header() {
                   {isActive ? (
                     <span className="absolute inset-0 bg-[#229a48]/20 border border-[#8fe352]/35 rounded-full shadow-[inset_0_1px_1px_rgba(143,227,82,0.18),_0_4px_12px_rgba(0,0,0,0.3)]" />
                   ) : null}
-                  <span className="relative z-10">{item.label}</span>
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    {item.id === "register" && isLoggedIn ? (
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-brand-acid shadow-[0_0_8px_rgba(143,227,82,0.9)]"
+                      />
+                    ) : null}
+                    <span>{label}</span>
+                  </span>
                 </a>
               );
             })}
@@ -192,18 +207,28 @@ export function Header() {
             <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
               {siteConfig.nav.map((item) => {
                 const isActive = activeId === item.id;
+                const label =
+                  item.id === "register" && isLoggedIn
+                    ? "Team Portal"
+                    : item.label;
                 return (
                   <a
                     key={item.id}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href, item.id)}
-                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors border ${
+                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors border flex items-center gap-2 ${
                       isActive
                         ? "text-brand-paper bg-brand-emerald/25 border-brand-acid/35"
                         : "text-brand-paper/80 border-transparent hover:text-brand-paper hover:bg-brand-moss/60"
                     }`}
                   >
-                    {item.label}
+                    {item.id === "register" && isLoggedIn ? (
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-brand-acid"
+                      />
+                    ) : null}
+                    <span>{label}</span>
                   </a>
                 );
               })}
