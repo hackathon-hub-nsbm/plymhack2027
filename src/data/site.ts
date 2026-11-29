@@ -51,8 +51,6 @@ export interface PartnerSlot {
 }
 
 export interface FaqItem {
-  number: string;
-  category: string;
   question: string;
   answer: string;
   curveY: number;
@@ -348,56 +346,42 @@ export const siteConfig = {
     characterAssetKey: "faq.character",
     items: [
       {
-        number: "01",
-        category: "ELIGIBILITY",
         question: "Who can register for PlymHack 2027?",
         answer:
           "PlymHack 2027 is open to students from any degree program at the University of Plymouth (UK) or any affiliated partner university across the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University.",
         curveY: 225,
       },
       {
-        number: "02",
-        category: "TEAMS",
         question: "How many members can be on a team?",
         answer:
           "Students form undergraduate teams according to the official PlymHack 2027 registration guidelines. Full team size rules and track allocations will be published when registrations open.",
         curveY: 20,
       },
       {
-        number: "03",
-        category: "FEES",
         question: "Is there a registration fee?",
         answer:
           "No. Participation in PlymHack 2027 is completely free across all stages of the event.",
         curveY: -70,
       },
       {
-        number: "04",
-        category: "PROTOTYPE",
         question: "Do we need a finished product before the hackathon?",
         answer:
           "No. Teams build their working prototype during the 24-hour sprint on March 13, 2027, after which judges review the submitted code from March 13 to March 20, 2027.",
         curveY: -160,
       },
       {
-        number: "05",
-        category: "TRACKS",
         question: "What kinds of solutions can we build?",
         answer:
           "Any software, AI, web, mobile, or systems solution that answers the released PlymHack 2027 challenge brief with real technical execution and user impact.",
         curveY: -250,
       },
       {
-        number: "06",
-        category: "FACULTIES",
         question: "Can students from non-computing faculties join?",
         answer:
           "Yes. Students from any degree program and faculty at the University of Plymouth or an affiliated university can participate.",
         curveY: -340,
       },
       {
-        number: "07",
-        category: "RULES",
         question: "Where do official announcements and rules get published?",
         answer:
           "All official timelines, rulebooks, and updates are published on this site and via @hackathonhub.nsbm on Instagram.",
