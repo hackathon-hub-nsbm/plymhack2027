@@ -68,21 +68,20 @@ export interface SocialItem {
 export interface AiPromptItem {
   label: string;
   question: string;
-  answer: string;
 }
 
 export const siteConfig = {
   meta: {
-    title: "PlymHack 2027 | NSBM's Premier Inter-University Hackathon",
+    title: "PlymHack 2027 | International Inter-University Hackathon",
     description:
-      "Organized by Hackathon Hub NSBM in affiliation with NSBM Green University Town and the University of Plymouth. Solve the riddle, build under pressure, and ship real impact.",
+      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University.",
     keywords: [
       "PlymHack",
       "PlymHack 2027",
-      "Hackathon Hub NSBM",
-      "NSBM Green University",
       "University of Plymouth",
-      "Sri Lanka hackathon",
+      "NSBM Green University",
+      "Hackathon Hub NSBM",
+      "international hackathon",
       "student developers",
     ],
     siteName: "PlymHack 2027",
@@ -109,7 +108,7 @@ export const siteConfig = {
     href: "#oc",
   },
   hero: {
-    line1: "NSBM's Premier",
+    line1: "International",
     line2: "Inter-University",
     line3: "Hackathon.",
     organizersLabel: "ORGANIZED BY",
@@ -125,15 +124,15 @@ export const siteConfig = {
     headingPrefix: "What is",
     headingBrand: "PlymHack?",
     paragraphs: [
-      "PlymHack 2027 is an inter-university software engineering and innovation hackathon organized by Hackathon Hub NSBM at NSBM Green University Town, in affiliation with the University of Plymouth.",
-      "Undergraduates team up to crack high-stakes problem statements, architect working prototypes, and pitch before industry engineers and academic mentors. From initial blueprint to final demo, teams test their logic, speed, and craftsmanship against the clock.",
+      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or an affiliated university collaborate to build working prototypes, followed by a judging week from March 13 to March 20, 2027 during which judges review submitted code and deliver the final judgment.",
+      "From initial blueprint to final submission, interdisciplinary squads tackle real-world briefs against the clock, testing their logic, creativity, and craftsmanship across a global student community.",
     ],
     bookletLabel: "Delegate Booklet",
     stats: [
       {
-        value: "2027",
-        label: "Edition",
-        sublabel: "NEXT CHAPTER AT NSBM",
+        value: "MAR 13",
+        label: "Hackathon Day",
+        sublabel: "JUDGING MAR 13 TO 20, 2027",
       },
       {
         value: "24H",
@@ -141,9 +140,9 @@ export const siteConfig = {
         sublabel: "CODE · COMPETE · CONQUER",
       },
       {
-        value: "100+",
-        label: "Builders",
-        sublabel: "UNDERGRADUATES NATIONWIDE",
+        value: "4",
+        label: "Countries",
+        sublabel: "UK · SRI LANKA · EGYPT · MALAYSIA",
         featured: true,
       },
     ] satisfies StatItem[],
@@ -166,7 +165,7 @@ export const siteConfig = {
         code: "01",
         title: "Form Your Squad",
         description:
-          "Compete in undergraduate teams from recognized universities and higher education institutes across Sri Lanka. Bring engineers, designers, and problem solvers together.",
+          "Open to students from any degree program at the University of Plymouth or an affiliated university across the UK, Sri Lanka, Egypt, and Malaysia.",
         assetKey: "criteria.icon1",
         gridColor: "#8FE35225",
       },
@@ -202,7 +201,7 @@ export const siteConfig = {
         date: "Stage 01",
         title: "Registrations Open",
         description:
-          "Assemble your team and lock in your spot for PlymHack 2027 at NSBM Green University Town.",
+          "Assemble your team and lock in your spot for PlymHack 2027 across the University of Plymouth partner network.",
         position: "above",
         leftVw: 90,
         bgAssetKey: "timeline.bg1",
@@ -232,10 +231,10 @@ export const siteConfig = {
       },
       {
         caseNumber: "PHASE 04",
-        date: "Stage 04",
+        date: "March 13, 2027",
         title: "Build Sprint",
         description:
-          "Ship your working prototype against the clock with live mentor reviews and technical checkpoints.",
+          "Compete in the 24-hour international hackathon sprint and submit your working prototype and codebase.",
         position: "below",
         leftVw: 165,
         bgAssetKey: "timeline.bg4",
@@ -243,10 +242,10 @@ export const siteConfig = {
       },
       {
         caseNumber: "FINAL PHASE",
-        date: "Grand Finale",
-        title: "Final Showcase",
+        date: "March 13 to 20, 2027",
+        title: "Code Review & Judgment",
         description:
-          "Present your finished build on the main stage before judges, industry partners, and university leadership.",
+          "Judges review the code produced by participating teams across the judging week and deliver the final judgment.",
         position: "center",
         leftVw: 230,
         bgAssetKey: "timeline.bg5",
@@ -258,7 +257,7 @@ export const siteConfig = {
   rewards: {
     heading: "PLYMHACK 2027 AWARDS",
     subtitle:
-      "Recognizing the sharpest teams with cash awards, mentorship, and national industry visibility.",
+      "Recognizing the sharpest teams with cash awards, mentorship, and international industry visibility.",
     items: [
       {
         rank: "1st",
@@ -302,8 +301,8 @@ export const siteConfig = {
     ] satisfies AwardItem[],
   },
   marquee: {
-    topRow: ["INNOVATION", "HACKATHON", "PLYMHACK 2027", "NSBM", "PLYMOUTH"],
-    bottomRow: ["BUILD", "LAUNCH", "CODE", "COMPETE", "SHIP", "DECODE"],
+    topRow: ["24 HOURS", "TEAMS", "IDEAS", "BUILD SOMETHING UNFORGETTABLE"],
+    bottomRow: ["BUILD SOMETHING UNFORGETTABLE", "24 HOURS", "TEAMS", "IDEAS"],
   },
   memories: {
     heading: "Moments of Innovation",
@@ -321,7 +320,7 @@ export const siteConfig = {
   partners: {
     heading: "Our Partners",
     subtitle:
-      "Presented in affiliation with NSBM Green University Town and the University of Plymouth, alongside our upcoming industry partners.",
+      "Organized by the University of Plymouth alongside affiliated partner NSBM Green University Town and our upcoming industry partners.",
     slots: [
       { key: "partners.slot1", name: "Partner 1" },
       { key: "partners.slot2", name: "Partner 2" },
@@ -340,7 +339,7 @@ export const siteConfig = {
         category: "ELIGIBILITY",
         question: "Who can register for PlymHack 2027?",
         answer:
-          "PlymHack 2027 is open to currently enrolled undergraduate students from recognized universities and higher education institutions in Sri Lanka.",
+          "PlymHack 2027 is open to students from any degree program at the University of Plymouth (UK) or any affiliated partner university across the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University.",
         curveY: 225,
       },
       {
@@ -364,7 +363,7 @@ export const siteConfig = {
         category: "PROTOTYPE",
         question: "Do we need a finished product before the hackathon?",
         answer:
-          "No. Teams submit an initial idea proposal for screening and build their working prototype during the official hackathon sprint before demoing to the judges.",
+          "No. Teams build their working prototype during the 24-hour sprint on March 13, 2027, after which judges review the submitted code from March 13 to March 20, 2027.",
         curveY: -160,
       },
       {
@@ -380,7 +379,7 @@ export const siteConfig = {
         category: "FACULTIES",
         question: "Can students from non-computing faculties join?",
         answer:
-          "Yes. Interdisciplinary squads combining software engineers, UI designers, and domain thinkers from business, science, or engineering are strongly encouraged.",
+          "Yes. Students from any degree program and faculty at the University of Plymouth or an affiliated university can participate.",
         curveY: -340,
       },
       {
@@ -396,57 +395,43 @@ export const siteConfig = {
   askAi: {
     heading: "Ask Enigma AI",
     subtitle:
-      "Query the PlymHack 2027 briefing assistant for quick details on eligibility, stages, and the organizing team.",
+      "Query the PlymHack 2027 briefing assistant for details sourced from the official Delegate Booklet.",
     headerTitle: "Enigma Terminal",
     placeholder: "Enter a question about PlymHack 2027...",
     disclaimer:
-      "AUTOMATED BRIEFING ASSISTANT. FOR OFFICIAL CONFIRMATIONS, CONTACT HACKATHON HUB NSBM.",
+      "AUTOMATED BRIEFING ASSISTANT. ANSWERS ARE SOURCED FROM THE OFFICIAL PLYMHACK 2027 DELEGATE BOOKLET.",
     greetingPrefix: "Question everything. Welcome to ",
     greetingBrand: "PlymHack 2027",
     greetingSuffix:
-      ", organized by Hackathon Hub NSBM in affiliation with NSBM Green University Town and the University of Plymouth. Pick a dossier topic below or type your question.",
+      ", the international 24-hour hackathon organized by the University of Plymouth on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, and Malaysia, including NSBM Green University. Pick a topic below or type your question.",
     prompts: [
       {
         label: "Registration",
         question: "How do I register for PlymHack 2027?",
-        answer:
-          "Registration for PlymHack 2027 is free for university undergraduates. Watch this page and @hackathonhub.nsbm on Instagram for the opening date and team registration link.",
       },
       {
         label: "Eligibility",
         question: "Who is eligible to participate in PlymHack 2027?",
-        answer:
-          "Undergraduate students from recognized universities and higher education institutions in Sri Lanka are eligible to compete, including interdisciplinary teams across faculties.",
       },
       {
         label: "Timeline",
-        question: "What are the stages of PlymHack 2027?",
-        answer:
-          "PlymHack 2027 runs across five phases: Registrations Open, Proposal & Screening, Pre-Hack Workshops, the live Build Sprint, and the Grand Finale Showcase.",
+        question: "What are the dates and stages of PlymHack 2027?",
       },
       {
         label: "Rules & Guidelines",
         question: "What are the rules for PlymHack 2027?",
-        answer:
-          "Participation is free, solutions must be built during the competition window against the released brief, and teams demo working prototypes to judges at the finale.",
       },
       {
         label: "About PlymHack",
         question: "What is PlymHack 2027?",
-        answer:
-          "PlymHack 2027 is an inter-university hackathon organized by Hackathon Hub NSBM at NSBM Green University Town in affiliation with the University of Plymouth.",
       },
       {
         label: "Prizes",
         question: "What are the awards for PlymHack 2027?",
-        answer:
-          "Cash prizes for Champions, First Runners-Up, and Second Runners-Up will be announced ahead of registrations, alongside industry mentorship, code reviews, swag, and certificates.",
       },
       {
         label: "Contact",
-        question: "Who is on the organizing committee?",
-        answer:
-          "The 2026/27 Hackathon Hub NSBM executive committee is led by President Seniru Samaranayake and Vice President Akash De Silva. Browse the Contact Us carousel above to view all nine leads.",
+        question: "How can I contact the organizers?",
       },
     ] satisfies AiPromptItem[],
   },
@@ -454,9 +439,9 @@ export const siteConfig = {
     pillarAssetKey: "footer.pillar",
     statueAssetKey: "footer.center",
     leftDescription:
-      "NSBM's flagship inter-university hackathon where undergraduate squads decode tough problems and ship real builds.",
+      "An international 24-hour hackathon where students from University of Plymouth partner universities decode tough problems and ship working builds.",
     rightDescription:
-      "Organized by Hackathon Hub NSBM at NSBM Green University Town in affiliation with the University of Plymouth.",
+      "Organized by the University of Plymouth across its global partner network, hosted locally at NSBM Green University by Hackathon Hub NSBM.",
     copyright: "© 2027 PlymHack · Hackathon Hub NSBM.",
     socials: [
       {
