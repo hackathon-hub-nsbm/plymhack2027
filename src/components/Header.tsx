@@ -11,12 +11,15 @@ export function Header() {
   const isLoggedIn = status === "authenticated";
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("about");
+  const [activeId, setActiveId] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
-    const sectionIds = siteConfig.nav.map((item) => item.id);
+    const sectionIds = [
+      ...siteConfig.nav.map((item) => item.id),
+      siteConfig.registerCta.id,
+    ];
 
     const handleScroll = () => {
       const currentY = window.scrollY;
@@ -33,13 +36,21 @@ export function Header() {
       lastScrollY.current = currentY;
 
       const probeY = currentY + window.innerHeight * 0.35;
-      let matched = sectionIds[0] ?? "about";
+      const sections: { id: string; top: number }[] = [];
       for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
-        const top = el.getBoundingClientRect().top + currentY;
-        if (probeY >= top) {
-          matched = id;
+        sections.push({
+          id,
+          top: el.getBoundingClientRect().top + currentY,
+        });
+      }
+      sections.sort((a, b) => a.top - b.top);
+
+      let matched = "";
+      for (const section of sections) {
+        if (probeY >= section.top) {
+          matched = section.id;
         }
       }
       setActiveId(matched);
@@ -68,6 +79,8 @@ export function Header() {
     }
   };
 
+  const isRegisterActive = activeId === siteConfig.registerCta.id;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
@@ -82,7 +95,7 @@ export function Header() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative">
         <div
-          className="flex items-center justify-between rounded-full px-4 sm:px-6 py-2.5 transition-all duration-500 relative z-50"
+          className="flex items-center justify-between rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 transition-all duration-500 relative z-50"
           style={{
             background: scrolled
               ? "rgba(6, 10, 7, 0.72)"
@@ -103,7 +116,7 @@ export function Header() {
             className="flex items-center group relative z-50 pl-1"
             onClick={() => setMenuOpen(false)}
           >
-            <LatticeMark className="h-9 sm:h-10 w-auto transition-transform duration-300 group-hover:scale-105" />
+            <LatticeMark className="h-8 sm:h-10 w-auto transition-transform duration-300 group-hover:scale-105" />
           </Link>
 
           <nav
@@ -112,51 +125,59 @@ export function Header() {
           >
             {siteConfig.nav.map((item) => {
               const isActive = activeId === item.id;
-              const label =
-                item.id === "register" && isLoggedIn
-                  ? "Team Portal"
-                  : item.label;
               return (
                 <a
                   key={item.id}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href, item.id)}
-                  className={`relative px-3 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm font-medium transition-colors duration-300 rounded-full tracking-wide ${
+                  className={`relative px-3 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm font-medium transition-colors duration-300 rounded-full tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid ${
                     isActive
                       ? "text-brand-paper"
-                      : "text-brand-paper/60 hover:text-brand-paper"
+                      : "text-brand-paper/65 hover:text-brand-paper"
                   }`}
                 >
                   {isActive ? (
                     <span className="absolute inset-0 bg-[#229a48]/20 border border-[#8fe352]/35 rounded-full shadow-[inset_0_1px_1px_rgba(143,227,82,0.18),_0_4px_12px_rgba(0,0,0,0.3)]" />
                   ) : null}
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
-                    {item.id === "register" && isLoggedIn ? (
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full bg-brand-acid shadow-[0_0_8px_rgba(143,227,82,0.9)]"
-                      />
-                    ) : null}
-                    <span>{label}</span>
-                  </span>
+                  <span className="relative z-10">{item.label}</span>
                 </a>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-3 relative z-50">
+          <div className="flex items-center gap-2 sm:gap-3 relative z-50">
             <a
-              href={siteConfig.contactCta.href}
-              onClick={(e) => handleNavClick(e, siteConfig.contactCta.href)}
-              className="hidden md:flex items-center justify-center px-4 lg:px-5 py-1.5 lg:py-2 rounded-full text-[13px] lg:text-sm font-semibold text-brand-paper/80 hover:text-brand-paper transition-all duration-300"
-              style={{
-                background: "rgba(200, 30, 36, 0.16)",
-                border: "1px solid rgba(200, 30, 36, 0.45)",
-                backdropFilter: "blur(8px)",
-                WebkitBackdropFilter: "blur(8px)",
-              }}
+              href={siteConfig.registerCta.href}
+              onClick={(e) =>
+                handleNavClick(
+                  e,
+                  siteConfig.registerCta.href,
+                  siteConfig.registerCta.id,
+                )
+              }
+              className={
+                isLoggedIn
+                  ? `inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 lg:px-5 py-1.5 lg:py-2 rounded-full text-xs sm:text-[13px] lg:text-sm font-semibold text-brand-paper bg-brand-emerald/25 hover:bg-brand-emerald/35 border border-brand-acid/55 shadow-[0_0_18px_rgba(34,154,72,0.3)] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid whitespace-nowrap ${
+                      isRegisterActive ? "ring-1 ring-brand-acid/70" : ""
+                    }`
+                  : `btn-register px-4 sm:px-5 lg:px-6 py-1.5 lg:py-2 text-xs sm:text-[13px] lg:text-sm whitespace-nowrap ${
+                      isRegisterActive
+                        ? "ring-2 ring-brand-acid/50 ring-offset-2 ring-offset-[#060a07]"
+                        : ""
+                    }`
+              }
             >
-              {siteConfig.contactCta.label}
+              {isLoggedIn ? (
+                <span
+                  aria-hidden="true"
+                  className="size-2 rounded-full bg-brand-acid shadow-[0_0_10px_rgba(143,227,82,0.95)] shrink-0"
+                />
+              ) : null}
+              <span>
+                {isLoggedIn
+                  ? siteConfig.registerCta.portalLabel
+                  : siteConfig.registerCta.label}
+              </span>
             </a>
 
             <button
@@ -164,13 +185,13 @@ export function Header() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-brand-moss/60 border border-brand-acid/20 text-brand-paper cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-moss/60 border border-brand-acid/20 text-brand-paper cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid"
             >
               {menuOpen ? (
                 <svg
                   aria-hidden="true"
-                  width="20"
-                  height="20"
+                  width="19"
+                  height="19"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -184,8 +205,8 @@ export function Header() {
               ) : (
                 <svg
                   aria-hidden="true"
-                  width="20"
-                  height="20"
+                  width="19"
+                  height="19"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -203,45 +224,28 @@ export function Header() {
         </div>
 
         {menuOpen ? (
-          <div className="absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2 p-4 rounded-3xl bg-[#060a07]/85 backdrop-blur-2xl border border-brand-acid/20 shadow-2xl lg:hidden z-40">
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+          <div className="absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2 p-4 rounded-3xl bg-[#060a07]/90 backdrop-blur-2xl border border-brand-acid/20 shadow-2xl lg:hidden z-40">
+            <nav
+              aria-label="Mobile navigation"
+              className="flex flex-col gap-1.5"
+            >
               {siteConfig.nav.map((item) => {
                 const isActive = activeId === item.id;
-                const label =
-                  item.id === "register" && isLoggedIn
-                    ? "Team Portal"
-                    : item.label;
                 return (
                   <a
                     key={item.id}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href, item.id)}
-                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors border flex items-center gap-2 ${
+                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors border flex items-center justify-between ${
                       isActive
                         ? "text-brand-paper bg-brand-emerald/25 border-brand-acid/35"
                         : "text-brand-paper/80 border-transparent hover:text-brand-paper hover:bg-brand-moss/60"
                     }`}
                   >
-                    {item.id === "register" && isLoggedIn ? (
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full bg-brand-acid"
-                      />
-                    ) : null}
-                    <span>{label}</span>
+                    <span>{item.label}</span>
                   </a>
                 );
               })}
-
-              <div className="h-px w-full bg-brand-acid/15 my-2 md:hidden" />
-
-              <a
-                href={siteConfig.contactCta.href}
-                onClick={(e) => handleNavClick(e, siteConfig.contactCta.href)}
-                className="w-full md:hidden flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-brand-paper bg-brand-crimson/20 border border-brand-crimson/40 hover:bg-brand-crimson/30 transition-colors text-center"
-              >
-                {siteConfig.contactCta.label}
-              </a>
             </nav>
           </div>
         ) : null}
