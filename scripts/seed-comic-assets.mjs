@@ -46,7 +46,7 @@ const COMIC_ASSETS = [
   {
     key: "criteria.icon1",
     category: "criteria",
-    alt: "Form your squad emblem",
+    alt: "Form your team emblem",
     quality: 92,
     alpha: true,
   },
@@ -61,6 +61,34 @@ const COMIC_ASSETS = [
     key: "criteria.icon3",
     category: "criteria",
     alt: "Zero entry fee emblem",
+    quality: 92,
+    alpha: true,
+  },
+  {
+    key: "registration.bg",
+    category: "registration",
+    alt: "Registration emerald rain mesh backdrop",
+    quality: 84,
+    alpha: false,
+  },
+  {
+    key: "registration.dossier",
+    category: "registration",
+    alt: "Riddler in emerald rain dossier portrait",
+    quality: 90,
+    alpha: false,
+  },
+  {
+    key: "registration.accentTopRight",
+    category: "registration",
+    alt: "Live drone surveillance feed monitor",
+    quality: 92,
+    alpha: true,
+  },
+  {
+    key: "registration.accentBottomLeft",
+    category: "registration",
+    alt: "Distressed crimson question mark case seal",
     quality: 92,
     alpha: true,
   },
@@ -210,6 +238,7 @@ function getFlagValue(flag, fallback) {
 async function main() {
   const previewOnly = process.argv.includes("--preview-only");
   const isProd = process.argv.includes("--prod");
+  const onlyCategory = getFlagValue("--only-category", null);
   const cbrPath = getFlagValue("--cbr", DEFAULT_CBR);
   const workDir = resolve(
     getFlagValue("--out-dir", join(tmpdir(), "plymhack-comic-assets")),
@@ -224,8 +253,12 @@ async function main() {
     stdio: "inherit",
   });
 
+  const selectedAssets = onlyCategory
+    ? COMIC_ASSETS.filter((item) => item.category === onlyCategory)
+    : COMIC_ASSETS;
+
   const encoded = [];
-  for (const item of COMIC_ASSETS) {
+  for (const item of selectedAssets) {
     const fileBase = item.key.replace(/\./g, "_");
     const pngBuffer = readFileSync(join(pngDir, `${fileBase}.png`));
     const webpBuffer = await sharp(pngBuffer)
