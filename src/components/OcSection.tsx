@@ -6,7 +6,8 @@ import { siteConfig } from "@/data/site";
 import { useSiteMedia } from "./SiteMediaProvider";
 
 export function OcSection() {
-  const { coordinators } = useSiteMedia();
+  const { assets, coordinators } = useSiteMedia();
+  const sectionBgUrl = assets[siteConfig.oc.bgAssetKey];
   const repeatedMembers = useMemo(
     () => [
       ...coordinators.map((m) => ({ ...m, key: `set0-${m.slug}` })),
@@ -145,6 +146,22 @@ export function OcSection() {
       id="oc"
       className="relative w-full bg-brand-black pt-12 pb-12 md:py-24 overflow-hidden z-10"
     >
+      {sectionBgUrl ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+        >
+          <Image
+            src={sectionBgUrl}
+            alt=""
+            fill
+            className="object-cover object-center opacity-[0.18] scale-[1.02]"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#060a07] via-[#060a07]/45 to-[#060a07]" />
+        </div>
+      ) : null}
+
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="text-center md:text-left">
@@ -201,7 +218,7 @@ export function OcSection() {
 
       <div
         ref={wrapperRef}
-        className="relative w-full overflow-hidden bg-brand-black mt-8 md:mt-12"
+        className="relative w-full overflow-hidden mt-8 md:mt-12 z-10"
       >
         <div
           aria-hidden="true"
@@ -216,142 +233,168 @@ export function OcSection() {
           ref={trackRef}
           className="flex gap-3 md:gap-4 px-6 md:px-12 py-4 overflow-x-auto hide-scrollbar items-center h-[360px] md:h-[460px] cursor-grab active:cursor-grabbing select-none"
         >
-          {repeatedMembers.map((member) => (
-            <div
-              key={member.key}
-              className="relative w-[225px] h-[330px] md:w-[280px] md:h-[420px] shrink-0"
-            >
+          {repeatedMembers.map((member) => {
+            const cardBgKey =
+              siteConfig.oc.cardBgAssetKeys[
+                (member.order - 1) % siteConfig.oc.cardBgAssetKeys.length
+              ];
+            const cardBgUrl = cardBgKey ? assets[cardBgKey] : null;
+
+            return (
               <div
-                className="relative grid isolate border border-brand-acid/20 hover:border-brand-acid/45 w-full h-full group overflow-hidden transition-colors duration-300"
-                style={{
-                  background: "rgba(13, 25, 16, 0.55)",
-                  borderRadius: "20px",
-                  boxShadow:
-                    "0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(143, 227, 82, 0.1)",
-                }}
+                key={member.key}
+                className="relative w-[225px] h-[330px] md:w-[280px] md:h-[420px] shrink-0"
               >
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                  className="relative grid isolate border border-brand-acid/25 hover:border-brand-acid/55 w-full h-full group overflow-hidden transition-colors duration-300"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #132819 0%, #0b170f 48%, #060a07 100%)",
+                    borderRadius: "20px",
+                    boxShadow:
+                      "0 14px 34px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(143, 227, 82, 0.18)",
+                  }}
                 >
-                  {[0, -1.4, -2.8, -4.2].map((delay) => (
-                    <span
-                      key={delay}
-                      className="oc-ring absolute left-1/2 top-[44%] w-[160px] h-[160px] md:w-[210px] md:h-[210px] rounded-full border-[1.5px] border-brand-acid/20"
-                      style={{ animationDelay: `${delay}s` }}
-                    />
-                  ))}
-                </div>
-
-                {member.url ? (
-                  <div className="absolute inset-0 z-[1] overflow-hidden">
-                    <Image
-                      src={member.url}
-                      alt={member.name}
-                      fill
-                      draggable={false}
-                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"
-                      sizes="(max-width: 768px) 225px, 280px"
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+                  >
+                    {cardBgUrl ? (
+                      <Image
+                        src={cardBgUrl}
+                        alt=""
+                        fill
+                        draggable={false}
+                        className="w-full h-full object-cover object-center scale-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.11]"
+                        sizes="(max-width: 768px) 225px, 280px"
+                      />
+                    ) : null}
+                    <div
+                      className="absolute inset-0 opacity-85 group-hover:opacity-100 transition-opacity duration-500"
+                      style={{
+                        background:
+                          "radial-gradient(ellipse 74% 52% at 50% 34%, rgba(62, 186, 98, 0.24) 0%, rgba(18, 72, 38, 0.14) 50%, rgba(4, 8, 5, 0.56) 100%)",
+                      }}
                     />
                   </div>
-                ) : null}
 
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[7%] z-[2] bg-gradient-to-b from-[#060a07]/65 to-transparent pointer-events-none"
-                />
+                  {member.url ? (
+                    <div className="absolute inset-0 z-[1] overflow-hidden">
+                      <Image
+                        src={member.url}
+                        alt={member.name}
+                        fill
+                        draggable={false}
+                        className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                        style={{
+                          filter:
+                            "drop-shadow(0 0 12px rgba(143, 227, 82, 0.22)) drop-shadow(0 14px 24px rgba(0, 0, 0, 0.85))",
+                        }}
+                        sizes="(max-width: 768px) 225px, 280px"
+                      />
+                    </div>
+                  ) : null}
 
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[56%] z-[3] bg-gradient-to-t from-[#060a07] via-[#060a07]/85 to-transparent backdrop-blur-md pointer-events-none transition-all duration-500 group-hover:h-[62%]"
-                  style={{
-                    WebkitMaskImage:
-                      "linear-gradient(to top, black 42%, transparent 100%)",
-                    maskImage:
-                      "linear-gradient(to top, black 42%, transparent 100%)",
-                  }}
-                />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-[2]"
+                  >
+                    <div className="absolute inset-0 riddler-halftone opacity-35 mix-blend-overlay" />
+                    <div className="absolute inset-x-0 top-0 h-[9%] bg-gradient-to-b from-[#060a07]/70 to-transparent" />
+                  </div>
 
-                <div className="relative z-[4] mt-auto p-4 md:p-5 flex flex-col items-center text-center">
-                  <h3 className="text-sm md:text-base font-extrabold text-brand-paper leading-tight mb-1">
-                    {member.name}
-                  </h3>
-                  <p className="font-mono text-[11px] md:text-xs font-semibold tracking-wider uppercase text-brand-acid mb-3.5">
-                    {member.role}
-                  </p>
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[56%] z-[3] bg-gradient-to-t from-[#060a07] via-[#060a07]/85 to-transparent backdrop-blur-md pointer-events-none transition-all duration-500 group-hover:h-[62%]"
+                    style={{
+                      WebkitMaskImage:
+                        "linear-gradient(to top, black 42%, transparent 100%)",
+                      maskImage:
+                        "linear-gradient(to top, black 42%, transparent 100%)",
+                    }}
+                  />
 
-                  <div className="flex gap-2 w-full">
-                    {member.email ? (
-                      <a
-                        href={`mailto:${member.email}`}
-                        className="flex-1 py-2 px-2.5 rounded-xl bg-brand-panel/60 border border-brand-acid/20 backdrop-blur-md hover:bg-brand-emerald/25 hover:border-brand-acid/45 transition-all duration-300 text-center flex items-center justify-center gap-1.5 text-xs text-brand-paper/85 hover:text-brand-paper"
-                      >
-                        <svg
-                          aria-hidden="true"
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                  <div className="relative z-[4] mt-auto p-4 md:p-5 flex flex-col items-center text-center">
+                    <h3 className="text-sm md:text-base font-extrabold text-brand-paper leading-tight mb-1">
+                      {member.name}
+                    </h3>
+                    <p className="font-mono text-[11px] md:text-xs font-semibold tracking-wider uppercase text-brand-acid mb-3.5">
+                      {member.role}
+                    </p>
+
+                    <div className="flex gap-2 w-full">
+                      {member.email ? (
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="flex-1 py-2 px-2.5 rounded-xl bg-brand-panel/60 border border-brand-acid/20 backdrop-blur-md hover:bg-brand-emerald/25 hover:border-brand-acid/45 transition-all duration-300 text-center flex items-center justify-center gap-1.5 text-xs text-brand-paper/85 hover:text-brand-paper"
                         >
-                          <rect x="2" y="4" width="20" height="16" rx="2" />
-                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                        </svg>
-                        <span>Email</span>
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        disabled
-                        aria-label="Email coming soon"
-                        className="flex-1 h-[34px] py-2 px-2.5 rounded-xl bg-brand-paper/[0.03] border border-brand-acid/12 backdrop-blur-md flex items-center justify-center gap-1.5 text-xs text-brand-paper/30 cursor-not-allowed select-none"
-                      >
-                        <svg
-                          aria-hidden="true"
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.8"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                          <svg
+                            aria-hidden="true"
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.9"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                          </svg>
+                          <span>Email</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          aria-label="Email coming soon"
+                          className="flex-1 h-[34px] py-2 px-2.5 rounded-xl bg-brand-paper/[0.03] border border-brand-acid/12 backdrop-blur-md flex items-center justify-center gap-1.5 text-xs text-brand-paper/30 cursor-not-allowed select-none"
                         >
-                          <rect x="2" y="4" width="20" height="16" rx="2" />
-                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                        </svg>
-                      </button>
-                    )}
+                          <svg
+                            aria-hidden="true"
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.8"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                          </svg>
+                        </button>
+                      )}
 
-                    {member.phone ? (
-                      <a
-                        href={`tel:${member.phone}`}
-                        className="flex-1 py-2 px-2.5 rounded-xl bg-brand-panel/60 border border-brand-acid/20 backdrop-blur-md hover:bg-brand-emerald/25 hover:border-brand-acid/45 transition-all duration-300 text-center flex items-center justify-center gap-1.5 text-xs text-brand-paper/85 hover:text-brand-paper"
-                      >
-                        <svg
-                          aria-hidden="true"
-                          width="13"
-                          height="13"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                      {member.phone ? (
+                        <a
+                          href={`tel:${member.phone}`}
+                          className="flex-1 py-2 px-2.5 rounded-xl bg-brand-panel/60 border border-brand-acid/20 backdrop-blur-md hover:bg-brand-emerald/25 hover:border-brand-acid/45 transition-all duration-300 text-center flex items-center justify-center gap-1.5 text-xs text-brand-paper/85 hover:text-brand-paper"
                         >
-                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                        </svg>
-                        <span>Call</span>
-                      </a>
-                    ) : null}
+                          <svg
+                            aria-hidden="true"
+                            width="13"
+                            height="13"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.9"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          >
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                          </svg>
+                          <span>Call</span>
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

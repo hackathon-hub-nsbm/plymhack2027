@@ -289,20 +289,6 @@
   }
 }
 
-@keyframes oc-ring-pulse {
-  0% {
-    opacity: 0.55;
-    transform: translate(-50%, -50%) scale(0.35);
-  }
-  70% {
-    opacity: 0.25;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(1.9);
-  }
-}
-
 .riddler-halftone {
   background-image: radial-gradient(
     rgba(143, 227, 82, 0.08) 1px,
@@ -778,10 +764,6 @@
 .hero-particle {
   animation: var(--p-duration) linear var(--p-delay) infinite
     hero-particle-float;
-}
-
-.oc-ring {
-  animation: 5.6s ease-out infinite oc-ring-pulse;
 }
 
 @keyframes footer-spin {

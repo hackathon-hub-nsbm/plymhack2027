@@ -330,6 +330,18 @@ export const siteConfig = {
     heading: "Contact Us",
     subtitle:
       "Meet the Hackathon Hub NSBM 2026/27 executive committee behind PlymHack 2027. Direct contact channels will open soon.",
+    bgAssetKey: "oc.bg",
+    cardBgAssetKeys: [
+      "oc.card1",
+      "oc.card2",
+      "oc.card3",
+      "oc.card4",
+      "oc.card5",
+      "oc.card6",
+      "oc.card7",
+      "oc.card8",
+      "oc.card9",
+    ] as readonly string[],
   },
   partners: {
     heading: "Our Partners",
