@@ -9,6 +9,7 @@ export const assetCategoryValidator = v.union(
   v.literal("registration"),
   v.literal("timeline"),
   v.literal("rewards"),
+  v.literal("oc"),
   v.literal("partners"),
   v.literal("faq"),
   v.literal("footer"),

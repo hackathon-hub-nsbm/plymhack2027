@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 
 DEFAULT_CBR = "/home/irwtn/Downloads/Batman - One Bad Day - The Riddler 001 (2022) (Digital) (Zone-Empire).cbr"
 PAGE_PREFIX = "Batman - One Bad Day (2022-) - The Riddler 001-"
-REQUIRED_PAGES = [0, 2, 5, 10, 15, 16, 23, 25, 26, 42, 43, 57, 58, 63]
+REQUIRED_PAGES = [0, 2, 5, 10, 14, 15, 16, 21, 23, 25, 26, 42, 43, 44, 51, 57, 58, 62, 63]
 
 
 def ensure_pages(cbr_path, pages_dir):
@@ -939,6 +939,87 @@ def build_registration_case_seal(q_mask, size=360):
     return canvas
 
 
+def grade_oc_comic_card(im, brightness=0.62, contrast=1.14, sat=0.96, emerald_tint=0.45):
+    fitted = fit_cover(im, 640, 960, anchor_x=0.5, anchor_y=0.45)
+    arr = np.asarray(fitted, dtype=np.float32) / 255.0
+    arr = np.clip((arr - 0.5) * contrast + 0.5, 0.0, 1.0)
+    luma = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+    arr = np.clip(luma[:, :, None] + (arr - luma[:, :, None]) * sat, 0.0, 1.0)
+
+    em = np.stack(
+        [
+            np.clip(luma * 0.26, 0.0, 1.0),
+            np.clip(np.power(luma, 0.88) * 0.86, 0.0, 1.0),
+            np.clip(luma * 0.34, 0.0, 1.0),
+        ],
+        axis=2,
+    )
+    arr = arr * (1.0 - emerald_tint) + em * emerald_tint
+    arr = arr * brightness
+
+    h, w, _ = arr.shape
+    yy = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+    xx = np.linspace(-1.0, 1.0, w, dtype=np.float32)[None, :]
+
+    halo = np.exp(-((xx / 0.68) ** 2 + ((yy - 0.32) / 0.38) ** 2))
+    vignette = np.clip(
+        1.0
+        - 0.48
+        * np.maximum(
+            0.0, np.sqrt((xx / 1.02) ** 2 + ((yy - 0.36) / 0.80) ** 2) - 0.32
+        ),
+        0.34,
+        1.0,
+    )
+    bottom_darken = np.clip((1.0 - yy) / 0.45, 0.14, 1.0)
+    top_darken = np.clip(yy / 0.10, 0.68, 1.0)
+
+    arr = arr * (vignette * bottom_darken * top_darken)[:, :, None]
+    rim_rgb = np.array([34 / 255.0, 140 / 255.0, 72 / 255.0], dtype=np.float32)
+    arr = np.clip(arr + halo[:, :, None] * rim_rgb * 0.22, 0.0, 1.0)
+
+    floor = np.array([6 / 255.0, 10 / 255.0, 7 / 255.0], dtype=np.float32)
+    arr = np.maximum(arr, floor)
+    out = Image.fromarray((np.clip(arr, 0.0, 1.0) * 255).astype(np.uint8), "RGB")
+    return out.filter(ImageFilter.UnsharpMask(radius=1.0, percent=85, threshold=3))
+
+
+def build_oc_bg(p051):
+    panel = p051.crop((2010, 40, 3940, 990))
+    fitted = fit_cover(panel, 1920, 960, anchor_x=0.5, anchor_y=0.5)
+    arr = np.asarray(fitted, dtype=np.float32) / 255.0
+    luma = arr[:, :, 0] * 0.299 + arr[:, :, 1] * 0.587 + arr[:, :, 2] * 0.114
+    em = np.stack([luma * 0.24, np.power(luma, 0.9) * 0.80, luma * 0.32], axis=2)
+    arr = (arr * 0.45 + em * 0.55) * 0.52
+
+    yy = np.linspace(0.0, 1.0, 960, dtype=np.float32)[:, None, None]
+    xx = np.linspace(-1.0, 1.0, 1920, dtype=np.float32)[None, :, None]
+    v_fade = np.clip(yy / 0.30, 0.0, 1.0) * np.clip((1.0 - yy) / 0.30, 0.0, 1.0)
+    h_fade = np.clip((1.0 - np.abs(xx)) / 0.20, 0.0, 1.0)
+    keep = (v_fade * v_fade * (3.0 - 2.0 * v_fade)) * (h_fade * h_fade * (3.0 - 2.0 * h_fade))
+    bg = np.array([6 / 255.0, 10 / 255.0, 7 / 255.0], dtype=np.float32)
+    arr = bg * (1.0 - keep) + arr * keep
+    return Image.fromarray((np.clip(arr, 0.0, 1.0) * 255).astype(np.uint8), "RGB")
+
+
+def build_oc_cards(pages):
+    specs = [
+        ("oc.card1", pages[43].crop((820, 88, 1435, 755)), 0.72),
+        ("oc.card2", pages[51].crop((2080, 60, 3120, 1480)), 0.64),
+        ("oc.card3", pages[25].crop((735, 1048, 1445, 1488)), 0.56),
+        ("oc.card4", pages[14].crop((80, 85, 720, 615)), 0.62),
+        ("oc.card5", pages[21].crop((840, 100, 1890, 1340)), 0.72),
+        ("oc.card6", pages[25].crop((910, 565, 1525, 1005)), 0.54),
+        ("oc.card7", pages[62].crop((1020, 1152, 1545, 1715)), 0.62),
+        ("oc.card8", pages[25].crop((1045, 2028, 1690, 2465)), 0.60),
+        ("oc.card9", pages[44].crop((680, 2265, 1455, 2740)), 0.56),
+    ]
+    return {
+        key: grade_oc_comic_card(crop_im, brightness=brightness)
+        for key, crop_im, brightness in specs
+    }
+
+
 def make_contact_sheet(assets, sheet_path):
     keys = list(assets.keys())
     cols = 5
@@ -1018,6 +1099,8 @@ def main():
         "rewards.gold": build_reward_crest(q_mask, "#D49B38", "#F2D078", "#5E4311"),
         "rewards.silver": build_reward_crest(q_mask, "#B8D8B0", "#EEF2E8", "#1A4D2B"),
         "rewards.bronze": build_reward_crest(q_mask, "#D97A54", "#F4B084", "#6B191C"),
+        "oc.bg": build_oc_bg(pages[51]),
+        **build_oc_cards(pages),
         "faq.character": build_faq_character(pages[0]),
         "footer.center": build_footer_center(pages[26]),
         "footer.pillar": build_footer_pillar(pages[15]),

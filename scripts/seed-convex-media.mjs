@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 import sharp from "sharp";
 
 const UPLOADED_DIR =
@@ -284,122 +285,74 @@ async function uploadBuffer(buffer, contentType, isProd = false) {
   return data.storageId;
 }
 
-async function cropAndCleanPortrait(rawBuffer) {
-  const meta = await sharp(rawBuffer).metadata();
-  const width = meta.width ?? 1080;
-  const height = meta.height ?? 1350;
+function getFlagValue(flag, fallback = null) {
+  const idx = process.argv.indexOf(flag);
+  if (idx >= 0 && process.argv[idx + 1]) {
+    return process.argv[idx + 1];
+  }
+  return fallback;
+}
 
-  const cropLeft = Math.round(width * 0.16);
-  const cropTop = Math.round(height * 0.235);
-  const cropWidth = Math.round(width * 0.68);
-  const cropHeight = Math.round(height * 0.445);
-
-  const outW = 640;
-  const outH = 860;
-  const { data } = await sharp(rawBuffer)
-    .extract({
-      left: cropLeft,
-      top: cropTop,
-      width: cropWidth,
-      height: cropHeight,
-    })
-    .resize({ width: outW, height: outH, fit: "cover", position: "top" })
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-
-  const pixels = Uint8Array.from(data);
-  const maxZoneY = 185;
-  const mask = new Uint8Array(outW * maxZoneY);
-
-  for (let y = 0; y < maxZoneY; y++) {
-    for (let x = 0; x < outW; x++) {
-      const idx = (y * outW + x) * 3;
-      const r = pixels[idx];
-      const g = pixels[idx + 1];
-      const b = pixels[idx + 2];
-
-      const inSideZone = (y < 185 && x < 150) || (y < 155 && x > 440);
-      const inTopCenter = y < 105 && x >= 150 && x <= 440;
-
-      if (inSideZone && g > 46 && b >= r - 18 && g >= r - 10) {
-        mask[y * outW + x] = 1;
-      } else if (
-        inTopCenter &&
-        r > 155 &&
-        g > 160 &&
-        b > 155 &&
-        Math.abs(r - b) < 28
-      ) {
-        mask[y * outW + x] = 1;
-      }
-    }
+async function prepareCoordinatorCutouts(selected, cutoutsDir) {
+  const targetDir = cutoutsDir
+    ? resolve(cutoutsDir)
+    : join(tmpdir(), "plymhack-coordinator-cutouts");
+  const missing = selected.filter(
+    (coord) => !existsSync(join(targetDir, `${coord.slug}.webp`)),
+  );
+  if (missing.length === 0) {
+    return targetDir;
   }
 
-  const dilated = new Uint8Array(mask);
-  const radius = 3;
-  for (let y = 0; y < maxZoneY; y++) {
-    for (let x = 0; x < outW; x++) {
-      if (!mask[y * outW + x]) continue;
-      for (let dy = -radius; dy <= radius; dy++) {
-        const ny = y + dy;
-        if (ny < 0 || ny >= maxZoneY) continue;
-        for (let dx = -radius; dx <= radius; dx++) {
-          const nx = x + dx;
-          if (nx < 0 || nx >= outW) continue;
-          dilated[ny * outW + nx] = 1;
-        }
-      }
+  const rawDir = join(tmpdir(), "plymhack-coordinator-raw");
+  mkdirSync(rawDir, { recursive: true });
+  mkdirSync(targetDir, { recursive: true });
+
+  for (const coord of missing) {
+    const response = await fetch(coord.imageUrl, {
+      headers: { "User-Agent": "Mozilla/5.0" },
+    });
+    if (!response.ok) {
+      throw new Error(
+        `Failed to fetch ${coord.name} (${response.status}) from ${coord.instagramUrl}`,
+      );
     }
+    const rawBuffer = Buffer.from(await response.arrayBuffer());
+    writeFileSync(join(rawDir, `${coord.slug}.jpg`), rawBuffer);
   }
 
-  for (let y = 0; y < maxZoneY; y++) {
-    let sumR = 0;
-    let sumG = 0;
-    let sumB = 0;
-    let count = 0;
-    for (let x = 0; x < outW; x++) {
-      if (dilated[y * outW + x]) continue;
-      if (x > 165 && x < 430) continue;
-      const idx = (y * outW + x) * 3;
-      const r = pixels[idx];
-      const g = pixels[idx + 1];
-      const b = pixels[idx + 2];
-      if (r < 32 && g < 55 && b < 45) {
-        sumR += r;
-        sumG += g;
-        sumB += b;
-        count++;
-      }
-    }
-    const bgR = count > 0 ? Math.round(sumR / count) : 6;
-    const bgG = count > 0 ? Math.round(sumG / count) : 24;
-    const bgB = count > 0 ? Math.round(sumB / count) : 17;
+  const scriptPath = resolve(import.meta.dirname, "remove-coordinator-bg.py");
+  execFileSync(
+    "uv",
+    [
+      "run",
+      "--with",
+      "rembg[cpu]",
+      "--with",
+      "pillow",
+      "--with",
+      "numpy",
+      "--with",
+      "scipy",
+      "python3",
+      scriptPath,
+      rawDir,
+      targetDir,
+    ],
+    { stdio: "inherit" },
+  );
 
-    for (let x = 0; x < outW; x++) {
-      if (!dilated[y * outW + x]) continue;
-      const idx = (y * outW + x) * 3;
-      pixels[idx] = bgR;
-      pixels[idx + 1] = bgG;
-      pixels[idx + 2] = bgB;
-    }
-  }
-
-  const buffer = await sharp(pixels, {
-    raw: { width: outW, height: outH, channels: 3 },
-  })
-    .webp({ quality: 88 })
-    .toBuffer();
-
-  return { buffer, width, height };
+  return targetDir;
 }
 
 async function main() {
   mkdirSync(PREVIEW_DIR, { recursive: true });
   const previewOnly = process.argv.includes("--preview-only");
   const onlyMemories = process.argv.includes("--only-memories");
+  const onlyCoordinators = process.argv.includes("--only-coordinators");
   const pruneMemories = process.argv.includes("--prune");
   const isProd = process.argv.includes("--prod");
+  const cutoutsDirFlag = getFlagValue("--cutouts-dir");
   const slugsIdx = process.argv.indexOf("--slugs");
   const slugFilter =
     slugsIdx >= 0 && process.argv[slugsIdx + 1]
@@ -410,6 +363,38 @@ async function main() {
             .filter(Boolean),
         )
       : null;
+
+  if (onlyCoordinators) {
+    const selected = slugFilter
+      ? COORDINATORS.filter((coord) => slugFilter.has(coord.slug))
+      : COORDINATORS;
+    const cutoutsDir = await prepareCoordinatorCutouts(
+      selected,
+      cutoutsDirFlag,
+    );
+    for (const coord of selected) {
+      const cutoutWebp = readFileSync(join(cutoutsDir, `${coord.slug}.webp`));
+      const storageId = await uploadBuffer(cutoutWebp, "image/webp", isProd);
+      convexRun(
+        "mediaAdmin:upsertCoordinator",
+        {
+          slug: coord.slug,
+          order: coord.order,
+          name: coord.name,
+          role: coord.role,
+          email: null,
+          phone: null,
+          instagramUrl: coord.instagramUrl,
+          storageId,
+        },
+        isProd,
+      );
+      console.log(
+        `Seeded coordinator ${coord.order}/${COORDINATORS.length}: ${coord.name}`,
+      );
+    }
+    return;
+  }
 
   if (onlyMemories) {
     const selected = slugFilter
@@ -463,22 +448,13 @@ async function main() {
   }
 
   if (previewOnly) {
-    for (const coord of COORDINATORS) {
-      const response = await fetch(coord.imageUrl, {
-        headers: { "User-Agent": "Mozilla/5.0" },
-      });
-      if (!response.ok) {
-        throw new Error(
-          `Failed to fetch ${coord.name} (${response.status}) from ${coord.instagramUrl}`,
-        );
-      }
-      const rawBuffer = Buffer.from(await response.arrayBuffer());
-      const { buffer, width, height } = await cropAndCleanPortrait(rawBuffer);
-      writeFileSync(join(PREVIEW_DIR, `${coord.slug}.webp`), buffer);
-      console.log(
-        `Previewed coordinator ${coord.order}/9: ${coord.name} (${width}x${height})`,
-      );
-    }
+    const cutoutsDir = await prepareCoordinatorCutouts(
+      COORDINATORS,
+      cutoutsDirFlag ?? PREVIEW_DIR,
+    );
+    console.log(
+      `Previewed ${COORDINATORS.length} coordinators in ${cutoutsDir}`,
+    );
     return;
   }
 
@@ -568,38 +544,30 @@ async function main() {
   }
 
   const keepCoordinatorSlugs = [];
+  const cutoutsDir = await prepareCoordinatorCutouts(
+    COORDINATORS,
+    cutoutsDirFlag ?? PREVIEW_DIR,
+  );
   for (const coord of COORDINATORS) {
-    const response = await fetch(coord.imageUrl, {
-      headers: { "User-Agent": "Mozilla/5.0" },
-    });
-    if (!response.ok) {
-      throw new Error(
-        `Failed to fetch ${coord.name} (${response.status}) from ${coord.instagramUrl}`,
-      );
-    }
-    const rawBuffer = Buffer.from(await response.arrayBuffer());
-    const {
-      buffer: croppedWebp,
-      width,
-      height,
-    } = await cropAndCleanPortrait(rawBuffer);
-
-    writeFileSync(join(PREVIEW_DIR, `${coord.slug}.webp`), croppedWebp);
-
-    const storageId = await uploadBuffer(croppedWebp, "image/webp");
-    convexRun("mediaAdmin:upsertCoordinator", {
-      slug: coord.slug,
-      order: coord.order,
-      name: coord.name,
-      role: coord.role,
-      email: null,
-      phone: null,
-      instagramUrl: coord.instagramUrl,
-      storageId,
-    });
+    const cutoutWebp = readFileSync(join(cutoutsDir, `${coord.slug}.webp`));
+    const storageId = await uploadBuffer(cutoutWebp, "image/webp", isProd);
+    convexRun(
+      "mediaAdmin:upsertCoordinator",
+      {
+        slug: coord.slug,
+        order: coord.order,
+        name: coord.name,
+        role: coord.role,
+        email: null,
+        phone: null,
+        instagramUrl: coord.instagramUrl,
+        storageId,
+      },
+      isProd,
+    );
     keepCoordinatorSlugs.push(coord.slug);
     console.log(
-      `Seeded coordinator ${coord.order}/9: ${coord.name} (${width}x${height} -> cropped)`,
+      `Seeded coordinator ${coord.order}/${COORDINATORS.length}: ${coord.name}`,
     );
   }
 
