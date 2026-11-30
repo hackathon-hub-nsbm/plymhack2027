@@ -77,7 +77,7 @@ const MEMORIES = [
   {
     slug: "plymhack-squad",
     order: 6,
-    title: "PlymHack Squad",
+    title: "PlymHack Team",
     caption: "Competing team ready for the 24-hour PlymHack sprint",
     featuredDesktop: false,
     file: "/home/irwtn/.gemini/antigravity/brain/cb890601-ce0a-4898-9bed-4ce342b74642/.user_uploaded/media_1795961361834_9d38e65f.jpg",
