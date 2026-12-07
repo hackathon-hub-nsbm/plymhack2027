@@ -50,7 +50,7 @@ export function CriteriaSection() {
                       ) : (
                         <div className="flex flex-col items-center justify-center size-20 md:size-24 rounded-xl border border-brand-acid/30 bg-brand-panel/85 shadow-[0_0_24px_rgba(34,154,72,0.2)]">
                           <span className="font-mono text-[10px] tracking-[0.2em] text-brand-acid/80">
-                            CLUE
+                            STEP
                           </span>
                           <span className="font-display text-2xl md:text-3xl font-black text-brand-paper leading-none mt-1">
                             {item.code}

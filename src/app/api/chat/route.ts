@@ -104,7 +104,7 @@ export async function POST(request: Request) {
       return Response.json(
         {
           error:
-            "Too many requests. Please wait a minute before asking another question.",
+            "Too many requests. Wait a minute before asking another question.",
         },
         {
           status: 429,
@@ -177,8 +177,7 @@ export async function POST(request: Request) {
     if (error instanceof UpstreamApiError && error.status === 429) {
       return Response.json(
         {
-          error:
-            "Enigma AI is receiving too many requests right now. Please try again in a moment.",
+          error: "Enigma AI is busy right now. Try again in a moment.",
         },
         { status: 429 },
       );
@@ -186,8 +185,7 @@ export async function POST(request: Request) {
 
     return Response.json(
       {
-        error:
-          "Enigma AI could not complete that request right now. Please try again shortly.",
+        error: "Enigma AI could not answer right now. Try again in a moment.",
       },
       { status: 502 },
     );

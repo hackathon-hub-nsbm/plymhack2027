@@ -79,7 +79,7 @@ export function AskAiSection() {
       if (!response.ok || !data?.reply) {
         const errorText =
           data?.error ||
-          "Enigma AI could not complete that request right now. Please try again shortly.";
+          "Enigma AI could not answer right now. Try again in a moment.";
         setMessages((prev) => [
           ...prev,
           {

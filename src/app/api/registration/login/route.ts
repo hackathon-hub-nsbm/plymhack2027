@@ -51,10 +51,7 @@ export async function POST(request: Request) {
   }
 
   if (typeof rawCode !== "string" || rawCode.trim().length < 4) {
-    return Response.json(
-      { error: "Enter your official Team Code." },
-      { status: 400 },
-    );
+    return Response.json({ error: "Enter your team code." }, { status: 400 });
   }
 
   const leaderEmail = normalizeEmail(rawEmail);
@@ -91,7 +88,7 @@ export async function POST(request: Request) {
     }
 
     return Response.json(
-      { error: "Invalid team email or Team Code." },
+      { error: "Invalid leader email or team code." },
       { status: 401 },
     );
   }

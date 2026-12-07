@@ -69,9 +69,9 @@ export interface AiPromptItem {
 
 export const siteConfig = {
   meta: {
-    title: "PlymHack 2027 | International Inter-University Hackathon",
+    title: "PlymHack 2027 | International inter-university hackathon",
     description:
-      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University.",
+      "The University of Plymouth runs PlymHack 2027 on March 13, 2027 across its partner universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University.",
     keywords: [
       "PlymHack",
       "PlymHack 2027",
@@ -95,7 +95,7 @@ export const siteConfig = {
     universityOfLahore: "/logos/uol-logo.svg",
     hackathonHub: "/logos/hackathon-hub-logo.svg",
   },
-  logoAlt: "PlymHack 2027 Logo",
+  logoAlt: "PlymHack 2027 logo",
   nav: [
     { label: "About", href: "#about", id: "about" },
     { label: "Timeline", href: "#timeline", id: "timeline" },
@@ -107,30 +107,31 @@ export const siteConfig = {
   registerCta: {
     id: "register",
     label: "Register",
-    portalLabel: "Team Portal",
+    portalLabel: "Team portal",
     href: "#register",
   },
   hero: {
     line1: "International",
-    line2: "Inter-University",
-    line3: "Hackathon.",
-    organizersLabel: "ORGANIZED BY",
+    line2: "inter-university",
+    line3: "hackathon.",
+    organizersLabel: "Organized by",
     subtitle:
-      "Every great breakthrough starts with a harder question. Decode real-world problems and build solutions that hold up under pressure.",
-    ctaLabel: "Enter The Arena",
+      "Teams of 3 to 4 undergraduates across five countries build a working prototype in 24 hours on March 13, 2027.",
+    ctaLabel: "Register your team",
     ctaHref: "#register",
-    portalCtaLabel: "Open Team Portal",
-    scrollLabel: "Scroll to investigate",
+    portalCtaLabel: "Open team portal",
+    scrollLabel: "Scroll down",
     bgAssetKey: "hero.bg",
     frontAssetKey: "hero.front",
   },
   registration: {
-    heading: "Register Your Team",
-    subtitle: "Teams of 3 to 4 members.",
-    portalEyebrow: "Access Granted",
-    portalHeading: "Team Portal",
+    heading: "Register your team",
+    subtitle:
+      "Register a team of 3 to 4 undergraduates to receive your team code for Devpost.",
+    portalEyebrow: "Signed in",
+    portalHeading: "Team portal",
     portalSubtitle:
-      "Use your Team Code on Devpost or update team details below.",
+      "Use your team code on Devpost or update your team details below.",
     devpostUrl: "https://plymhack-2027.devpost.com/",
     bgAssetKey: "registration.bg",
     dossierAssetKey: "registration.dossier",
@@ -141,25 +142,25 @@ export const siteConfig = {
     headingPrefix: "What is",
     headingBrand: "PlymHack?",
     paragraphs: [
-      "PlymHack 2027 is an international 24-hour hackathon organized by the University of Plymouth (UK) on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or an affiliated university collaborate to build working prototypes, followed by a judging week from March 13 to March 20, 2027 during which judges review submitted code and deliver the final judgment.",
-      "From initial blueprint to final submission, interdisciplinary teams tackle real-world briefs against the clock, testing their logic, creativity, and craftsmanship across a global student community.",
+      "The University of Plymouth runs PlymHack 2027 on March 13, 2027 across its partner universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Undergraduates from any degree program at the University of Plymouth or a partner university can compete.",
+      "Teams of 3 to 4 students have 24 hours to build and submit a working prototype on Devpost. Judges review every team's submitted code from March 13 to March 20, 2027 and announce the winners at the end of judging week.",
     ],
-    bookletLabel: "Delegate Booklet",
+    bookletLabel: "Delegate booklet",
     stats: [
       {
         value: "MAR 13",
-        label: "Hackathon Day",
-        sublabel: "JUDGING MAR 13 TO 20, 2027",
+        label: "Hackathon day",
+        sublabel: "Judging March 13 to 20, 2027",
       },
       {
         value: "24H",
-        label: "Build Sprint",
-        sublabel: "CODE · COMPETE · CONQUER",
+        label: "Build sprint",
+        sublabel: "Teams of 3 to 4 students",
       },
       {
         value: "5",
         label: "Countries",
-        sublabel: "UK · SRI LANKA · EGYPT · MALAYSIA · PAKISTAN",
+        sublabel: "UK, Sri Lanka, Egypt, Malaysia, and Pakistan",
         featured: true,
       },
     ] satisfies StatItem[],
@@ -169,100 +170,100 @@ export const siteConfig = {
       bottomCenter: "about.bottomCenter",
     },
     video: {
-      caption: "PlymHack 2027 Official Recap & Teaser Reel",
-      placeholderTitle: "TRANSMISSION PENDING",
+      caption: "PlymHack 2027 teaser video",
+      placeholderTitle: "Video coming soon",
       placeholderSubtitle:
-        "Official highlight reel will go live here ahead of PlymHack 2027.",
+        "We will publish the official highlight video here before March 13, 2027.",
     },
   },
   criteria: {
-    heading: "Who Can Compete",
+    heading: "Who can compete",
     items: [
       {
         code: "01",
-        title: "Form Your Team",
+        title: "Form your team",
         description:
-          "Open to students from any degree program at the University of Plymouth or an affiliated university across the UK, Sri Lanka, Egypt, Malaysia, and Pakistan.",
+          "Undergraduates from any degree program at the University of Plymouth or a partner university in the UK, Sri Lanka, Egypt, Malaysia, or Pakistan can compete.",
         assetKey: "criteria.icon1",
         gridColor: "#8FE35225",
       },
       {
         code: "02",
-        title: "Crack The Brief",
+        title: "Build a working prototype",
         description:
-          "Decode the challenge track and deliver a working, testable product that addresses a real problem with originality, clean execution, and practical value.",
+          "We announce the theme at the opening ceremony. Your team has 24 hours to build a working prototype and submit the code on Devpost.",
         assetKey: "criteria.icon2",
         gridColor: "#229A4830",
       },
       {
         code: "03",
-        title: "Zero Entry Fee",
+        title: "Free to enter",
         description:
-          "Participation is free across every round. Register your team, submit your initial concept, and let your build speak on demo day.",
+          "Entry is free for every round. Register with your team leader email to receive a team code and access the submission portal.",
         assetKey: "criteria.icon3",
         gridColor: "#C81E2425",
       },
     ] satisfies CriteriaItem[],
   },
   timeline: {
-    heading: "Your Journey",
-    subtitleLine1: "Every puzzle unfolds in stages.",
-    subtitleLine2: "Follow the trail to the finale.",
-    skipLabel: "Skip Timeline",
+    heading: "Event timeline",
+    subtitleLine1: "Five stages cover registration, workshops,",
+    subtitleLine2: "the 24-hour sprint, and judging week.",
+    skipLabel: "Skip timeline",
     mountainKey: "timeline.mountain",
     ruinsMidKey: "timeline.ruinsMid",
     ruinsEndKey: "timeline.ruinsEnd",
     milestones: [
       {
-        caseNumber: "PHASE 01",
+        caseNumber: "Stage 01",
         date: "Stage 01",
-        title: "Registrations Open",
+        title: "Registrations open",
         description:
-          "Assemble your team and lock in your spot for PlymHack 2027 across the University of Plymouth partner network.",
+          "Form a team of 3 to 4 undergraduates from a participating university and register to get your team code.",
         position: "above",
         leftVw: 90,
         bgAssetKey: "timeline.bg1",
         bgLeftVw: 69,
       },
       {
-        caseNumber: "PHASE 02",
+        caseNumber: "Stage 02",
         date: "Stage 02",
-        title: "Proposal & Screening",
+        title: "Proposal screening",
         description:
-          "Submit your architecture brief and concept pitch to advance into the main hackathon roster.",
+          "Submit your project proposal so organizers can confirm your team for the main hackathon.",
         position: "below",
         leftVw: 115,
         bgAssetKey: "timeline.bg2",
         bgLeftVw: 94,
       },
       {
-        caseNumber: "PHASE 03",
+        caseNumber: "Stage 03",
         date: "Stage 03",
-        title: "Pre-Hack Workshops",
+        title: "Pre-hack workshops",
         description:
-          "Sharpen system design, UI craft, and pitching fundamentals with mentors from industry and academia.",
+          "Join technical and presentation sessions led by university lecturers and industry mentors before sprint day.",
         position: "above",
         leftVw: 140,
         bgAssetKey: "timeline.bg3",
         bgLeftVw: 119,
       },
       {
-        caseNumber: "PHASE 04",
+        caseNumber: "Stage 04",
         date: "March 13, 2027",
-        title: "Build Sprint",
+        title: "24-hour build sprint",
         description:
-          "Compete in the 24-hour international hackathon sprint and submit your working prototype and codebase.",
+          "Build a working prototype during the 24-hour sprint on March 13, 2027 and submit your code on Devpost.",
         position: "below",
         leftVw: 165,
         bgAssetKey: "timeline.bg4",
         bgLeftVw: 144,
       },
       {
-        caseNumber: "FINAL PHASE",
+        caseNumber: "Final stage",
         date: "March 13 to 20, 2027",
-        title: "Code Review & Judgment",
+        title: "Code review and judging",
         description:
-          "Judges review the code produced by participating teams across the judging week and deliver the final judgment.",
+          "Judges review each team's submitted code from March 13 to March 20, 2027 and select the winning teams.",
         position: "center",
         leftVw: 230,
         bgAssetKey: "timeline.bg5",
@@ -272,15 +273,15 @@ export const siteConfig = {
     ] satisfies TimelineMilestone[],
   },
   rewards: {
-    heading: "PLYMHACK 2027 AWARDS",
+    heading: "PlymHack 2027 awards",
     subtitle:
-      "Recognizing the sharpest teams with cash awards, mentorship, and international industry visibility.",
+      "Top teams win cash prizes and mentorship. We will publish exact prize amounts in the delegate booklet.",
     items: [
       {
         rank: "1st",
         title: "Champions",
         prize: "TBA",
-        sublabel: "GRAND PRIZE POOL",
+        sublabel: "Grand prize",
         assetKey: "rewards.gold",
         tier: "gold",
         colors: "#D49B38,#8FE352,#9B6B1E,#F2D078",
@@ -290,9 +291,9 @@ export const siteConfig = {
       },
       {
         rank: "2nd",
-        title: "First Runners-Up",
+        title: "First runners-up",
         prize: "TBA",
-        sublabel: "CASH AWARD & PERKS",
+        sublabel: "Cash prize",
         assetKey: "rewards.silver",
         tier: "silver",
         colors: "#8FE352,#EEF2E8,#229A48,#B8D8B0",
@@ -302,9 +303,9 @@ export const siteConfig = {
       },
       {
         rank: "3rd",
-        title: "Second Runners-Up",
+        title: "Second runners-up",
         prize: "TBA",
-        sublabel: "CASH AWARD & PERKS",
+        sublabel: "Cash prize",
         assetKey: "rewards.bronze",
         tier: "bronze",
         colors: "#C81E24,#D49B38,#8E1A1E,#E07A5F",
@@ -315,21 +316,21 @@ export const siteConfig = {
     ] satisfies AwardItem[],
   },
   marquee: {
-    topRow: ["24 HOURS", "TEAMS", "IDEAS", "BUILD SOMETHING UNFORGETTABLE"],
-    bottomRow: ["BUILD SOMETHING UNFORGETTABLE", "24 HOURS", "TEAMS", "IDEAS"],
+    topRow: ["24 hours", "5 countries", "March 13, 2027", "PlymHack 2027"],
+    bottomRow: ["PlymHack 2027", "3 to 4 per team", "Free entry", "24 hours"],
   },
   memories: {
-    heading: "Moments of Innovation",
+    heading: "Past editions",
     subtitle:
-      "Highlights, late-night builds, and unforgettable scenes from PlymHack at NSBM Green University Town.",
-    ctaPrompt: "Think your team can crack PlymHack 2027?",
-    ctaLabel: "Meet The Crew",
+      "Photos from previous PlymHack sprints at NSBM Green University and partner campuses.",
+    ctaPrompt: "Have questions about joining PlymHack 2027?",
+    ctaLabel: "Meet the organizers",
     ctaHref: "#oc",
   },
   oc: {
-    heading: "Contact Us",
+    heading: "Contact us",
     subtitle:
-      "Meet the Hackathon Hub NSBM 2026/27 executive committee behind PlymHack 2027. Direct contact channels will open soon.",
+      "The Hackathon Hub NSBM 2026/27 committee organizes PlymHack 2027 at NSBM Green University. We will publish direct email and phone links here soon.",
     bgAssetKey: "oc.bg",
     cardBgAssetKeys: [
       "oc.card1",
@@ -344,9 +345,9 @@ export const siteConfig = {
     ] as readonly string[],
   },
   partners: {
-    heading: "Our Partners",
+    heading: "Our partners",
     subtitle:
-      "Organized by the University of Plymouth alongside our affiliated partner universities and upcoming industry partners.",
+      "The University of Plymouth hosts PlymHack 2027 with its partner universities and event sponsors.",
     slots: [
       { key: "partners.slot1", name: "Partner 1" },
       { key: "partners.slot2", name: "Partner 2" },
@@ -357,49 +358,49 @@ export const siteConfig = {
     ] as readonly PartnerSlot[],
   },
   faq: {
-    heading: "Frequently Asked Questions",
+    heading: "Frequently asked questions",
     characterAssetKey: "faq.character",
     items: [
       {
         question: "Who can participate in PlymHack 2027?",
         answer:
-          "Students from any degree program or faculty at the University of Plymouth or an affiliated partner university across the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University, can join. We welcome all skill levels, and you do not need previous hackathon experience. Mentors and workshops support teams throughout the event.",
+          "Undergraduates from any degree program at the University of Plymouth or a partner university in the UK, Sri Lanka, Egypt, Malaysia, or Pakistan can join, including NSBM Green University. All skill levels are welcome, and you do not need prior hackathon experience. Mentors and pre-hack workshops support teams before and during the event.",
         curveY: 225,
       },
       {
         question: "How many members can be on a team?",
         answer:
-          "Each team has 3 to 4 members. We welcome teams with mixed experience levels and degree backgrounds. Verify your team leader email in the registration section to get your Team Code and access the Devpost submission portal.",
+          "Each team must have 3 to 4 members. You can mix skill levels and degree programs within a team. Verify your team leader email in the registration form above to receive your team code and submit on Devpost.",
         curveY: 20,
       },
       {
-        question: "Is it free, and are food and rest spaces provided?",
+        question: "Is entry free, and do you provide food and rest spaces?",
         answer:
-          "Participation is free across all stages of PlymHack 2027. We provide breakfast, lunch, dinner, refreshments, and event materials at no cost. Designated quiet spaces are available for resting during the 24-hour sprint.",
+          "Entry is free for every round. We provide breakfast, lunch, dinner, refreshments, and event materials at no cost. Quiet spaces are open for resting during the 24-hour sprint.",
         curveY: -70,
       },
       {
         question: "What should I bring to the hackathon?",
         answer:
-          "Bring a laptop, charger, student ID, and a valid form of identification. We also recommend headphones, comfortable clothing, a water bottle, and personal items for a 24-hour stay. We provide meals, though you can bring snacks if you prefer.",
+          "Bring a laptop, charger, student ID, and a valid photo ID. We also recommend headphones, comfortable clothes, a water bottle, and personal items for a 24-hour stay. We provide meals, and you can bring extra snacks if you want.",
         curveY: -160,
       },
       {
         question: "What is the hackathon theme, and what can we build?",
         answer:
-          "We reveal the theme at the opening ceremony so every team starts on equal footing. Past themes have included sustainability, accessibility, and social impact. You do not need a finished product beforehand. Teams build a working software, AI, web, mobile, or systems prototype during the 24-hour sprint on March 13, 2027.",
+          "We announce the theme at the opening ceremony so every team starts at the same time. Past themes covered sustainability, accessibility, and social impact. You do not need anything built in advance. Your team builds a working software, AI, web, mobile, or systems prototype during the 24-hour sprint on March 13, 2027.",
         curveY: -250,
       },
       {
-        question: "How are projects judged?",
+        question: "How do judges score projects?",
         answer:
-          "Judges evaluate projects on creativity, technical implementation, design, and presentation. They look at how well your solution addresses the theme, code quality, user experience, and how clearly you communicate your idea. Judges review submitted code from March 13 to March 20, 2027 and deliver the final judgment.",
+          "Judges score each project on how well it fits the theme, code quality, user experience, and presentation clarity. They review all submitted repositories from March 13 to March 20, 2027 and announce the winners at the end of judging week.",
         curveY: -340,
       },
       {
-        question: "How does the international aspect work?",
+        question: "How do teams across countries compete together?",
         answer:
-          "Teams in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan compete simultaneously across time zones with coordinated schedules and shared judging. We publish official timelines, rulebooks, and updates on this site and on @hackathonhub.nsbm on Instagram.",
+          "Teams in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan compete on a coordinated schedule under one judging panel. We post official schedules and updates on this site and on @hackathonhub.nsbm on Instagram.",
         curveY: -430,
       },
     ] satisfies FaqItem[],
@@ -407,13 +408,13 @@ export const siteConfig = {
   askAi: {
     heading: "Ask Enigma AI",
     subtitle:
-      "Query the PlymHack 2027 briefing assistant for details sourced from the official Delegate Booklet.",
-    headerTitle: "Enigma Terminal",
-    placeholder: "Enter a question about PlymHack 2027...",
-    greetingPrefix: "Question everything. Welcome to ",
+      "Ask questions about PlymHack 2027. Answers come from the official delegate booklet.",
+    headerTitle: "Enigma AI",
+    placeholder: "Ask a question about PlymHack 2027",
+    greetingPrefix: "Welcome to ",
     greetingBrand: "PlymHack 2027",
     greetingSuffix:
-      ", the international 24-hour hackathon organized by the University of Plymouth on March 13, 2027 across its affiliated universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Pick a topic below or type your question.",
+      ". The University of Plymouth runs this 24-hour hackathon on March 13, 2027 across its partner universities in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan, including NSBM Green University. Pick a topic below or type a question.",
     prompts: [
       {
         label: "Registration",
@@ -428,7 +429,7 @@ export const siteConfig = {
         question: "What are the dates and stages of PlymHack 2027?",
       },
       {
-        label: "Rules & Guidelines",
+        label: "Rules",
         question: "What are the rules for PlymHack 2027?",
       },
       {
@@ -450,10 +451,10 @@ export const siteConfig = {
     pillarAssetKey: "footer.pillar",
     statueAssetKey: "footer.center",
     leftDescription:
-      "An international 24-hour hackathon where students from University of Plymouth partner universities decode tough problems and ship working builds.",
+      "PlymHack 2027 is a 24-hour hackathon for undergraduates at the University of Plymouth and its partner universities.",
     rightDescription:
-      "Organized by the University of Plymouth across its global partner network, hosted locally at NSBM Green University by Hackathon Hub NSBM.",
-    copyright: "© 2027 PlymHack · Hackathon Hub NSBM.",
+      "The University of Plymouth organizes PlymHack 2027 across its partner universities. Hackathon Hub NSBM hosts the Sri Lanka site at NSBM Green University.",
+    copyright: "© 2027 PlymHack, Hackathon Hub NSBM.",
     socials: [
       {
         name: "instagram",
