@@ -103,7 +103,7 @@ export function validateTeamPayload(
   ) {
     return {
       ok: false,
-      error: "A team must consist of 3 to 4 members.",
+      error: "A team must have 3 to 4 members.",
     };
   }
 

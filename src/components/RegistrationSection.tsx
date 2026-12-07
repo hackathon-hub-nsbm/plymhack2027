@@ -177,11 +177,11 @@ export function RegistrationSection() {
       setOtpInput("");
       setResendCooldown(data.cooldownSeconds ?? 60);
       setNoticeMessage(
-        "A 6-digit verification code has been sent from noreply.hackathonhub.site.",
+        "We sent a 6-digit verification code from noreply.hackathonhub.site.",
       );
     } catch {
       setErrorMessage(
-        "Network error while requesting verification code. Try again.",
+        "Network error while requesting the verification code. Try again.",
       );
     } finally {
       setIsBusy(false);
@@ -226,7 +226,7 @@ export function RegistrationSection() {
       setMembers(createInitialMembers(data.verifiedEmail));
       setNoticeMessage("Email verified. Complete your team details below.");
     } catch {
-      setErrorMessage("Network error while verifying code. Try again.");
+      setErrorMessage("Network error while verifying the code. Try again.");
     } finally {
       setIsBusy(false);
     }
@@ -300,7 +300,7 @@ export function RegistrationSection() {
           setPendingVerifiedEmail(null);
         }
         setErrorMessage(
-          data?.error || "Could not complete registration. Check your fields.",
+          data?.error || "Could not complete registration. Check your entries.",
         );
         return;
       }
@@ -314,8 +314,8 @@ export function RegistrationSection() {
       setMembers(createInitialMembers(""));
       setNoticeMessage(
         data.emailSent === false
-          ? "Team registered and signed in. Copy your Team Code below or use Email Code to resend confirmation."
-          : "Team registered and signed in. Your Team Code was emailed to your leader address.",
+          ? "Your team is registered and signed in. Copy your team code below or select Email code to resend the confirmation."
+          : "Your team is registered and signed in. We emailed your team code to your leader address.",
       );
     } catch {
       setErrorMessage(
@@ -347,7 +347,7 @@ export function RegistrationSection() {
       } | null;
 
       if (!response.ok || !data?.ok || !data.team) {
-        setErrorMessage(data?.error || "Invalid team email or Team Code.");
+        setErrorMessage(data?.error || "Invalid leader email or team code.");
         return;
       }
 
@@ -357,7 +357,7 @@ export function RegistrationSection() {
       );
       setLoginEmail("");
       setLoginCode("");
-      setNoticeMessage("Signed in to your Team Portal.");
+      setNoticeMessage("Signed in to your team portal.");
     } catch {
       setErrorMessage("Network error while signing in. Try again.");
     } finally {
@@ -387,7 +387,7 @@ export function RegistrationSection() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      setNoticeMessage(`Copy your Team Code manually: ${team.teamCode}`);
+      setNoticeMessage(`Copy your team code manually: ${team.teamCode}`);
     }
   };
 
@@ -406,14 +406,16 @@ export function RegistrationSection() {
 
       if (!response.ok || !data?.ok) {
         setErrorMessage(
-          data?.error || "Could not resend confirmation email right now.",
+          data?.error || "Could not resend the confirmation email. Try again.",
         );
         return;
       }
 
-      setNoticeMessage(`Confirmation email resent to ${team.leaderEmail}.`);
+      setNoticeMessage(
+        `We resent the confirmation email to ${team.leaderEmail}.`,
+      );
     } catch {
-      setErrorMessage("Network error while resending confirmation email.");
+      setErrorMessage("Network error while resending the confirmation email.");
     } finally {
       setIsResendingEmail(false);
     }
@@ -594,7 +596,7 @@ export function RegistrationSection() {
                   <div className="relative lg:col-span-5 overflow-hidden border-b lg:border-b-0 lg:border-r border-brand-acid/15 h-32 sm:h-36 lg:h-auto lg:min-h-[400px] bg-brand-panel">
                     <Image
                       src={dossierUrl}
-                      alt="Riddler in emerald rain"
+                      alt="PlymHack registration artwork"
                       fill
                       className="object-cover object-[50%_48%] lg:object-center"
                       sizes="(max-width: 1024px) 100vw, 380px"
@@ -628,7 +630,7 @@ export function RegistrationSection() {
                             className="size-2.5 rounded-full bg-brand-acid shadow-[0_0_12px_rgba(143,227,82,0.85)]"
                           />
                           <span className="font-mono text-xs sm:text-sm font-bold text-brand-paper tracking-[0.14em] uppercase">
-                            {`TEAM PORTAL · ${team.teamCode}`}
+                            {`Team portal: ${team.teamCode}`}
                           </span>
                         </div>
 
@@ -638,7 +640,7 @@ export function RegistrationSection() {
                           onClick={handleLogout}
                           className="px-4 py-1.5 rounded-full font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-paper/85 bg-brand-crimson/15 border border-brand-crimson/45 hover:bg-brand-crimson/25 disabled:opacity-50 transition-colors cursor-pointer"
                         >
-                          Sign Out
+                          Sign out
                         </button>
                       </>
                     ) : (
@@ -658,7 +660,7 @@ export function RegistrationSection() {
                               : "border-transparent text-brand-paper/60 hover:text-brand-paper"
                           }`}
                         >
-                          New Team
+                          New team
                         </button>
                         <button
                           type="button"
@@ -671,7 +673,7 @@ export function RegistrationSection() {
                               : "border-transparent text-brand-paper/60 hover:text-brand-paper"
                           }`}
                         >
-                          Team Login
+                          Team login
                         </button>
                       </div>
                     )}
@@ -690,7 +692,7 @@ export function RegistrationSection() {
                             onClick={() => switchMode("login")}
                             className="px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold uppercase tracking-[0.12em] bg-brand-panel border border-brand-acid/35 text-brand-acid hover:bg-brand-moss cursor-pointer"
                           >
-                            Go to Team Login
+                            Go to team login
                           </button>
                         ) : null}
                       </div>
@@ -714,13 +716,13 @@ export function RegistrationSection() {
                           <div className="rounded-xl bg-brand-panel/75 border border-brand-acid/25 p-5 sm:p-6 flex flex-col justify-between gap-5">
                             <div>
                               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-acid/80 mb-2">
-                                Team Code
+                                Team code
                               </p>
                               <div className="font-mono text-2xl sm:text-3xl font-bold tracking-[0.14em] text-brand-acid mb-2.5 select-all">
                                 {team.teamCode}
                               </div>
                               <p className="text-sm text-brand-paper/65 leading-relaxed">
-                                Use on Devpost and with{" "}
+                                Use this code on Devpost and with{" "}
                                 <span className="text-brand-paper font-medium">
                                   {team.leaderEmail}
                                 </span>{" "}
@@ -734,7 +736,7 @@ export function RegistrationSection() {
                                 onClick={handleCopyCode}
                                 className="btn-secondary !px-5 !py-2.5 !text-xs font-mono uppercase tracking-[0.14em]"
                               >
-                                {copied ? "Copied" : "Copy Code"}
+                                {copied ? "Copied" : "Copy code"}
                               </button>
                               <button
                                 type="button"
@@ -742,7 +744,7 @@ export function RegistrationSection() {
                                 onClick={handleResendConfirmation}
                                 className="px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-[0.14em] text-brand-paper/75 hover:text-brand-paper border border-brand-acid/20 hover:border-brand-acid/45 disabled:opacity-50 transition-colors cursor-pointer"
                               >
-                                {isResendingEmail ? "Sending..." : "Email Code"}
+                                {isResendingEmail ? "Sending..." : "Email code"}
                               </button>
                             </div>
                           </div>
@@ -794,7 +796,7 @@ export function RegistrationSection() {
                           <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-brand-acid/12">
                             <div>
                               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-acid/75">
-                                Team Roster · {team.members.length} Members
+                                Team roster, {team.members.length} members
                               </p>
                               <h3 className="text-lg sm:text-xl font-extrabold text-brand-paper mt-1">
                                 {team.teamName}
@@ -810,7 +812,7 @@ export function RegistrationSection() {
                                 onClick={startEditing}
                                 className="btn-secondary !px-5 !py-2.5 !text-xs font-mono uppercase tracking-[0.14em]"
                               >
-                                Edit Team
+                                Edit team
                               </button>
                             ) : null}
                           </div>
@@ -826,7 +828,7 @@ export function RegistrationSection() {
                                     htmlFor="edit-team-name"
                                     className={LABEL_CLASS}
                                   >
-                                    Team Name
+                                    Team name
                                   </label>
                                   <input
                                     id="edit-team-name"
@@ -878,7 +880,7 @@ export function RegistrationSection() {
                                       <div className="flex items-center justify-between gap-2 mb-3.5">
                                         <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-acid">
                                           {isLeader
-                                            ? "Member 01 · Team Leader"
+                                            ? "Member 01, team leader"
                                             : `Member 0${index + 1}`}
                                         </span>
                                         {index === MAX_TEAM_MEMBERS - 1 ? (
@@ -891,7 +893,7 @@ export function RegistrationSection() {
                                             }
                                             className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-crimson hover:underline cursor-pointer"
                                           >
-                                            Remove 4th Member
+                                            Remove 4th member
                                           </button>
                                         ) : null}
                                       </div>
@@ -902,7 +904,7 @@ export function RegistrationSection() {
                                             htmlFor={`edit-m-name-${index}`}
                                             className={LABEL_CLASS}
                                           >
-                                            Full Name
+                                            Full name
                                           </label>
                                           <input
                                             id={`edit-m-name-${index}`}
@@ -929,7 +931,7 @@ export function RegistrationSection() {
                                             className={LABEL_CLASS}
                                           >
                                             {isLeader
-                                              ? "Leader Email (Locked)"
+                                              ? "Locked leader email"
                                               : "Email"}
                                           </label>
                                           <input
@@ -1000,7 +1002,7 @@ export function RegistrationSection() {
                                   }
                                   className="w-full py-3 rounded-xl border border-dashed border-brand-acid/35 bg-brand-panel/35 hover:bg-brand-panel/65 font-mono text-xs uppercase tracking-[0.16em] text-brand-acid transition-colors cursor-pointer"
                                 >
-                                  + Add 4th Member
+                                  + Add 4th member
                                 </button>
                               ) : null}
 
@@ -1010,7 +1012,7 @@ export function RegistrationSection() {
                                   disabled={isBusy}
                                   className="btn-primary !px-7 !py-3 !text-sm disabled:opacity-50"
                                 >
-                                  {isBusy ? "Saving..." : "Save Changes"}
+                                  {isBusy ? "Saving..." : "Save changes"}
                                 </button>
                                 <button
                                   type="button"
@@ -1035,7 +1037,7 @@ export function RegistrationSection() {
                                   <div className="flex items-center justify-between gap-2 mb-2">
                                     <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-acid/85">
                                       {member.role === "leader"
-                                        ? "Member 01 · Team Leader"
+                                        ? "Member 01, team leader"
                                         : `Member 0${index + 1}`}
                                     </span>
                                   </div>
@@ -1061,7 +1063,7 @@ export function RegistrationSection() {
                       >
                         <div>
                           <label htmlFor="login-email" className={LABEL_CLASS}>
-                            Leader Email
+                            Leader email
                           </label>
                           <input
                             id="login-email"
@@ -1077,7 +1079,7 @@ export function RegistrationSection() {
 
                         <div>
                           <label htmlFor="login-code" className={LABEL_CLASS}>
-                            Team Code
+                            Team code
                           </label>
                           <input
                             id="login-code"
@@ -1099,7 +1101,7 @@ export function RegistrationSection() {
                             disabled={isBusy}
                             className="btn-primary w-full !py-3.5 !text-sm disabled:opacity-50"
                           >
-                            {isBusy ? "Verifying..." : "Open Team Portal"}
+                            {isBusy ? "Verifying..." : "Open team portal"}
                           </button>
                         </div>
                       </form>
@@ -1125,7 +1127,7 @@ export function RegistrationSection() {
                             >
                               {pendingVerifiedEmail
                                 ? "Verified"
-                                : "Verify Email"}
+                                : "Verify email"}
                             </span>
                           </div>
                           <div
@@ -1153,7 +1155,7 @@ export function RegistrationSection() {
                                   : "text-brand-paper/40"
                               }`}
                             >
-                              Team Details
+                              Team details
                             </span>
                           </div>
                         </div>
@@ -1191,7 +1193,7 @@ export function RegistrationSection() {
                                   htmlFor="otp-code"
                                   className={LABEL_CLASS}
                                 >
-                                  6-Digit Code
+                                  6-digit code
                                 </label>
                                 <input
                                   id="otp-code"
@@ -1221,7 +1223,7 @@ export function RegistrationSection() {
                                 >
                                   {isBusy
                                     ? "Verifying..."
-                                    : "Verify & Continue"}
+                                    : "Verify and continue"}
                                 </button>
                                 <button
                                   type="button"
@@ -1230,7 +1232,7 @@ export function RegistrationSection() {
                                   className="btn-secondary w-full sm:w-auto !px-5 !py-3.5 !text-xs font-mono uppercase tracking-[0.14em] disabled:opacity-50"
                                 >
                                   {resendCooldown > 0
-                                    ? `Resend (${resendCooldown}s)`
+                                    ? `Resend in ${resendCooldown}s`
                                     : "Resend"}
                                 </button>
                               </div>
@@ -1245,7 +1247,7 @@ export function RegistrationSection() {
                                   htmlFor="leader-email-start"
                                   className={LABEL_CLASS}
                                 >
-                                  Leader Email
+                                  Leader email
                                 </label>
                                 <input
                                   id="leader-email-start"
@@ -1267,8 +1269,8 @@ export function RegistrationSection() {
                                 className="btn-primary w-full !py-3.5 !text-sm disabled:opacity-50"
                               >
                                 {isBusy
-                                  ? "Sending Code..."
-                                  : "Send Verification Code"}
+                                  ? "Sending code..."
+                                  : "Send verification code"}
                               </button>
                             </form>
                           )
@@ -1302,7 +1304,7 @@ export function RegistrationSection() {
                                   htmlFor="team-name"
                                   className={LABEL_CLASS}
                                 >
-                                  Team Name
+                                  Team name
                                 </label>
                                 <input
                                   id="team-name"
@@ -1310,7 +1312,7 @@ export function RegistrationSection() {
                                   required
                                   minLength={2}
                                   maxLength={60}
-                                  placeholder="e.g. Cipher Lattice"
+                                  placeholder="Example: Plymouth Devs"
                                   value={teamName}
                                   onChange={(e) => setTeamName(e.target.value)}
                                   className={INPUT_CLASS}
@@ -1329,7 +1331,7 @@ export function RegistrationSection() {
                                   required
                                   minLength={2}
                                   maxLength={120}
-                                  placeholder="e.g. NSBM Green University"
+                                  placeholder="Example: NSBM Green University"
                                   value={university}
                                   onChange={(e) =>
                                     setUniversity(e.target.value)
@@ -1354,7 +1356,7 @@ export function RegistrationSection() {
                                     <div className="flex items-center justify-between gap-2 mb-3.5">
                                       <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-brand-acid">
                                         {isLeader
-                                          ? "Member 01 · Team Leader"
+                                          ? "Member 01, team leader"
                                           : `Member 0${index + 1}`}
                                       </span>
                                       {index === MAX_TEAM_MEMBERS - 1 ? (
@@ -1367,7 +1369,7 @@ export function RegistrationSection() {
                                           }
                                           className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-crimson hover:underline cursor-pointer"
                                         >
-                                          Remove 4th Member
+                                          Remove 4th member
                                         </button>
                                       ) : null}
                                     </div>
@@ -1378,7 +1380,7 @@ export function RegistrationSection() {
                                           htmlFor={`reg-name-${index}`}
                                           className={LABEL_CLASS}
                                         >
-                                          Full Name
+                                          Full name
                                         </label>
                                         <input
                                           id={`reg-name-${index}`}
@@ -1406,7 +1408,7 @@ export function RegistrationSection() {
                                           className={LABEL_CLASS}
                                         >
                                           {isLeader
-                                            ? "Leader Email (Locked)"
+                                            ? "Locked leader email"
                                             : "Email"}
                                         </label>
                                         <input
@@ -1478,21 +1480,21 @@ export function RegistrationSection() {
                                 }
                                 className="w-full py-3 rounded-xl border border-dashed border-brand-acid/35 bg-brand-panel/35 hover:bg-brand-panel/65 font-mono text-xs uppercase tracking-[0.16em] text-brand-acid transition-colors cursor-pointer"
                               >
-                                + Add 4th Member (Optional)
+                                + Add optional 4th member
                               </button>
                             ) : null}
 
                             <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                               <p className="text-xs text-brand-paper/50 max-w-md leading-relaxed">
-                                You will receive your Team Code by email and
-                                unlock Devpost submission.
+                                We will email your team code so you can submit
+                                on Devpost.
                               </p>
                               <button
                                 type="submit"
                                 disabled={isBusy}
                                 className="btn-primary w-full sm:w-auto !px-8 !py-3.5 !text-sm disabled:opacity-50"
                               >
-                                {isBusy ? "Registering..." : "Register Team"}
+                                {isBusy ? "Registering..." : "Register team"}
                               </button>
                             </div>
                           </form>

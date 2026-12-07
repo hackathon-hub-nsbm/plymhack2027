@@ -86,7 +86,7 @@ export function RewardsSection() {
                       {badgeUrl ? (
                         <Image
                           src={badgeUrl}
-                          alt={`${award.rank} Place Emblem`}
+                          alt={`${award.rank} place emblem`}
                           width={isChampion ? 104 : 84}
                           height={isChampion ? 104 : 84}
                           className="w-full h-full object-contain"

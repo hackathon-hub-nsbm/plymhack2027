@@ -148,7 +148,7 @@ export function VelocityMarqueeSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="PlymHack kinetic ticker"
+      aria-label="PlymHack highlights"
       className="relative w-full overflow-hidden bg-brand-black border-y border-brand-acid/15 py-10 sm:py-12 md:py-16 z-10 select-none"
     >
       <div className="flex flex-col gap-3 sm:gap-4 md:gap-5">

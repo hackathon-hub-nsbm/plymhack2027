@@ -59,7 +59,7 @@ export async function PATCH(request: Request) {
   if (!current.data.authenticated || !current.data.team) {
     await clearSessionCookie();
     return Response.json(
-      { error: "Your session expired. Sign in again with your Team Code." },
+      { error: "Your session expired. Sign in again with your team code." },
       { status: 401 },
     );
   }

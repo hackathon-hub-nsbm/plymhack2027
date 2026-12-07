@@ -82,7 +82,7 @@ export async function POST(request: Request) {
       return Response.json(
         {
           error:
-            "A team is already registered with this email. Switch to Team Login and sign in with your Team Code.",
+            "A team is already registered with this email. Switch to Team login and sign in with your team code.",
           code: "already_registered",
         },
         { status: 409 },
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
     const waitSeconds = retryAfterSeconds(bridgeResult.data.retryAfterMs);
     return Response.json(
       {
-        error: `Please wait ${waitSeconds} seconds before requesting another verification code.`,
+        error: `Wait ${waitSeconds} seconds before requesting another verification code.`,
         retryAfterSeconds: waitSeconds,
       },
       {

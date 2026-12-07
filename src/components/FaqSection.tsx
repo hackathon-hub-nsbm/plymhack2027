@@ -209,7 +209,7 @@ export function FaqSection() {
               {characterUrl ? (
                 <Image
                   src={characterUrl}
-                  alt="PlymHack FAQ Artwork"
+                  alt="PlymHack FAQ artwork"
                   width={600}
                   height={720}
                   className="max-w-[580px] w-full h-auto drop-shadow-[0_0_50px_rgba(143,227,82,0.2)] animate-[float_6s_ease-in-out_infinite]"
@@ -227,7 +227,7 @@ export function FaqSection() {
               <div className="max-w-[300px] mx-auto">
                 <Image
                   src={characterUrl}
-                  alt="PlymHack FAQ Artwork"
+                  alt="PlymHack FAQ artwork"
                   width={300}
                   height={360}
                   className="w-full h-auto drop-shadow-[0_0_20px_rgba(143,227,82,0.18)] animate-[float_6s_ease-in-out_infinite]"
