@@ -164,7 +164,7 @@ function SponsorSlotStrip({ sponsors }: { sponsors: ActiveSponsor[] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={sponsor.name}
-                    className="flex items-center justify-center transition-transform duration-300 hover:scale-105"
+                    className="flex items-center justify-center rounded-lg transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
                   >
                     {logoNode}
                   </a>
@@ -262,14 +262,14 @@ export function PartnersSection() {
     <section
       id="partners"
       ref={sectionRef}
-      className="relative w-full bg-brand-black border-y border-brand-acid/20 py-14 md:py-20 overflow-hidden z-10"
+      className="relative w-full bg-brand-black border-y border-brand-acid/18 pt-14 pb-20 md:pt-20 md:pb-28 overflow-hidden z-10"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12">
         <div className="partners-header flex flex-col items-start text-left w-full pb-8 md:pb-10 border-b border-brand-acid/15 gap-3">
-          <h2 className="whitespace-nowrap text-[clamp(1.6rem,5.5vw,2.5rem)] md:text-4xl xl:text-5xl font-black title-gradient tracking-tight uppercase">
+          <h2 className="text-[clamp(1.6rem,5vw,2.6rem)] md:text-4xl xl:text-5xl font-black title-gradient tracking-[-0.03em] leading-[1.06]">
             {siteConfig.partners.heading}
           </h2>
-          <p className="text-brand-paper/55 text-sm md:text-base font-normal max-w-2xl leading-relaxed">
+          <p className="text-brand-paper/65 text-sm md:text-base font-normal max-w-[54ch] leading-relaxed">
             {siteConfig.partners.subtitle}
           </p>
         </div>
@@ -282,7 +282,7 @@ export function PartnersSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="University of Plymouth"
-                className="block opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105"
+                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
               >
                 <Image
                   src={siteConfig.logos.plymouthDark}
@@ -300,7 +300,7 @@ export function PartnersSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="NSBM Green University Town"
-                className="block opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105"
+                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
               >
                 <Image
                   src={siteConfig.logos.nsbmDark}
@@ -320,7 +320,7 @@ export function PartnersSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Delta University for Science and Technology"
-                className="block opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105"
+                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
               >
                 <Image
                   src={siteConfig.logos.deltaUniversity}
@@ -338,7 +338,7 @@ export function PartnersSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Peninsula College"
-                className="block opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105"
+                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
               >
                 <Image
                   src={siteConfig.logos.peninsulaCollege}
@@ -356,7 +356,7 @@ export function PartnersSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="The University of Lahore"
-                className="block opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105"
+                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
               >
                 <Image
                   src={siteConfig.logos.universityOfLahore}

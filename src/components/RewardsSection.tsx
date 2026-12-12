@@ -11,77 +11,82 @@ export function RewardsSection() {
   return (
     <section
       id="rewards"
-      className="relative w-full bg-brand-black pt-12 pb-12 md:py-24 overflow-hidden z-10"
+      className="relative w-full bg-brand-black pt-14 pb-20 md:pt-24 md:pb-32 overflow-hidden z-10"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-[clamp(1.35rem,4.8vw,2.5rem)] md:text-5xl lg:text-6xl font-black title-gradient tracking-tight leading-[1.05] mb-5 uppercase">
-            {siteConfig.rewards.heading}
-          </h2>
-          <p className="text-brand-paper/55 text-sm md:text-base font-normal max-w-2xl mx-auto leading-relaxed">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12 md:mb-16 pb-8 border-b border-brand-acid/15">
+          <div className="space-y-3">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/85">
+              Prizes and recognition
+            </p>
+            <h2 className="text-[clamp(1.6rem,4.8vw,2.75rem)] md:text-5xl font-black title-gradient tracking-[-0.03em] leading-[1.06]">
+              {siteConfig.rewards.heading}
+            </h2>
+          </div>
+          <p className="text-brand-paper/65 text-sm md:text-base font-normal max-w-[44ch] leading-relaxed">
             {siteConfig.rewards.subtitle}
           </p>
         </div>
 
-        <div className="flex flex-col md:flex-row items-stretch justify-center gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {siteConfig.rewards.items.map((award) => {
             const isChampion = award.tier === "gold";
             const badgeUrl = assets[award.assetKey];
 
             const orderClass =
               award.tier === "gold"
-                ? "order-1 md:order-2 md:flex-[1.05] md:scale-[1.05] z-10"
+                ? "order-1 md:order-2 z-10"
                 : award.tier === "silver"
-                  ? "order-2 md:order-1 md:flex-1"
-                  : "order-3 md:order-3 md:flex-1";
+                  ? "order-2 md:order-1"
+                  : "order-3 md:order-3";
 
             return (
-              <div
+              <article
                 key={award.rank}
-                className={`${orderClass} group transition-transform duration-500`}
+                className={`${orderClass} group relative rounded-2xl p-7 md:p-8 flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1 backdrop-blur-2xl ${
+                  isChampion
+                    ? "bg-gradient-to-b from-[#162519] via-[#0d1910] to-[#060a07] shadow-[inset_0_1px_0_rgba(212,155,56,0.35),0_20px_48px_rgba(3,8,5,0.72)]"
+                    : "bg-gradient-to-b from-brand-panel/90 to-brand-black shadow-[inset_0_1px_0_rgba(238,242,232,0.08),var(--shadow-soft)]"
+                }`}
+                style={{
+                  border: isChampion
+                    ? `1px solid ${award.borderRgba}`
+                    : "1px solid rgba(137, 217, 87, 0.16)",
+                }}
               >
-                <div
-                  className={`relative h-full rounded-2xl p-6 md:p-8 flex flex-col justify-center overflow-hidden transition-all duration-500 ${
-                    isChampion
-                      ? "min-h-[440px] md:min-h-[470px]"
-                      : "min-h-[370px]"
-                  }`}
-                  style={{
-                    background:
-                      "linear-gradient(155deg, #0f1f13 0%, #060a07 100%)",
-                    backdropFilter: "blur(32px) saturate(1.4)",
-                    WebkitBackdropFilter: "blur(32px) saturate(1.4)",
-                    border: isChampion
-                      ? `1px solid ${award.borderRgba}`
-                      : "1px solid rgba(143, 227, 82, 0.14)",
-                    boxShadow: isChampion
-                      ? "0 0 0 1px rgba(212, 155, 56, 0.18), 0 0 42px rgba(212, 155, 56, 0.12)"
-                      : "none",
-                  }}
-                >
-                  <PixelCanvas
-                    colors={award.colors}
-                    gap={12}
-                    speed={26}
-                    opacity={0.38}
-                  />
-
+                {isChampion ? (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full blur-3xl transition-opacity duration-500 opacity-25 group-hover:opacity-55"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[2px]"
                     style={{
-                      background: `radial-gradient(circle, ${award.glowRgba} 0%, transparent 70%)`,
-                      opacity: isChampion ? 0.4 : undefined,
+                      background:
+                        "linear-gradient(90deg, transparent 0%, #d49b38 50%, transparent 100%)",
                     }}
                   />
+                ) : null}
 
-                  <div className="relative z-20 flex flex-col items-center text-center my-auto py-4">
+                <PixelCanvas
+                  colors={award.colors}
+                  gap={12}
+                  speed={26}
+                  opacity={0.34}
+                />
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-16 -right-16 w-64 h-64 rounded-full blur-3xl transition-opacity duration-500 opacity-25 group-hover:opacity-50"
+                  style={{
+                    background: `radial-gradient(circle, ${award.glowRgba} 0%, transparent 70%)`,
+                    opacity: isChampion ? 0.42 : undefined,
+                  }}
+                />
+
+                <div className="relative z-20 flex flex-col items-center text-center py-4">
+                  <div className="h-28 flex items-center justify-center mb-6">
                     <div
-                      className="relative flex items-center justify-center mb-6"
-                      style={{
-                        width: isChampion ? "104px" : "84px",
-                        height: isChampion ? "104px" : "84px",
-                      }}
+                      className={`relative flex items-center justify-center ${
+                        isChampion ? "size-[104px]" : "size-[84px]"
+                      }`}
                     >
                       {badgeUrl ? (
                         <Image
@@ -91,7 +96,7 @@ export function RewardsSection() {
                           height={isChampion ? 104 : 84}
                           className="w-full h-full object-contain"
                           style={{
-                            filter: `drop-shadow(0 4px 16px ${award.accentHex}60)`,
+                            filter: `drop-shadow(0 4px 16px ${award.accentHex}55)`,
                           }}
                         />
                       ) : (
@@ -110,7 +115,7 @@ export function RewardsSection() {
                             <polygon
                               points="40,4 72,40 40,76 8,40"
                               stroke={award.accentHex}
-                              strokeWidth="2.2"
+                              strokeWidth="2"
                               fill="rgba(6, 10, 7, 0.72)"
                             />
                             <polygon
@@ -134,43 +139,40 @@ export function RewardsSection() {
                         </div>
                       )}
                     </div>
+                  </div>
 
+                  <div
+                    className="font-display tabular-nums font-black tracking-tight leading-none mb-2.5 text-[2.75rem] md:text-[3.1rem]"
+                    style={{
+                      background: `linear-gradient(180deg, ${award.accentHex} 0%, rgba(238,242,232,0.88) 100%)`,
+                      WebkitBackgroundClip: "text",
+                      backgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                    }}
+                  >
+                    {award.rank}
+                  </div>
+
+                  <h3 className="text-base font-bold text-brand-paper mb-6 tracking-[-0.01em]">
+                    {award.title}
+                  </h3>
+
+                  <div className="w-full pt-5 border-t border-brand-acid/12 flex flex-col items-center">
                     <div
-                      className="font-display font-black tracking-tight leading-none mb-2"
+                      className="font-display tabular-nums font-black text-brand-paper tracking-tight text-[clamp(1.6rem,2.5vw,2.15rem)] leading-tight"
                       style={{
-                        fontSize: isChampion ? "3.25rem" : "2.6rem",
-                        background: `linear-gradient(180deg, ${award.accentHex} 0%, rgba(238,242,232,0.85) 100%)`,
-                        WebkitBackgroundClip: "text",
-                        backgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                      }}
-                    >
-                      {award.rank}
-                    </div>
-
-                    <h3 className="text-sm md:text-base font-bold text-brand-paper mb-5 tracking-wide">
-                      {award.title}
-                    </h3>
-
-                    <div
-                      className="font-display font-black text-brand-paper tracking-tight"
-                      style={{
-                        fontSize: isChampion
-                          ? "clamp(1.8rem, 3vw, 2.4rem)"
-                          : "clamp(1.45rem, 2.4vw, 1.9rem)",
-                        lineHeight: 1.1,
                         textShadow: `0 0 22px ${award.glowRgba}`,
                       }}
                     >
                       {award.prize}
                     </div>
 
-                    <span className="font-mono mt-2.5 text-[10px] font-bold tracking-[0.22em] text-brand-paper/45 uppercase">
+                    <span className="font-mono mt-2 text-[10px] font-semibold tracking-[0.2em] text-brand-paper/50 uppercase">
                       {award.sublabel}
                     </span>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

@@ -61,6 +61,17 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
   const handleNavClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string,
@@ -83,37 +94,22 @@ export function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-[var(--z-header)] py-3 transition-all duration-500 ${
         visible || menuOpen
           ? "translate-y-0 opacity-100"
           : "-translate-y-full opacity-0 pointer-events-none"
       }`}
-      style={{
-        paddingTop: "12px",
-        paddingBottom: "12px",
-      }}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative">
         <div
-          className="flex items-center justify-between rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 transition-all duration-500 relative z-50"
-          style={{
-            background: scrolled
-              ? "rgba(6, 10, 7, 0.72)"
-              : "rgba(13, 25, 16, 0.45)",
-            backdropFilter: "blur(24px) saturate(1.5)",
-            WebkitBackdropFilter: "blur(24px) saturate(1.5)",
-            border: scrolled
-              ? "1px solid rgba(143, 227, 82, 0.2)"
-              : "1px solid rgba(143, 227, 82, 0.12)",
-            boxShadow: scrolled
-              ? "rgba(0, 0, 0, 0.55) 0px 8px 40px, rgba(143, 227, 82, 0.08) 0px 1px 0px inset"
-              : "rgba(0, 0, 0, 0.25) 0px 4px 24px, rgba(238, 242, 232, 0.06) 0px 1px 0px inset",
-          }}
+          className={`flex items-center justify-between rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 transition-all duration-500 relative z-50 ${
+            scrolled ? "header-pill--scrolled" : "header-pill"
+          }`}
         >
           <Link
             href="/"
             aria-label={siteConfig.logoAlt}
-            className="flex items-center group relative z-50 pl-1"
+            className="flex items-center group relative z-50 pl-1 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
             onClick={() => setMenuOpen(false)}
           >
             <LatticeMark className="h-8 sm:h-10 w-auto transition-transform duration-300 group-hover:scale-105" />
@@ -121,7 +117,7 @@ export function Header() {
 
           <nav
             aria-label="Main navigation"
-            className="hidden lg:flex items-center gap-2 relative"
+            className="hidden lg:flex items-center gap-1.5 relative"
           >
             {siteConfig.nav.map((item) => {
               const isActive = activeId === item.id;
@@ -129,15 +125,16 @@ export function Header() {
                 <a
                   key={item.id}
                   href={item.href}
+                  aria-current={isActive ? "location" : undefined}
                   onClick={(e) => handleNavClick(e, item.href, item.id)}
-                  className={`relative px-3 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm font-medium transition-colors duration-300 rounded-full tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid ${
+                  className={`relative px-3.5 lg:px-4 py-1.5 lg:py-2 text-[13px] lg:text-sm font-medium transition-all duration-200 rounded-full tracking-wide active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid ${
                     isActive
                       ? "text-brand-paper"
                       : "text-brand-paper/65 hover:text-brand-paper"
                   }`}
                 >
                   {isActive ? (
-                    <span className="absolute inset-0 bg-[#229a48]/20 border border-[#8fe352]/35 rounded-full shadow-[inset_0_1px_1px_rgba(143,227,82,0.18),_0_4px_12px_rgba(0,0,0,0.3)]" />
+                    <span className="absolute inset-0 bg-brand-emerald/20 border border-brand-acid/35 rounded-full shadow-[inset_0_1px_1px_rgba(137,217,87,0.18),0_4px_12px_rgba(3,8,5,0.45)]" />
                   ) : null}
                   <span className="relative z-10">{item.label}</span>
                 </a>
@@ -157,12 +154,12 @@ export function Header() {
               }
               className={
                 isLoggedIn
-                  ? `inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 lg:px-5 py-1.5 lg:py-2 rounded-full text-xs sm:text-[13px] lg:text-sm font-semibold text-brand-paper bg-brand-emerald/25 hover:bg-brand-emerald/35 border border-brand-acid/55 shadow-[0_0_18px_rgba(34,154,72,0.3)] transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid whitespace-nowrap ${
+                  ? `inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 lg:px-5 py-1.5 lg:py-2 rounded-full text-xs sm:text-[13px] lg:text-sm font-semibold text-brand-paper bg-brand-emerald/25 hover:bg-brand-emerald/35 border border-brand-acid/55 shadow-[0_0_18px_rgba(34,154,72,0.3)] transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid whitespace-nowrap ${
                       isRegisterActive ? "ring-1 ring-brand-acid/70" : ""
                     }`
                   : `btn-register px-4 sm:px-5 lg:px-6 py-1.5 lg:py-2 text-xs sm:text-[13px] lg:text-sm whitespace-nowrap ${
                       isRegisterActive
-                        ? "ring-2 ring-brand-acid/50 ring-offset-2 ring-offset-[#060a07]"
+                        ? "ring-2 ring-brand-acid/50 ring-offset-2 ring-offset-brand-black"
                         : ""
                     }`
               }
@@ -170,7 +167,7 @@ export function Header() {
               {isLoggedIn ? (
                 <span
                   aria-hidden="true"
-                  className="size-2 rounded-full bg-brand-acid shadow-[0_0_10px_rgba(143,227,82,0.95)] shrink-0"
+                  className="size-2 rounded-full bg-brand-acid shadow-[0_0_10px_rgba(137,217,87,0.95)] shrink-0"
                 />
               ) : null}
               <span>
@@ -185,7 +182,7 @@ export function Header() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-moss/60 border border-brand-acid/20 text-brand-paper cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid"
+              className="lg:hidden flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-moss/60 hover:bg-brand-moss border border-brand-acid/20 text-brand-paper transition-all duration-200 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid"
             >
               {menuOpen ? (
                 <svg
@@ -195,7 +192,7 @@ export function Header() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
@@ -210,7 +207,7 @@ export function Header() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
@@ -224,19 +221,17 @@ export function Header() {
         </div>
 
         {menuOpen ? (
-          <div className="absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2 p-4 rounded-3xl bg-[#060a07]/90 backdrop-blur-2xl border border-brand-acid/20 shadow-2xl lg:hidden z-40">
-            <nav
-              aria-label="Mobile navigation"
-              className="flex flex-col gap-1.5"
-            >
+          <div className="absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2.5 p-3.5 rounded-2xl bg-brand-black/92 backdrop-blur-2xl border border-brand-acid/20 shadow-[var(--shadow-elevated)] lg:hidden z-40">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {siteConfig.nav.map((item) => {
                 const isActive = activeId === item.id;
                 return (
                   <a
                     key={item.id}
                     href={item.href}
+                    aria-current={isActive ? "location" : undefined}
                     onClick={(e) => handleNavClick(e, item.href, item.id)}
-                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-colors border flex items-center justify-between ${
+                    className={`px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 border flex items-center justify-between active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid ${
                       isActive
                         ? "text-brand-paper bg-brand-emerald/25 border-brand-acid/35"
                         : "text-brand-paper/80 border-transparent hover:text-brand-paper hover:bg-brand-moss/60"

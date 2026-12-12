@@ -10,67 +10,73 @@ export function CriteriaSection() {
   return (
     <section
       id="criteria"
-      className="relative w-full bg-brand-black pt-10 pb-12 md:py-24 overflow-hidden z-10"
+      className="relative w-full bg-brand-black pt-14 pb-20 md:pt-24 md:pb-32 overflow-hidden z-10"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-[clamp(1.4rem,4.8vw,2.5rem)] md:text-5xl font-black title-gradient tracking-tight uppercase">
-            {siteConfig.criteria.heading}
-          </h2>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/80">
+              Eligibility
+            </p>
+            <h2 className="text-[clamp(1.6rem,4.6vw,2.6rem)] md:text-4xl lg:text-[2.75rem] font-black title-gradient tracking-[-0.03em] leading-[1.06]">
+              {siteConfig.criteria.heading}
+            </h2>
+            <p className="text-sm md:text-base text-brand-paper/65 leading-[1.65] max-w-[36ch]">
+              Three core requirements apply to every team joining from the UK,
+              Sri Lanka, Egypt, Malaysia, or Pakistan.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {siteConfig.criteria.items.map((item) => {
-            const iconUrl = assets[item.assetKey];
+          <div className="lg:col-span-8 flex flex-col divide-y divide-brand-acid/15 border-y border-brand-acid/15">
+            {siteConfig.criteria.items.map((item) => {
+              const iconUrl = assets[item.assetKey];
 
-            return (
-              <div
-                key={item.title}
-                className="relative p-[1px] rounded-2xl bg-gradient-to-b from-brand-acid/25 via-brand-emerald/15 to-brand-paper/5 overflow-hidden group transition-all duration-300"
-              >
-                <div className="relative p-6 sm:p-8 md:p-10 rounded-[15px] bg-brand-black h-full w-full flex flex-col items-center text-center group-hover:bg-brand-panel/90 transition-colors duration-300 z-20">
-                  <div className="relative mx-auto size-36 md:size-44 mb-6 [mask-image:radial-gradient(ellipse_55%_55%_at_50%_50%,#000_70%,transparent_100%)]">
+              return (
+                <article
+                  key={item.code}
+                  className="group grid grid-cols-1 sm:grid-cols-[auto_1fr] items-center gap-6 sm:gap-8 py-8 sm:py-9 px-4 sm:px-6 -mx-4 sm:-mx-6 rounded-2xl transition-colors duration-300 hover:bg-brand-panel/55"
+                >
+                  <div className="relative size-28 sm:size-32 shrink-0 rounded-xl overflow-hidden bg-brand-panel/70 border border-brand-acid/15 shadow-[inset_0_1px_0_rgba(238,242,232,0.08)] flex items-center justify-center">
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0"
+                      className="absolute inset-0 [mask-image:radial-gradient(ellipse_62%_62%_at_50%_50%,#000_65%,transparent_100%)]"
                       style={{
                         backgroundImage: `linear-gradient(to right, ${item.gridColor} 1px, transparent 1px), linear-gradient(to bottom, ${item.gridColor} 1px, transparent 1px)`,
-                        backgroundSize: "22px 22px",
+                        backgroundSize: "18px 18px",
                       }}
                     />
-                    <div className="absolute inset-0 m-auto flex size-24 md:size-32 items-center justify-center transition-transform duration-500 group-hover:scale-110">
+                    <div className="relative z-10 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
                       {iconUrl ? (
                         <Image
                           src={iconUrl}
                           alt={item.title}
-                          width={128}
-                          height={128}
-                          className="w-24 h-24 md:w-28 md:h-28 object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.45)]"
+                          width={96}
+                          height={96}
+                          className="size-20 sm:size-24 object-contain drop-shadow-[0_12px_20px_rgba(3,8,5,0.65)]"
                         />
                       ) : (
-                        <div className="flex flex-col items-center justify-center size-20 md:size-24 rounded-xl border border-brand-acid/30 bg-brand-panel/85 shadow-[0_0_24px_rgba(34,154,72,0.2)]">
-                          <span className="font-mono text-[10px] tracking-[0.2em] text-brand-acid/80">
-                            STEP
-                          </span>
-                          <span className="font-display text-2xl md:text-3xl font-black text-brand-paper leading-none mt-1">
-                            {item.code}
-                          </span>
-                        </div>
+                        <span className="font-display tabular-nums text-3xl font-black text-brand-acid">
+                          {item.code}
+                        </span>
                       )}
                     </div>
                   </div>
 
-                  <h3 className="text-lg md:text-xl font-extrabold text-brand-paper mb-3 tracking-tight leading-snug">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-sm text-brand-paper/55 font-normal leading-relaxed max-w-xs">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+                  <div className="flex flex-col items-start text-left">
+                    <span className="font-mono tabular-nums text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/85 mb-2">
+                      Step {item.code}
+                    </span>
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-brand-paper mb-2.5 tracking-[-0.02em] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm sm:text-[0.95rem] text-brand-paper/68 font-normal leading-[1.68] max-w-[56ch]">
+                      {item.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

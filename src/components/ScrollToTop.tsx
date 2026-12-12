@@ -38,12 +38,11 @@ export function ScrollToTop() {
       type="button"
       aria-label="Scroll to top"
       onClick={scrollToTop}
-      className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex items-center justify-center rounded-full bg-brand-black/85 backdrop-blur-md shadow-2xl shadow-brand-emerald/25 group border border-brand-acid/20 hover:bg-brand-emerald/25 transition-all duration-300 cursor-pointer ${
+      className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[var(--z-floating)] size-12 flex items-center justify-center rounded-full bg-brand-black/85 backdrop-blur-md shadow-[var(--shadow-elevated)] group border border-brand-acid/22 hover:bg-brand-emerald/25 active:scale-95 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-acid ${
         visible
           ? "opacity-100 scale-100 pointer-events-auto"
           : "opacity-0 scale-90 pointer-events-none"
       }`}
-      style={{ width: "48px", height: "48px" }}
     >
       <svg
         aria-hidden="true"
@@ -80,7 +79,7 @@ export function ScrollToTop() {
         className="w-5 h-5 text-brand-paper/80 group-hover:text-brand-paper transition-all relative z-10 group-hover:-translate-y-0.5 duration-300"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2.5"
+        strokeWidth="1.75"
         viewBox="0 0 24 24"
       >
         <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />

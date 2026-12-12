@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { type SocialItem, siteConfig } from "@/data/site";
 import { HackathonHubWordmark } from "./HackathonHubWordmark";
 import { LatticeMark } from "./LatticeMark";
@@ -17,7 +18,7 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
@@ -35,7 +36,7 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
@@ -51,7 +52,7 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
@@ -69,7 +70,7 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="1.8"
+          strokeWidth="1.75"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
@@ -99,7 +100,7 @@ export function FooterSection() {
             className="object-contain footer-circle-spin"
             style={{
               filter:
-                "drop-shadow(0 0 36px rgba(34, 154, 72, 0.45)) drop-shadow(0 0 72px rgba(143, 227, 82, 0.18))",
+                "drop-shadow(0 0 36px rgba(34, 154, 72, 0.45)) drop-shadow(0 0 72px rgba(137, 217, 87, 0.18))",
             }}
             sizes="(max-width: 768px) 780px, 1120px"
           />
@@ -180,29 +181,51 @@ export function FooterSection() {
         }}
       />
 
-      <div className="relative z-[5] flex flex-col pt-16 md:pt-24 pb-6 md:pb-10 px-6 md:px-8 lg:px-12">
+      <div className="relative z-[5] flex flex-col pt-16 md:pt-24 pb-8 md:pb-12 px-6 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8 mb-10 items-end">
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
             <LatticeMark
               label={siteConfig.logoAlt}
               className="h-16 w-auto mb-5"
             />
-            <p className="text-xs md:text-sm text-brand-paper/75 font-normal leading-relaxed max-w-[320px] md:max-w-[280px] [text-shadow:0_2px_14px_rgba(6,10,7,0.95)]">
+            <p className="text-xs md:text-sm text-brand-paper/78 font-normal leading-relaxed max-w-[320px] md:max-w-[280px] [text-shadow:0_2px_14px_rgba(3,8,5,0.95)]">
               {siteConfig.footer.leftDescription}
             </p>
           </div>
 
           <div className="flex flex-col items-center md:items-end text-center md:text-right">
-            <p className="text-xs md:text-sm text-brand-paper/75 font-normal leading-relaxed max-w-[320px] md:max-w-[320px] [text-shadow:0_2px_14px_rgba(6,10,7,0.95)]">
+            <p className="text-xs md:text-sm text-brand-paper/78 font-normal leading-relaxed max-w-[320px] md:max-w-[320px] [text-shadow:0_2px_14px_rgba(3,8,5,0.95)]">
               {siteConfig.footer.rightDescription}
             </p>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto w-full pt-5 border-t border-brand-acid/15 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-mono text-xs text-brand-paper/65 font-normal [text-shadow:0_2px_12px_rgba(6,10,7,0.95)]">
-            {siteConfig.footer.copyright}
-          </p>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2">
+            <p className="font-mono text-xs text-brand-paper/68 font-normal [text-shadow:0_2px_12px_rgba(3,8,5,0.95)]">
+              {siteConfig.footer.copyright}
+            </p>
+            <nav
+              aria-label="Legal and quick links"
+              className="flex items-center gap-4"
+            >
+              {siteConfig.footer.legalLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="font-mono text-xs text-brand-paper/65 hover:text-brand-acid transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <a
+                href="#register"
+                className="font-mono text-xs text-brand-paper/65 hover:text-brand-acid transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
+              >
+                Register
+              </a>
+            </nav>
+          </div>
 
           <div className="flex items-center gap-3">
             {siteConfig.footer.socials.map((social) => (
