@@ -64,6 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${unbounded.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
       <body className="antialiased bg-brand-black text-brand-paper">
+        <div aria-hidden="true" className="site-grain" />
         <ConvexClientProvider>{children}</ConvexClientProvider>
       </body>
     </html>

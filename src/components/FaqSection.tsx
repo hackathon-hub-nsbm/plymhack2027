@@ -8,7 +8,7 @@ import { useSiteMedia } from "./SiteMediaProvider";
 function RiddlerCipherTarget({ compact = false }: { compact?: boolean }) {
   return (
     <div
-      className={`relative flex items-center justify-center animate-[float_6s_ease-in-out_infinite] ${
+      className={`relative flex items-center justify-center comic-float animate-[float_6s_ease-in-out_infinite] ${
         compact ? "size-56 mx-auto" : "size-[360px] xl:size-[420px]"
       }`}
     >
@@ -16,22 +16,22 @@ function RiddlerCipherTarget({ compact = false }: { compact?: boolean }) {
         className="absolute inset-0 rounded-full blur-[70px] opacity-35"
         style={{
           background:
-            "radial-gradient(circle, rgba(34, 154, 72, 0.55) 0%, rgba(200, 30, 36, 0.16) 55%, transparent 75%)",
+            "radial-gradient(circle, rgba(34, 154, 72, 0.55) 0%, rgba(137, 217, 87, 0.16) 55%, transparent 75%)",
         }}
       />
       <div className="relative size-full rounded-full border border-brand-acid/25 flex items-center justify-center bg-brand-panel/40 backdrop-blur-sm">
         <div className="size-[78%] rounded-full border border-dashed border-brand-emerald/45 flex items-center justify-center">
-          <div className="size-[64%] rounded-full border border-brand-crimson/45 bg-brand-black/80 flex items-center justify-center shadow-[0_0_40px_rgba(143,227,82,0.2)]">
+          <div className="size-[64%] rounded-full border border-brand-acid/35 bg-brand-black/80 flex items-center justify-center shadow-[0_0_40px_rgba(137,217,87,0.2)]">
             <span
               className="font-display font-black leading-none select-none"
               style={{
                 fontSize: compact ? "5.25rem" : "8.5rem",
                 background:
-                  "linear-gradient(180deg, #8fe352 0%, #229a48 65%, #c81e24 100%)",
+                  "linear-gradient(180deg, #89d957 0%, #229a48 65%, #132618 100%)",
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
                 WebkitTextFillColor: "transparent",
-                filter: "drop-shadow(0 0 22px rgba(143, 227, 82, 0.35))",
+                filter: "drop-shadow(0 0 22px rgba(137, 217, 87, 0.35))",
               }}
             >
               ?
@@ -89,24 +89,27 @@ export function FaqSection() {
     setOpenIndex((prev) => (prev === idx ? null : idx));
     window.requestAnimationFrame(() => {
       recalcCurves();
-      window.setTimeout(recalcCurves, 260);
+      window.setTimeout(recalcCurves, 320);
     });
   };
 
   return (
     <section
       id="faq"
-      className="relative w-full bg-brand-black pt-12 pb-14 md:py-24 overflow-hidden z-10"
+      className="relative w-full bg-brand-black pt-14 pb-20 md:pt-24 md:pb-32 overflow-hidden z-10"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
-        <div className="text-center mb-10 md:mb-14">
-          <h2 className="text-[clamp(1.35rem,5vw,2.5rem)] md:text-5xl xl:text-6xl font-black title-gradient tracking-tight uppercase">
+        <div className="text-left mb-10 md:mb-14 space-y-3">
+          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/85">
+            Answers
+          </p>
+          <h2 className="text-[clamp(1.6rem,4.8vw,2.75rem)] md:text-5xl font-black title-gradient tracking-[-0.03em] leading-[1.06]">
             {siteConfig.faq.heading}
           </h2>
         </div>
 
         <div className="hidden lg:grid grid-cols-12 gap-12 items-start min-h-[500px]">
-          <div className="col-span-6 flex flex-col gap-4 relative z-20 py-8">
+          <div className="col-span-6 flex flex-col gap-3.5 relative z-20 py-4">
             {siteConfig.faq.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               const deltaY = curveOffsets[idx] ?? item.curveY;
@@ -133,18 +136,18 @@ export function FaqSection() {
                       <path
                         d={pathD}
                         fill="none"
-                        stroke="rgba(143,227,82,0.12)"
+                        stroke="rgba(137,217,87,0.14)"
                         strokeWidth="1.5"
                       />
                       <path
                         d={pathD}
                         fill="none"
-                        stroke="#8FE352"
+                        stroke="#89D957"
                         strokeWidth="2.5"
                         strokeDasharray="1000"
                         strokeDashoffset={isOpen ? 0 : 1000}
                         style={{
-                          filter: "drop-shadow(0 0 8px rgba(143,227,82,0.85))",
+                          filter: "drop-shadow(0 0 8px rgba(137,217,87,0.8))",
                           transition: "stroke-dashoffset 0.7s ease-out",
                         }}
                       />
@@ -152,27 +155,27 @@ export function FaqSection() {
                   </div>
 
                   <div
-                    className={`relative overflow-hidden rounded-2xl border transition-all duration-500 backdrop-blur-md z-10 ${
+                    className={`relative overflow-hidden rounded-2xl border transition-all duration-300 backdrop-blur-md z-10 ${
                       isOpen
-                        ? "bg-brand-panel/90 border-brand-acid/45 shadow-[0_0_30px_rgba(34,154,72,0.2)]"
-                        : "bg-brand-paper/[0.02] border-brand-acid/12 hover:bg-brand-panel/55"
+                        ? "bg-brand-panel/90 border-brand-acid/45 shadow-[inset_0_1px_0_rgba(238,242,232,0.1),0_0_30px_rgba(34,154,72,0.18)]"
+                        : "bg-brand-paper/[0.02] border-brand-acid/14 hover:bg-brand-panel/55 hover:border-brand-acid/25"
                     }`}
                   >
                     <button
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => toggleIndex(idx)}
-                      className="w-full p-6 flex items-center justify-between gap-4 text-left cursor-pointer"
+                      className="w-full p-6 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-acid rounded-2xl"
                     >
-                      <span className="block font-bold text-sm md:text-base text-brand-paper tracking-tight uppercase leading-snug">
+                      <span className="block font-semibold text-base text-brand-paper tracking-[-0.01em] leading-snug">
                         {item.question}
                       </span>
 
                       <span
                         className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
                           isOpen
-                            ? "bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(143,227,82,0.55)]"
-                            : "bg-brand-paper/5 text-brand-paper/55"
+                            ? "bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(137,217,87,0.5)]"
+                            : "bg-brand-paper/5 text-brand-paper/60"
                         }`}
                       >
                         <svg
@@ -182,7 +185,7 @@ export function FaqSection() {
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
-                          strokeWidth="2.2"
+                          strokeWidth="1.75"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         >
@@ -191,13 +194,19 @@ export function FaqSection() {
                       </span>
                     </button>
 
-                    {isOpen ? (
-                      <div className="px-6 pb-6">
-                        <div className="border-t border-brand-acid/15 pt-4 text-sm text-brand-paper/65 font-normal leading-relaxed">
-                          {item.answer}
+                    <div
+                      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-6 pb-6">
+                          <div className="border-t border-brand-acid/15 pt-4 text-sm text-brand-paper/70 font-normal leading-[1.68] max-w-[60ch]">
+                            {item.answer}
+                          </div>
                         </div>
                       </div>
-                    ) : null}
+                    </div>
                   </div>
                 </div>
               );
@@ -212,7 +221,7 @@ export function FaqSection() {
                   alt="PlymHack FAQ artwork"
                   width={600}
                   height={720}
-                  className="max-w-[580px] w-full h-auto drop-shadow-[0_0_50px_rgba(143,227,82,0.2)] animate-[float_6s_ease-in-out_infinite]"
+                  className="max-w-[580px] w-full h-auto drop-shadow-[0_0_50px_rgba(137,217,87,0.2)] comic-float animate-[float_6s_ease-in-out_infinite]"
                 />
               ) : (
                 <RiddlerCipherTarget />
@@ -230,7 +239,7 @@ export function FaqSection() {
                   alt="PlymHack FAQ artwork"
                   width={300}
                   height={360}
-                  className="w-full h-auto drop-shadow-[0_0_20px_rgba(143,227,82,0.18)] animate-[float_6s_ease-in-out_infinite]"
+                  className="w-full h-auto drop-shadow-[0_0_20px_rgba(137,217,87,0.18)] comic-float animate-[float_6s_ease-in-out_infinite]"
                 />
               </div>
             ) : (
@@ -246,25 +255,25 @@ export function FaqSection() {
                   key={`mobile-${item.question}`}
                   className={`rounded-2xl border transition-all duration-300 backdrop-blur-md ${
                     isOpen
-                      ? "bg-brand-panel/80 border-brand-acid/40"
-                      : "bg-brand-paper/[0.02] border-brand-acid/12"
+                      ? "bg-brand-panel/85 border-brand-acid/40"
+                      : "bg-brand-paper/[0.02] border-brand-acid/14"
                   }`}
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggleIndex(idx)}
-                    className="w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    className="w-full p-5 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-acid rounded-2xl"
                   >
-                    <span className="block font-bold text-sm sm:text-base text-brand-paper leading-snug">
+                    <span className="block font-semibold text-sm sm:text-base text-brand-paper leading-snug">
                       {item.question}
                     </span>
 
                     <span
                       className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
                         isOpen
-                          ? "bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(143,227,82,0.55)]"
-                          : "bg-brand-paper/5 text-brand-paper/55"
+                          ? "bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(137,217,87,0.5)]"
+                          : "bg-brand-paper/5 text-brand-paper/60"
                       }`}
                     >
                       <svg
@@ -274,7 +283,7 @@ export function FaqSection() {
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth="2.2"
+                        strokeWidth="1.75"
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       >
@@ -283,13 +292,19 @@ export function FaqSection() {
                     </span>
                   </button>
 
-                  {isOpen ? (
-                    <div className="px-5 pb-5">
-                      <div className="border-t border-brand-acid/15 pt-4 text-sm text-brand-paper/65 font-normal leading-relaxed">
-                        {item.answer}
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-5">
+                        <div className="border-t border-brand-acid/15 pt-4 text-sm text-brand-paper/70 font-normal leading-[1.68]">
+                          {item.answer}
+                        </div>
                       </div>
                     </div>
-                  ) : null}
+                  </div>
                 </div>
               );
             })}

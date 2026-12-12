@@ -62,6 +62,11 @@ export interface SocialItem {
   href: string;
 }
 
+export interface LegalLinkItem {
+  label: string;
+  href: string;
+}
+
 export interface AiPromptItem {
   label: string;
   question: string;
@@ -185,7 +190,7 @@ export const siteConfig = {
         description:
           "Undergraduates from any degree program at the University of Plymouth or a partner university in the UK, Sri Lanka, Egypt, Malaysia, or Pakistan can compete.",
         assetKey: "criteria.icon1",
-        gridColor: "#8FE35225",
+        gridColor: "#89D95724",
       },
       {
         code: "02",
@@ -193,7 +198,7 @@ export const siteConfig = {
         description:
           "We announce the theme at the opening ceremony. Your team has 24 hours to build a working prototype and submit the code on Devpost.",
         assetKey: "criteria.icon2",
-        gridColor: "#229A4830",
+        gridColor: "#229A482E",
       },
       {
         code: "03",
@@ -201,7 +206,7 @@ export const siteConfig = {
         description:
           "Entry is free for every round. Register with your team leader email to receive a team code and access the submission portal.",
         assetKey: "criteria.icon3",
-        gridColor: "#C81E2425",
+        gridColor: "#1B7A3B28",
       },
     ] satisfies CriteriaItem[],
   },
@@ -284,10 +289,10 @@ export const siteConfig = {
         sublabel: "Grand prize",
         assetKey: "rewards.gold",
         tier: "gold",
-        colors: "#D49B38,#8FE352,#9B6B1E,#F2D078",
+        colors: "#D49B38,#89D957,#9B6B1E,#F2D078",
         accentHex: "#D49B38",
-        glowRgba: "rgba(212, 155, 56, 0.42)",
-        borderRgba: "rgba(212, 155, 56, 0.34)",
+        glowRgba: "rgba(212, 155, 56, 0.36)",
+        borderRgba: "rgba(212, 155, 56, 0.38)",
       },
       {
         rank: "2nd",
@@ -296,10 +301,10 @@ export const siteConfig = {
         sublabel: "Cash prize",
         assetKey: "rewards.silver",
         tier: "silver",
-        colors: "#8FE352,#EEF2E8,#229A48,#B8D8B0",
+        colors: "#89D957,#EEF2E8,#229A48,#B8D8B0",
         accentHex: "#B8D8B0",
-        glowRgba: "rgba(143, 227, 82, 0.30)",
-        borderRgba: "rgba(143, 227, 82, 0.24)",
+        glowRgba: "rgba(137, 217, 87, 0.26)",
+        borderRgba: "rgba(137, 217, 87, 0.24)",
       },
       {
         rank: "3rd",
@@ -308,10 +313,10 @@ export const siteConfig = {
         sublabel: "Cash prize",
         assetKey: "rewards.bronze",
         tier: "bronze",
-        colors: "#C81E24,#D49B38,#8E1A1E,#E07A5F",
-        accentHex: "#D97A54",
-        glowRgba: "rgba(200, 30, 36, 0.32)",
-        borderRgba: "rgba(200, 30, 36, 0.26)",
+        colors: "#C68356,#89D957,#7A4E2F,#DDA177",
+        accentHex: "#C68356",
+        glowRgba: "rgba(198, 131, 86, 0.28)",
+        borderRgba: "rgba(198, 131, 86, 0.26)",
       },
     ] satisfies AwardItem[],
   },
@@ -455,6 +460,10 @@ export const siteConfig = {
     rightDescription:
       "The University of Plymouth organizes PlymHack 2027 across its partner universities. Hackathon Hub NSBM hosts the Sri Lanka site at NSBM Green University.",
     copyright: "© 2027 PlymHack, Hackathon Hub NSBM.",
+    legalLinks: [
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+    ] satisfies LegalLinkItem[],
     socials: [
       {
         name: "instagram",

@@ -93,7 +93,7 @@ export function HeroSection() {
   const bgUrl = assets[siteConfig.hero.bgAssetKey];
   const frontUrl = assets[siteConfig.hero.frontAssetKey];
 
-  const sectionRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -164,7 +164,7 @@ export function HeroSection() {
         ctx.beginPath();
         ctx.moveTo(drop.x, drop.y);
         ctx.lineTo(drop.x - drop.len * 0.22, drop.y + drop.len);
-        ctx.strokeStyle = `rgba(143, 227, 82, ${drop.alpha.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(137, 217, 87, ${drop.alpha.toFixed(3)})`;
         ctx.stroke();
       }
 
@@ -257,9 +257,11 @@ export function HeroSection() {
   };
 
   return (
-    <div
+    <section
+      id="hero"
+      aria-label="PlymHack 2027 overview"
       ref={sectionRef}
-      className="relative z-[1] w-full min-h-screen overflow-hidden bg-brand-black riddler-pinstripe"
+      className="relative z-[1] w-full min-h-dvh overflow-hidden bg-brand-black riddler-pinstripe"
     >
       <div
         aria-hidden="true"
@@ -274,19 +276,12 @@ export function HeroSection() {
           className="w-[520px] h-[520px] md:w-[760px] md:h-[760px] rounded-full blur-[130px] opacity-35"
           style={{
             background:
-              "radial-gradient(circle, rgba(34, 154, 72, 0.45) 0%, rgba(143, 227, 82, 0.12) 45%, transparent 72%)",
+              "radial-gradient(circle, rgba(34, 154, 72, 0.42) 0%, rgba(137, 217, 87, 0.12) 45%, transparent 72%)",
           }}
         />
       </div>
 
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 2,
-          overflow: "hidden",
-        }}
-      >
+      <div className="absolute inset-0 z-[2] overflow-hidden">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 w-full h-full block"
@@ -294,23 +289,12 @@ export function HeroSection() {
       </div>
 
       <div
+        className="absolute inset-0 z-[3] origin-center overflow-hidden will-change-transform"
         style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 3,
-          transformOrigin: "center center",
-          overflow: "hidden",
           transform: `translate3d(0, ${bgShiftY}px, 0) scale(${bgScale})`,
-          willChange: "transform",
         }}
       >
-        <div
-          className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full"
-          style={{
-            transformOrigin: "center center",
-            transform: "translateX(-50%)",
-          }}
-        >
+        <div className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full origin-center -translate-x-1/2">
           {bgUrl ? (
             <Image
               src={bgUrl}
@@ -335,23 +319,19 @@ export function HeroSection() {
           )}
 
           <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-[#060a07]/30 via-[#0d1910]/25 to-[#060a07]/90 z-10 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-gradient-to-b from-brand-black/30 via-brand-panel/25 to-brand-black/90 z-10 mix-blend-multiply" />
 
-            <div
-              className="absolute inset-0 z-20 overflow-hidden mix-blend-screen"
-              style={{ perspective: "1000px" }}
-            >
+            <div className="absolute inset-0 z-20 overflow-hidden mix-blend-screen [perspective:1000px]">
               {VOLUMETRIC_RAYS.map((ray) => (
                 <div
                   key={ray.left}
-                  className="hero-ray absolute top-[-20%] origin-top"
+                  className="hero-ray absolute top-[-20%] origin-top h-[150dvh]"
                   style={
                     {
                       left: ray.left,
                       width: `${ray.width}px`,
-                      height: "150vh",
                       background:
-                        "linear-gradient(rgba(143, 227, 82, 0.14) 0%, rgba(34, 154, 72, 0.03) 60%, transparent 100%)",
+                        "linear-gradient(rgba(137, 217, 87, 0.14) 0%, rgba(34, 154, 72, 0.03) 60%, transparent 100%)",
                       "--ray-from": ray.from,
                       "--ray-to": ray.to,
                       "--ray-duration": ray.duration,
@@ -386,11 +366,8 @@ export function HeroSection() {
 
       <div
         aria-hidden="true"
+        className="absolute inset-0 z-[4] pointer-events-none"
         style={{
-          position: "absolute",
-          inset: 0,
-          zIndex: 4,
-          pointerEvents: "none",
           background:
             "radial-gradient(ellipse 62% 58% at 50% 48%, rgba(6,10,7,0.08) 0%, rgba(6,10,7,0.78) 100%), linear-gradient(to bottom, rgba(6,10,7,0.52) 0%, rgba(13,25,16,0.18) 46%, rgba(6,10,7,0.92) 100%)",
         }}
@@ -399,29 +376,13 @@ export function HeroSection() {
       {frontUrl ? (
         <div
           aria-hidden="true"
-          style={{
-            position: "absolute",
-            inset: 0,
-            zIndex: 50,
-            pointerEvents: "none",
-            overflow: "hidden",
-            opacity: 0.85,
-          }}
+          className="absolute inset-0 z-20 pointer-events-none overflow-hidden opacity-85"
         >
-          <div
-            className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full"
-            style={{
-              transformOrigin: "center center",
-              transform: "translateX(-50%)",
-            }}
-          >
+          <div className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full origin-center -translate-x-1/2">
             <div
+              className="absolute inset-0 origin-center will-change-transform"
               style={{
-                position: "absolute",
-                inset: 0,
-                transformOrigin: "center center",
                 transform: `translate3d(0, ${frontShiftY}px, 0) scale(${frontScale})`,
-                willChange: "transform",
               }}
             >
               <Image
@@ -439,20 +400,14 @@ export function HeroSection() {
 
       <div
         aria-hidden="true"
+        className="absolute left-0 right-0 -bottom-5 h-[clamp(220px,40dvh,420px)] z-20 pointer-events-none"
         style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: "-20px",
-          height: "clamp(220px, 40vh, 420px)",
-          zIndex: 51,
           background:
             "linear-gradient(to bottom, transparent 0%, rgba(6, 10, 7, 0.25) 20%, rgba(6, 10, 7, 0.78) 60%, #060a07 100%)",
-          pointerEvents: "none",
         }}
       />
 
-      <div className="relative z-[60] flex min-h-screen w-full flex-col items-center justify-between pt-28 sm:pt-[clamp(108px,13vh,148px)] pb-[clamp(20px,3.6vh,40px)]">
+      <div className="relative z-30 flex min-h-dvh w-full flex-col items-center justify-between pt-28 sm:pt-[clamp(108px,13dvh,148px)] pb-[clamp(24px,4dvh,44px)]">
         <div
           className="flex flex-1 flex-col items-center justify-center w-full gap-7 sm:gap-9 md:gap-11 py-4"
           style={{
@@ -462,19 +417,13 @@ export function HeroSection() {
         >
           <h1
             aria-label={`${siteConfig.hero.line1} ${siteConfig.hero.line2} ${siteConfig.hero.line3}`}
-            className="font-display font-black text-center uppercase m-0 px-5"
-            style={{
-              lineHeight: 1.06,
-              letterSpacing: "-0.025em",
-              perspective: "900px",
-            }}
+            className="font-display font-black text-center m-0 px-5 leading-[1.04] tracking-[-0.03em] [perspective:900px]"
           >
             <span
               aria-hidden="true"
-              className="block overflow-hidden py-[0.04em]"
+              className="block overflow-hidden py-[0.04em] text-brand-paper"
               style={{
-                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
-                color: "#eef2e8",
+                fontSize: "clamp(1.85rem, min(6.2vw, 7.4vh), 3.75rem)",
               }}
             >
               {HERO_LINE1_CHARS.map((item) => (
@@ -490,7 +439,7 @@ export function HeroSection() {
               aria-hidden="true"
               className="block overflow-hidden py-[0.04em]"
               style={{
-                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
+                fontSize: "clamp(1.85rem, min(6.2vw, 7.4vh), 3.75rem)",
               }}
             >
               {HERO_LINE2_CHARS.map((item) => (
@@ -499,7 +448,7 @@ export function HeroSection() {
                   className="hero-char inline-block will-change-transform"
                   style={{
                     background:
-                      "linear-gradient(180deg, #a8f06e 0%, #8fe352 46%, #229a48 100%)",
+                      "linear-gradient(180deg, #a6ec72 0%, #89d957 46%, #229a48 100%)",
                     WebkitBackgroundClip: "text",
                     backgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -511,17 +460,16 @@ export function HeroSection() {
             </span>
             <span
               aria-hidden="true"
-              className="block overflow-hidden py-[0.04em]"
+              className="block overflow-hidden py-[0.04em] text-brand-paper/92"
               style={{
-                fontSize: "clamp(1.7rem, min(5.8vw, 7vh), 3.45rem)",
-                color: "rgba(238, 242, 232, 0.92)",
+                fontSize: "clamp(1.85rem, min(6.2vw, 7.4vh), 3.75rem)",
               }}
             >
               {HERO_LINE3_CHARS.map((item) => (
                 <span
                   key={item.id}
                   className="hero-char inline-block will-change-transform"
-                  style={item.char === "." ? { color: "#8fe352" } : undefined}
+                  style={item.char === "." ? { color: "#89d957" } : undefined}
                 >
                   {item.char === " " ? "\u00A0" : item.char}
                 </span>
@@ -530,7 +478,7 @@ export function HeroSection() {
           </h1>
 
           <div className="flex w-full max-w-4xl flex-col items-center gap-2.5 sm:gap-3.5 px-5">
-            <span className="hero-org-item font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase text-brand-paper/45 text-center">
+            <span className="hero-org-item font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-brand-paper/50 text-center">
               {siteConfig.hero.organizersLabel}
             </span>
             <div className="flex w-full items-center justify-center gap-4 sm:gap-8 md:gap-12">
@@ -539,7 +487,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="University of Plymouth"
-                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
+                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_6px_24px_rgba(3,8,5,0.85)] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
               >
                 <Image
                   src={siteConfig.logos.plymouthDark}
@@ -559,7 +507,7 @@ export function HeroSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="NSBM Green University Town"
-                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_4px_24px_rgba(6,10,7,0.85)]"
+                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_6px_24px_rgba(3,8,5,0.85)] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
               >
                 <Image
                   src={siteConfig.logos.nsbmDark}
@@ -581,34 +529,16 @@ export function HeroSection() {
           }}
         >
           <div className="border-t border-brand-acid/15 pt-5 md:pt-6 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-5 md:gap-8">
-            <p className="hero-bottom-item text-center md:text-left max-w-[430px] mx-auto md:mx-0 leading-relaxed text-[0.9rem] md:text-[0.98rem] font-normal text-brand-paper/70">
+            <p className="hero-bottom-item text-center md:text-left max-w-[44ch] mx-auto md:mx-0 leading-relaxed text-[0.92rem] md:text-[0.98rem] font-normal text-brand-paper/75">
               {siteConfig.hero.subtitle}
             </p>
 
             <div className="hero-bottom-item hidden md:flex flex-col items-center gap-1.5">
-              <span className="font-mono text-[10px] tracking-[0.24em] text-brand-paper/35 uppercase font-medium">
+              <span className="font-mono text-[10px] tracking-[0.22em] text-brand-paper/40 uppercase font-medium">
                 {siteConfig.hero.scrollLabel}
               </span>
-              <div
-                className="flex justify-center"
-                style={{
-                  width: "22px",
-                  height: "36px",
-                  border: "1.5px solid rgba(143, 227, 82, 0.35)",
-                  borderRadius: "11px",
-                  paddingTop: "5px",
-                }}
-              >
-                <div
-                  className="scroll-dot"
-                  style={{
-                    width: "4px",
-                    height: "4px",
-                    borderRadius: "50%",
-                    background: "#8fe352",
-                    flexShrink: 0,
-                  }}
-                />
+              <div className="flex justify-center w-[22px] h-[36px] border-[1.5px] border-brand-acid/35 rounded-full pt-[5px]">
+                <div className="scroll-dot size-1 rounded-full bg-brand-acid shrink-0" />
               </div>
             </div>
 
@@ -632,7 +562,7 @@ export function HeroSection() {
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.3"
+                    strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
@@ -646,7 +576,7 @@ export function HeroSection() {
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2.3"
+                    strokeWidth="1.75"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
@@ -657,34 +587,16 @@ export function HeroSection() {
             </div>
 
             <div className="hero-bottom-item flex md:hidden flex-col items-center gap-1.5 pt-1">
-              <span className="font-mono text-[10px] tracking-[0.24em] text-brand-paper/35 uppercase font-medium">
+              <span className="font-mono text-[10px] tracking-[0.22em] text-brand-paper/40 uppercase font-medium">
                 {siteConfig.hero.scrollLabel}
               </span>
-              <div
-                className="flex justify-center"
-                style={{
-                  width: "22px",
-                  height: "36px",
-                  border: "1.5px solid rgba(143, 227, 82, 0.35)",
-                  borderRadius: "11px",
-                  paddingTop: "5px",
-                }}
-              >
-                <div
-                  className="scroll-dot"
-                  style={{
-                    width: "4px",
-                    height: "4px",
-                    borderRadius: "50%",
-                    background: "#8fe352",
-                    flexShrink: 0,
-                  }}
-                />
+              <div className="flex justify-center w-[22px] h-[36px] border-[1.5px] border-brand-acid/35 rounded-full pt-[5px]">
+                <div className="scroll-dot size-1 rounded-full bg-brand-acid shrink-0" />
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

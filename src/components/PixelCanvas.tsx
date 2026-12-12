@@ -79,7 +79,7 @@ export function PixelCanvas({
           const distance = Math.sqrt(dx * dx + dy * dy);
           const color =
             colorList[Math.floor(Math.random() * colorList.length)] ??
-            "#5BB8FF";
+            "#89D957";
           const maxSize = Math.random() * 1.5 + 0.6;
           pixels.push({
             x,

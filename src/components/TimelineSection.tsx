@@ -98,10 +98,10 @@ export function TimelineSection() {
       ref={sectionRef}
       className="bg-brand-black w-full relative h-[500vh] lg:h-[900vh]"
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden riddler-halftone">
+      <div className="sticky top-0 h-dvh w-full overflow-hidden riddler-halftone">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
+          className="pointer-events-none absolute inset-0 z-10 overflow-hidden motion-reduce:hidden"
         >
           {BUBBLES.map((bubble) => (
             <span
@@ -112,8 +112,8 @@ export function TimelineSection() {
                 bottom: "-5%",
                 width: `${bubble.size}px`,
                 height: `${bubble.size}px`,
-                background: "rgba(143, 227, 82, 0.1)",
-                border: "1px solid rgba(143, 227, 82, 0.16)",
+                background: "rgba(137, 217, 87, 0.1)",
+                border: "1px solid rgba(137, 217, 87, 0.16)",
                 animation: `rise ${bubble.duration} ease-in ${bubble.delay} infinite`,
               }}
             />
@@ -124,19 +124,16 @@ export function TimelineSection() {
           className="absolute top-0 left-0 will-change-transform"
           style={{
             width: isDesktop ? "420vw" : "580vw",
-            height: "200vh",
-            transform: `translate3d(${translateXVw}vw, ${translateYVh}vh, 0)`,
+            height: "200dvh",
+            transform: `translate3d(${translateXVw}vw, ${translateYVh}dvh, 0)`,
           }}
         >
-          <div
-            className="absolute left-0 w-[100vw] flex flex-col items-center text-center px-6 z-30"
-            style={{ top: "14vh" }}
-          >
-            <h2 className="whitespace-nowrap text-[clamp(1.6rem,5.5vw,3.1rem)] md:text-5xl font-black title-gradient tracking-tight uppercase mb-4">
+          <div className="absolute left-0 top-[14dvh] w-[100vw] flex flex-col items-center text-center px-6 z-30">
+            <h2 className="text-[clamp(1.7rem,5.2vw,3.1rem)] md:text-5xl font-black title-gradient tracking-[-0.03em] leading-[1.06] mb-4">
               {siteConfig.timeline.heading}
             </h2>
             <p
-              className="font-normal leading-relaxed text-brand-paper/60"
+              className="font-normal leading-relaxed text-brand-paper/65 max-w-[48ch]"
               style={{ fontSize: "clamp(0.95rem, 1.5vw, 1.12rem)" }}
             >
               {siteConfig.timeline.subtitleLine1}
@@ -153,7 +150,7 @@ export function TimelineSection() {
                 left: "-10vw",
                 top: 0,
                 width: "120vw",
-                height: "230vh",
+                height: "230dvh",
                 zIndex: 20,
                 WebkitMaskImage:
                   "linear-gradient(transparent 0%, transparent 14%, black 32%, black 78%, transparent 92%)",
@@ -182,12 +179,11 @@ export function TimelineSection() {
           ) : (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 w-[100vw] flex items-center justify-center"
-              style={{ top: "48vh", height: "54vh", zIndex: 5 }}
+              className="pointer-events-none absolute left-0 top-[48dvh] h-[54dvh] w-[100vw] flex items-center justify-center z-[5]"
             >
               <div className="size-64 md:size-80 rounded-full border border-brand-acid/15 flex items-center justify-center relative">
                 <div className="size-48 md:size-60 rounded-full border border-dashed border-brand-emerald/25 flex items-center justify-center">
-                  <span className="font-display text-7xl md:text-8xl font-black text-brand-crimson/55">
+                  <span className="font-display text-7xl md:text-8xl font-black text-brand-acid/45">
                     ?
                   </span>
                 </div>
@@ -201,8 +197,8 @@ export function TimelineSection() {
               className="pointer-events-none absolute"
               style={{
                 left: isDesktop ? "94vw" : "165vw",
-                top: "116vh",
-                height: "80vh",
+                top: "116dvh",
+                height: "80dvh",
                 width: isDesktop ? "58vw" : "120vw",
                 zIndex: 3,
                 WebkitMaskImage:
@@ -238,8 +234,8 @@ export function TimelineSection() {
               className="pointer-events-none absolute"
               style={{
                 left: isDesktop ? "166vw" : "305vw",
-                top: "88vh",
-                height: "118vh",
+                top: "88dvh",
+                height: "118dvh",
                 width: isDesktop ? "140vw" : "230vw",
                 zIndex: 3,
                 WebkitMaskImage:
@@ -273,7 +269,7 @@ export function TimelineSection() {
               className="pointer-events-none absolute flex items-center justify-center"
               style={{
                 left: isDesktop ? "230vw" : "445vw",
-                top: "140vh",
+                top: "140dvh",
                 transform: "translate(-50%, -50%)",
                 zIndex: 2,
               }}
@@ -282,7 +278,7 @@ export function TimelineSection() {
                 className="w-[380px] h-[380px] md:w-[540px] md:h-[540px] rounded-full blur-[90px]"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(212, 155, 56, 0.22) 0%, rgba(34, 154, 72, 0.14) 50%, transparent 72%)",
+                    "radial-gradient(circle, rgba(137, 217, 87, 0.22) 0%, rgba(34, 154, 72, 0.14) 50%, transparent 72%)",
                 }}
               />
             </div>
@@ -301,9 +297,9 @@ export function TimelineSection() {
                 className="pointer-events-none absolute"
                 style={{
                   left: `${bgLeft}vw`,
-                  top: "92vh",
+                  top: "92dvh",
                   width: isDesktop ? "42vw" : "75vw",
-                  height: "96vh",
+                  height: "96dvh",
                   zIndex: 2,
                   opacity: 0.18,
                   WebkitMaskImage:
@@ -329,28 +325,20 @@ export function TimelineSection() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute"
+            className="pointer-events-none absolute left-0 top-[178dvh] w-full h-[62dvh] z-[4]"
             style={{
-              left: 0,
-              top: "178vh",
-              width: "100%",
-              height: "62vh",
               background:
                 "linear-gradient(transparent 0%, #060a07 28%, #060a07 100%)",
-              zIndex: 4,
             }}
           />
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute"
+            className="pointer-events-none absolute top-[140dvh] h-[3px] z-[1]"
             style={{
               left: `${beamStartVw}vw`,
-              top: "140vh",
               width: `${beamWidthVw}vw`,
-              height: "3px",
-              background: "rgba(143, 227, 82, 0.16)",
-              zIndex: 1,
+              background: "rgba(137, 217, 87, 0.16)",
             }}
           >
             <div
@@ -359,9 +347,9 @@ export function TimelineSection() {
                 transformOrigin: "left center",
                 transform: `scaleX(${beamScaleX})`,
                 background:
-                  "linear-gradient(90deg, transparent, #229a48 48%, #8fe352 88%, #eef2e8)",
+                  "linear-gradient(90deg, transparent, #229a48 48%, #89d957 88%, #eef2e8)",
                 boxShadow:
-                  "rgba(143, 227, 82, 0.55) 0px 0px 20px 5px, rgba(34, 154, 72, 0.25) 0px 0px 40px 10px",
+                  "rgba(137, 217, 87, 0.55) 0px 0px 20px 5px, rgba(34, 154, 72, 0.25) 0px 0px 40px 10px",
               }}
             />
           </div>
@@ -379,7 +367,7 @@ export function TimelineSection() {
                     className="absolute flex flex-col items-center text-center transition-opacity duration-500"
                     style={{
                       left: `${leftVw}vw`,
-                      top: "140vh",
+                      top: "140dvh",
                       marginTop: "-68px",
                       width: "280px",
                       maxWidth: "330px",
@@ -388,24 +376,24 @@ export function TimelineSection() {
                       opacity: reached ? 1 : 0.45,
                     }}
                   >
-                    <span className="font-mono text-[11px] font-bold tracking-[0.22em] uppercase text-brand-crimson mb-2">
+                    <span className="font-mono tabular-nums text-[11px] font-bold tracking-[0.2em] uppercase text-brand-acid mb-2">
                       {milestone.caseNumber}
                     </span>
                     <h3
-                      className="text-2xl md:text-3xl font-black mb-3 leading-tight uppercase"
+                      className="text-2xl md:text-3xl font-black mb-3 leading-tight tracking-[-0.02em]"
                       style={{
                         background:
-                          "linear-gradient(135deg, #d49b38 0%, #eef2e8 50%, #8fe352 100%)",
+                          "linear-gradient(135deg, #eef2e8 15%, #89d957 65%, #229a48 100%)",
                         WebkitBackgroundClip: "text",
                         backgroundClip: "text",
                         WebkitTextFillColor: "transparent",
                         filter:
-                          "drop-shadow(0 0 20px rgba(212, 155, 56, 0.45))",
+                          "drop-shadow(0 0 20px rgba(137, 217, 87, 0.35))",
                       }}
                     >
                       {milestone.title}
                     </h3>
-                    <p className="text-xs md:text-sm text-brand-paper/85 font-normal leading-relaxed [text-shadow:0_2px_16px_rgba(6,10,7,0.95)]">
+                    <p className="text-xs md:text-sm text-brand-paper/85 font-normal leading-relaxed [text-shadow:0_2px_16px_rgba(3,8,5,0.95)]">
                       {milestone.description}
                     </p>
                   </div>
@@ -422,16 +410,16 @@ export function TimelineSection() {
                   className="absolute rounded-full transition-all duration-500"
                   style={{
                     left: `calc(11px + ${leftVw}vw)`,
-                    top: "140vh",
+                    top: "140dvh",
                     width: "12px",
                     height: "12px",
                     transform: "translate(-50%, -50%)",
                     zIndex: 30,
                     background: reached
-                      ? "#8fe352"
-                      : "rgba(143, 227, 82, 0.25)",
+                      ? "#89d957"
+                      : "rgba(137, 217, 87, 0.25)",
                     boxShadow: reached
-                      ? "0 0 16px 4px rgba(143, 227, 82, 0.8)"
+                      ? "0 0 16px 4px rgba(137, 217, 87, 0.75)"
                       : "0 0 8px rgba(34, 154, 72, 0.25)",
                   }}
                 />
@@ -440,8 +428,8 @@ export function TimelineSection() {
                   style={{
                     left: `${leftVw}vw`,
                     ...(isAbove
-                      ? { bottom: "60vh", paddingBottom: "22px" }
-                      : { top: "140vh", paddingTop: "22px" }),
+                      ? { bottom: "60dvh", paddingBottom: "22px" }
+                      : { top: "140dvh", paddingTop: "22px" }),
                     width: "230px",
                     maxWidth: "260px",
                     zIndex: 35,
@@ -457,17 +445,17 @@ export function TimelineSection() {
                       height: "16px",
                       ...(isAbove ? { bottom: 0 } : { top: 0 }),
                       background: reached
-                        ? "rgba(143, 227, 82, 0.8)"
-                        : "rgba(143, 227, 82, 0.22)",
+                        ? "rgba(137, 217, 87, 0.8)"
+                        : "rgba(137, 217, 87, 0.22)",
                     }}
                   />
-                  <span className="font-mono block text-[11px] font-bold tracking-[0.2em] uppercase text-brand-acid mb-1.5">
+                  <span className="font-mono tabular-nums block text-[11px] font-bold tracking-[0.18em] uppercase text-brand-acid mb-1.5">
                     {milestone.caseNumber}
                   </span>
-                  <h3 className="text-lg md:text-xl font-extrabold text-brand-paper mb-2 leading-snug [text-shadow:0_2px_16px_rgba(6,10,7,0.95)]">
+                  <h3 className="text-lg md:text-xl font-extrabold text-brand-paper mb-2 leading-snug tracking-[-0.02em] [text-shadow:0_2px_16px_rgba(3,8,5,0.95)]">
                     {milestone.title}
                   </h3>
-                  <p className="text-xs md:text-sm text-brand-paper/75 font-normal leading-relaxed [text-shadow:0_2px_16px_rgba(6,10,7,0.95)]">
+                  <p className="text-xs md:text-sm text-brand-paper/78 font-normal leading-relaxed [text-shadow:0_2px_16px_rgba(3,8,5,0.95)]">
                     {milestone.description}
                   </p>
                 </div>
@@ -479,7 +467,7 @@ export function TimelineSection() {
         <button
           type="button"
           onClick={handleSkip}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-panel/90 hover:bg-brand-moss backdrop-blur-md border border-brand-acid/30 text-brand-paper shadow-[0_0_20px_rgba(6,10,7,0.85)] transition-all group cursor-pointer pointer-events-auto text-xs sm:text-sm font-semibold"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-panel/90 hover:bg-brand-moss backdrop-blur-md border border-brand-acid/30 text-brand-paper shadow-[var(--shadow-soft)] transition-all duration-200 active:scale-[0.98] group cursor-pointer pointer-events-auto text-xs sm:text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-acid"
         >
           <span>{siteConfig.timeline.skipLabel}</span>
           <svg
@@ -489,7 +477,7 @@ export function TimelineSection() {
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2.2"
+            strokeWidth="1.75"
             strokeLinecap="round"
             strokeLinejoin="round"
             className="transition-transform duration-300 group-hover:translate-x-0.5 text-brand-acid"

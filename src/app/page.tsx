@@ -25,10 +25,13 @@ export default async function Home() {
   return (
     <SiteMediaProvider preloaded={preloaded}>
       <TeamSessionProvider>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Preloader />
         <SmoothScroll />
         <Header />
-        <main>
+        <main id="main-content" tabIndex={-1} className="outline-none">
           <HeroSection />
           <AboutSection />
           <CriteriaSection />
