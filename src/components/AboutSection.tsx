@@ -2,16 +2,23 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/data/site";
 import { PixelCanvas } from "./PixelCanvas";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useSiteMedia } from "./SiteMediaProvider";
 
 export function AboutSection() {
+  const siteConfig = useSiteConfig();
+  const isComic = siteConfig.themeMode === "comic";
   const { assets } = useSiteMedia();
-  const topLeftUrl = assets[siteConfig.about.floatingArtifacts.topLeft];
-  const topRightUrl = assets[siteConfig.about.floatingArtifacts.topRight];
-  const bottomCenterUrl =
-    assets[siteConfig.about.floatingArtifacts.bottomCenter];
+  const topLeftUrl = isComic
+    ? assets[siteConfig.about.floatingArtifacts.topLeft]
+    : null;
+  const topRightUrl = isComic
+    ? assets[siteConfig.about.floatingArtifacts.topRight]
+    : null;
+  const bottomCenterUrl = isComic
+    ? assets[siteConfig.about.floatingArtifacts.bottomCenter]
+    : null;
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const [parallaxOffset, setParallaxOffset] = useState(0);
@@ -38,22 +45,26 @@ export function AboutSection() {
       ref={sectionRef}
       className="relative w-full bg-brand-black pt-16 md:pt-28 pb-8 md:pb-14 overflow-hidden z-10"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-[600px] h-[600px] rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(34, 154, 72, 0.16) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -right-24 w-[760px] h-[760px] rounded-full blur-3xl"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(137, 217, 87, 0.08) 0%, transparent 70%)",
-        }}
-      />
+      {isComic ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-24 w-[600px] h-[600px] rounded-full blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(34, 154, 72, 0.16) 0%, transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -right-24 w-[760px] h-[760px] rounded-full blur-3xl"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(137, 217, 87, 0.08) 0%, transparent 70%)",
+            }}
+          />
+        </>
+      ) : null}
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -140,44 +151,56 @@ export function AboutSection() {
               {siteConfig.about.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className={`${
+                  className={`about-stat-card ${
                     stat.featured
-                      ? "col-span-2 min-h-[240px] pb-16 sm:pb-20"
+                      ? isComic
+                        ? "about-stat-card--featured col-span-2 min-h-[240px] pb-16 sm:pb-20"
+                        : "about-stat-card--featured col-span-2 min-h-[210px]"
                       : "col-span-1 min-h-[195px]"
                   } relative overflow-hidden rounded-2xl bg-brand-panel/75 backdrop-blur-xl border border-brand-acid/15 shadow-[inset_0_1px_0_rgba(238,242,232,0.08),var(--shadow-soft)] transition-all duration-300 hover:bg-brand-moss/65 hover:border-brand-acid/35 group flex flex-col items-center justify-center text-center p-6`}
                 >
-                  <PixelCanvas
-                    colors="#14532d,#229a48,#89d957"
-                    gap={10}
-                    speed={22}
-                    opacity={0.28}
-                  />
+                  {isComic ? (
+                    <PixelCanvas
+                      colors="#14532d,#229a48,#89d957"
+                      gap={10}
+                      speed={22}
+                      opacity={0.28}
+                    />
+                  ) : null}
                   <div className="relative z-10 flex flex-col items-center">
                     <span
-                      className="font-display tabular-nums whitespace-nowrap text-[clamp(1.65rem,4.5vw,2.5rem)] md:text-5xl font-black mb-2 tracking-tight"
+                      className={`about-stat-value ${
+                        stat.featured ? "about-stat-value--featured" : ""
+                      } font-display tabular-nums whitespace-nowrap text-[clamp(1.65rem,4.5vw,2.5rem)] md:text-5xl font-black mb-2 tracking-tight text-brand-paper`}
                       style={
-                        stat.featured
-                          ? {
-                              background:
-                                "linear-gradient(135deg, #89d957 0%, #eef2e8 65%)",
-                              WebkitBackgroundClip: "text",
-                              backgroundClip: "text",
-                              WebkitTextFillColor: "transparent",
-                              filter:
-                                "drop-shadow(0 0 18px rgba(137, 217, 87, 0.32))",
-                            }
-                          : {
-                              color: "#eef2e8",
-                            }
+                        isComic
+                          ? stat.featured
+                            ? {
+                                background:
+                                  "linear-gradient(135deg, #89d957 0%, #eef2e8 65%)",
+                                WebkitBackgroundClip: "text",
+                                backgroundClip: "text",
+                                WebkitTextFillColor: "transparent",
+                                filter:
+                                  "drop-shadow(0 0 18px rgba(137, 217, 87, 0.32))",
+                              }
+                            : {
+                                color: "#eef2e8",
+                              }
+                          : undefined
                       }
                     >
                       {stat.value}
                     </span>
-                    <span className="text-sm md:text-base font-semibold text-brand-paper/92 mb-1.5">
+                    <span className="about-stat-label text-sm md:text-base font-semibold text-brand-paper/92 mb-1.5">
                       {stat.label}
                     </span>
                     <span
-                      className={`font-mono text-[10px] md:text-[11px] font-medium tracking-[0.14em] uppercase text-brand-acid/65 ${
+                      className={`about-stat-sublabel ${
+                        isComic
+                          ? "font-mono text-[10px] md:text-[11px] font-medium tracking-[0.14em] uppercase text-brand-acid/65"
+                          : "text-xs md:text-sm font-medium text-brand-paper/65"
+                      } ${
                         stat.featured ? "max-w-[280px]" : "max-w-[200px]"
                       } leading-relaxed`}
                     >
@@ -191,34 +214,71 @@ export function AboutSection() {
         </div>
 
         <div className="w-full mt-28 md:mt-36 relative z-20">
-          <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-brand-paper/50 mb-5 text-left md:text-center">
+          <p
+            className={`${
+              isComic
+                ? "font-mono text-xs font-semibold tracking-[0.18em] uppercase text-brand-paper/50"
+                : "text-sm font-semibold text-brand-paper/70"
+            } mb-5 text-left md:text-center`}
+          >
             {siteConfig.about.video.caption}
           </p>
 
           <div className="relative w-full rounded-3xl p-[1px] group">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-3xl opacity-65 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(137,217,87,0) 0%, rgba(137,217,87,0.72) 45%, rgba(34,154,72,0.55) 55%, rgba(137,217,87,0) 100%)",
-                backgroundSize: "200% 100%",
-                animation: "shimmerBorder 3.4s linear infinite",
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-3xl bg-brand-emerald opacity-[0.07] blur-2xl pointer-events-none"
-            />
+            {isComic ? (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-3xl opacity-65 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
+                  style={{
+                    background:
+                      "linear-gradient(90deg, rgba(137,217,87,0) 0%, rgba(137,217,87,0.72) 45%, rgba(34,154,72,0.55) 55%, rgba(137,217,87,0) 100%)",
+                    backgroundSize: "200% 100%",
+                    animation: "shimmerBorder 3.4s linear infinite",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-3xl bg-brand-emerald opacity-[0.07] blur-2xl pointer-events-none"
+                />
+              </>
+            ) : null}
 
-            <div className="relative rounded-3xl bg-brand-black/95 p-3 md:p-4 border border-brand-acid/15 shadow-[var(--shadow-elevated)]">
-              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-brand-panel/60 border border-brand-acid/15 flex flex-col items-center justify-center text-center px-6 riddler-halftone">
-                <div className="flex items-center justify-center size-16 md:size-20 rounded-full border border-brand-acid/30 bg-brand-black/75 mb-5 shadow-[0_0_32px_rgba(34,154,72,0.28)]">
-                  <span className="font-display text-3xl md:text-4xl font-black text-brand-acid">
-                    ?
-                  </span>
+            <div className="about-video-shell relative rounded-3xl bg-brand-black/95 p-3 md:p-4 border border-brand-acid/15 shadow-[var(--shadow-elevated)]">
+              <div
+                className={`about-video-stage relative aspect-video w-full overflow-hidden rounded-2xl bg-brand-panel/60 border border-brand-acid/15 flex flex-col items-center justify-center text-center px-6 ${
+                  isComic ? "riddler-halftone" : ""
+                }`}
+              >
+                <div
+                  className={`about-video-badge flex items-center justify-center size-16 md:size-20 rounded-full border border-brand-acid/30 bg-brand-black/75 mb-5 ${
+                    isComic ? "shadow-[0_0_32px_rgba(34,154,72,0.28)]" : ""
+                  }`}
+                >
+                  {isComic ? (
+                    <span className="font-display text-3xl md:text-4xl font-black text-brand-acid">
+                      ?
+                    </span>
+                  ) : (
+                    <svg
+                      aria-hidden="true"
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="text-brand-emerald translate-x-0.5"
+                    >
+                      <polygon points="6 4 20 12 6 20 6 4" />
+                    </svg>
+                  )}
                 </div>
-                <span className="font-mono text-xs tracking-[0.22em] uppercase text-brand-acid font-semibold mb-2">
+                <span
+                  className={`${
+                    isComic
+                      ? "font-mono text-xs tracking-[0.22em] uppercase text-brand-acid font-semibold"
+                      : "text-base font-bold text-brand-paper"
+                  } mb-2`}
+                >
                   {siteConfig.about.video.placeholderTitle}
                 </span>
                 <p className="text-sm md:text-base text-brand-paper/65 max-w-[46ch] font-normal leading-relaxed">

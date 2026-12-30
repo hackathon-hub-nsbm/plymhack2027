@@ -3,7 +3,8 @@
 import gsap from "gsap";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { type PartnerSlot, siteConfig } from "@/data/site";
+import type { PartnerSlot } from "@/data/site";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useSiteMedia } from "./SiteMediaProvider";
 
 interface ActiveSponsor extends PartnerSlot {
@@ -181,6 +182,7 @@ function SponsorSlotStrip({ sponsors }: { sponsors: ActiveSponsor[] }) {
 }
 
 export function PartnersSection() {
+  const siteConfig = useSiteConfig();
   const { assets } = useSiteMedia();
   const sectionRef = useRef<HTMLElement | null>(null);
 
@@ -276,97 +278,47 @@ export function PartnersSection() {
 
         <div className="pt-10 md:pt-12 flex flex-col gap-8 sm:gap-10">
           <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12 md:gap-16">
-            <div className="partners-uni-logo">
-              <a
-                href="https://www.plymouth.ac.uk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="University of Plymouth"
-                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
-              >
-                <Image
-                  src={siteConfig.logos.plymouthDark}
-                  alt="University of Plymouth"
-                  width={866}
-                  height={179}
-                  className="h-10 sm:h-12 md:h-14 w-auto select-none"
-                />
-              </a>
-            </div>
-
-            <div className="partners-uni-logo">
-              <a
-                href="https://www.nsbm.ac.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="NSBM Green University Town"
-                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
-              >
-                <Image
-                  src={siteConfig.logos.nsbmDark}
-                  alt="NSBM Green University Town"
-                  width={448}
-                  height={202}
-                  className="h-14 sm:h-16 md:h-[74px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none"
-                />
-              </a>
-            </div>
+            {siteConfig.partners.topRow.map((uni) => (
+              <div key={uni.name} className="partners-uni-logo">
+                <a
+                  href={uni.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={uni.name}
+                  className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
+                >
+                  <Image
+                    src={uni.src}
+                    alt={uni.name}
+                    width={uni.width}
+                    height={uni.height}
+                    className={uni.className}
+                  />
+                </a>
+              </div>
+            ))}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-7 sm:gap-x-12 sm:gap-y-8 md:gap-x-14">
-            <div className="partners-uni-logo">
-              <a
-                href="https://new.deltauniv.edu.eg"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Delta University for Science and Technology"
-                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
-              >
-                <Image
-                  src={siteConfig.logos.deltaUniversity}
-                  alt="Delta University for Science and Technology"
-                  width={2777}
-                  height={589}
-                  className="h-11 sm:h-[54px] md:h-[60px] w-auto select-none"
-                />
-              </a>
-            </div>
-
-            <div className="partners-uni-logo">
-              <a
-                href="https://peninsulacollege.edu.my"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Peninsula College"
-                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
-              >
-                <Image
-                  src={siteConfig.logos.peninsulaCollege}
-                  alt="Peninsula College"
-                  width={937}
-                  height={193}
-                  className="h-9 sm:h-11 md:h-[52px] w-auto select-none"
-                />
-              </a>
-            </div>
-
-            <div className="partners-uni-logo">
-              <a
-                href="https://uol.edu.pk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="The University of Lahore"
-                className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
-              >
-                <Image
-                  src={siteConfig.logos.universityOfLahore}
-                  alt="The University of Lahore"
-                  width={190}
-                  height={81}
-                  className="h-11 sm:h-[54px] md:h-[62px] w-auto select-none"
-                />
-              </a>
-            </div>
+            {siteConfig.partners.secondaryRow.map((uni) => (
+              <div key={uni.name} className="partners-uni-logo">
+                <a
+                  href={uni.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={uni.name}
+                  className="block rounded-lg opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
+                >
+                  <Image
+                    src={uni.src}
+                    alt={uni.name}
+                    width={uni.width}
+                    height={uni.height}
+                    className={uni.className}
+                  />
+                </a>
+              </div>
+            ))}
           </div>
         </div>
 

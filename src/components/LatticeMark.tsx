@@ -153,7 +153,11 @@ export function LatticeMark({
         <path
           key={diamond.id}
           d={diamond.d}
-          stroke={diamond.tone === "green" ? "#2EA854" : "#EEF2E8"}
+          stroke={
+            diamond.tone === "green"
+              ? "var(--lattice-accent, #2EA854)"
+              : "var(--lattice-ink, #EEF2E8)"
+          }
           strokeWidth="6.8"
           strokeMiterlimit="10"
           pathLength={animated ? 1 : undefined}

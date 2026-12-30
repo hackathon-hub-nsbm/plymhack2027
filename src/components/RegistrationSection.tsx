@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/data/site";
 import {
   DEVPOST_SUBMISSION_URL,
   isValidEmail,
@@ -15,6 +14,7 @@ import {
   type PublicTeam,
   type TeamMember,
 } from "@/lib/registration";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useSiteMedia } from "./SiteMediaProvider";
 import { useTeamSession } from "./TeamSessionProvider";
 
@@ -106,16 +106,23 @@ function getInputClass(hasError: boolean, extra = ""): string {
 const LABEL_CLASS =
   "block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-paper/70 mb-2";
 
-const FIELD_ERROR_CLASS = "mt-1.5 text-xs font-medium text-[#f2787c]";
+const FIELD_ERROR_CLASS =
+  "mt-1.5 text-xs font-medium text-[var(--color-error-text)]";
 
 export function RegistrationSection() {
+  const siteConfig = useSiteConfig();
+  const isComic = siteConfig.themeMode === "comic";
   const { assets } = useSiteMedia();
-  const bgUrl = assets[siteConfig.registration.bgAssetKey];
-  const dossierUrl = assets[siteConfig.registration.dossierAssetKey];
-  const accentTopRightUrl =
-    assets[siteConfig.registration.accentTopRightAssetKey];
-  const accentBottomLeftUrl =
-    assets[siteConfig.registration.accentBottomLeftAssetKey];
+  const bgUrl = isComic ? assets[siteConfig.registration.bgAssetKey] : null;
+  const dossierUrl = isComic
+    ? assets[siteConfig.registration.dossierAssetKey]
+    : null;
+  const accentTopRightUrl = isComic
+    ? assets[siteConfig.registration.accentTopRightAssetKey]
+    : null;
+  const accentBottomLeftUrl = isComic
+    ? assets[siteConfig.registration.accentBottomLeftAssetKey]
+    : null;
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const [parallaxOffset, setParallaxOffset] = useState(0);
@@ -137,7 +144,9 @@ export function RegistrationSection() {
   const [resendCooldown, setResendCooldown] = useState(0);
 
   const [teamName, setTeamName] = useState("");
-  const [university, setUniversity] = useState("");
+  const [university, setUniversity] = useState(
+    siteConfig.registration.defaultUniversity,
+  );
   const [members, setMembers] = useState<DraftMember[]>(() =>
     createInitialMembers(""),
   );
@@ -402,6 +411,7 @@ export function RegistrationSection() {
         body: JSON.stringify({
           teamName,
           university,
+          country: siteConfig.country,
           members: buildMembersPayload(members, pendingVerifiedEmail),
         }),
       });
@@ -428,7 +438,7 @@ export function RegistrationSection() {
         data.devpostUrl || DEVPOST_SUBMISSION_URL,
       );
       setTeamName("");
-      setUniversity("");
+      setUniversity(siteConfig.registration.defaultUniversity);
       setMembers(createInitialMembers(""));
       setNoticeMessage(
         data.emailSent === false
@@ -648,26 +658,30 @@ export function RegistrationSection() {
         </div>
       ) : null}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] riddler-halftone opacity-55"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 top-1/3 z-[1] w-[420px] h-[420px] rounded-full blur-[120px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(34, 154, 72, 0.22) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-1/4 z-[1] w-[360px] h-[360px] rounded-full blur-[120px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(137, 217, 87, 0.12) 0%, transparent 70%)",
-        }}
-      />
+      {isComic ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] riddler-halftone opacity-55"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-24 top-1/3 z-[1] w-[420px] h-[420px] rounded-full blur-[120px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(34, 154, 72, 0.22) 0%, transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-24 bottom-1/4 z-[1] w-[360px] h-[360px] rounded-full blur-[120px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(137, 217, 87, 0.12) 0%, transparent 70%)",
+            }}
+          />
+        </>
+      ) : null}
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-center mb-10 md:mb-12">
@@ -725,24 +739,30 @@ export function RegistrationSection() {
             </div>
           ) : null}
 
-          <div className="relative w-full rounded-2xl p-[1px]">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-2xl bg-gradient-to-b from-brand-acid/35 via-brand-emerald/15 to-brand-paper/5 pointer-events-none"
-            />
+          <div className="registration-frame relative w-full rounded-2xl p-[1px]">
+            {isComic ? (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 rounded-2xl bg-gradient-to-b from-brand-acid/35 via-brand-emerald/15 to-brand-paper/5 pointer-events-none"
+              />
+            ) : null}
 
-            <div className="relative rounded-[15px] bg-brand-black/92 backdrop-blur-3xl overflow-hidden border border-brand-acid/20 shadow-[var(--shadow-elevated)]">
+            <div className="registration-card relative rounded-[15px] bg-brand-black/92 backdrop-blur-3xl overflow-hidden border border-brand-acid/20 shadow-[var(--shadow-elevated)]">
               <div
                 className={
-                  showCompactDossier || status === "loading"
+                  showCompactDossier || (status === "loading" && isComic)
                     ? "grid grid-cols-1 lg:grid-cols-12"
                     : ""
                 }
               >
                 {status === "loading" ? (
                   <>
-                    <div className="hidden lg:block lg:col-span-5 border-r border-brand-acid/15 bg-brand-panel/50 min-h-[400px] animate-pulse" />
-                    <div className="lg:col-span-7 flex flex-col">
+                    {isComic ? (
+                      <div className="hidden lg:block lg:col-span-5 border-r border-brand-acid/15 bg-brand-panel/50 min-h-[400px] animate-pulse" />
+                    ) : null}
+                    <div
+                      className={`${isComic ? "lg:col-span-7" : ""} flex flex-col`}
+                    >
                       <div className="px-6 py-4 border-b border-brand-acid/12 bg-brand-panel/55 flex justify-center">
                         <div className="h-9 w-52 rounded-full bg-brand-black/60 animate-pulse" />
                       </div>
@@ -1129,7 +1149,7 @@ export function RegistrationSection() {
                                                     ),
                                                   )
                                                 }
-                                                className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2787c] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid rounded"
+                                                className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-error-text)] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid rounded"
                                               >
                                                 Remove 4th member
                                               </button>
@@ -1271,7 +1291,10 @@ export function RegistrationSection() {
                                                 id={`edit-m-wa-${index}`}
                                                 type="tel"
                                                 required
-                                                placeholder="+94 77 418 2930"
+                                                placeholder={
+                                                  siteConfig.registration
+                                                    .placeholders.whatsapp
+                                                }
                                                 value={member.whatsapp}
                                                 aria-invalid={Boolean(
                                                   fieldErrors[waErrKey],
@@ -1407,7 +1430,10 @@ export function RegistrationSection() {
                                 type="email"
                                 required
                                 autoComplete="email"
-                                placeholder="kavindu@nsbm.ac.lk"
+                                placeholder={
+                                  siteConfig.registration.placeholders
+                                    .leaderEmail
+                                }
                                 value={loginEmail}
                                 aria-invalid={Boolean(
                                   fieldErrors["login-email"],
@@ -1457,7 +1483,9 @@ export function RegistrationSection() {
                                 type="text"
                                 required
                                 autoComplete="off"
-                                placeholder="PH27-7X4K2"
+                                placeholder={
+                                  siteConfig.registration.placeholders.teamCode
+                                }
                                 value={loginCode}
                                 aria-invalid={Boolean(
                                   fieldErrors["login-code"],
@@ -1680,7 +1708,10 @@ export function RegistrationSection() {
                                       type="email"
                                       required
                                       autoComplete="email"
-                                      placeholder="kavindu@nsbm.ac.lk"
+                                      placeholder={
+                                        siteConfig.registration.placeholders
+                                          .leaderEmail
+                                      }
                                       value={emailInput}
                                       aria-invalid={Boolean(
                                         fieldErrors["leader-email-start"],
@@ -1770,7 +1801,10 @@ export function RegistrationSection() {
                                       required
                                       minLength={2}
                                       maxLength={60}
-                                      placeholder="Example: Plymouth Devs"
+                                      placeholder={
+                                        siteConfig.registration.placeholders
+                                          .teamName
+                                      }
                                       value={teamName}
                                       aria-invalid={Boolean(
                                         fieldErrors["reg-teamName"],
@@ -1821,7 +1855,10 @@ export function RegistrationSection() {
                                       required
                                       minLength={2}
                                       maxLength={120}
-                                      placeholder="Example: NSBM Green University"
+                                      placeholder={
+                                        siteConfig.registration.placeholders
+                                          .university
+                                      }
                                       value={university}
                                       aria-invalid={Boolean(
                                         fieldErrors["reg-university"],
@@ -1893,7 +1930,7 @@ export function RegistrationSection() {
                                                   ),
                                                 )
                                               }
-                                              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#f2787c] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid rounded"
+                                              className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--color-error-text)] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid rounded"
                                             >
                                               Remove 4th member
                                             </button>
@@ -1914,7 +1951,10 @@ export function RegistrationSection() {
                                               required
                                               minLength={2}
                                               maxLength={80}
-                                              placeholder="Full name"
+                                              placeholder={
+                                                siteConfig.registration
+                                                  .placeholders.memberName
+                                              }
                                               value={member.name}
                                               aria-invalid={Boolean(
                                                 fieldErrors[nameErrKey],
@@ -1975,7 +2015,10 @@ export function RegistrationSection() {
                                               type="email"
                                               required
                                               readOnly={isLeader}
-                                              placeholder="amaya@plymouth.ac.uk"
+                                              placeholder={
+                                                siteConfig.registration
+                                                  .placeholders.memberEmail
+                                              }
                                               value={
                                                 isLeader
                                                   ? pendingVerifiedEmail
@@ -2043,7 +2086,10 @@ export function RegistrationSection() {
                                               id={`reg-wa-${index}`}
                                               type="tel"
                                               required
-                                              placeholder="+94 77 418 2930"
+                                              placeholder={
+                                                siteConfig.registration
+                                                  .placeholders.whatsapp
+                                              }
                                               value={member.whatsapp}
                                               aria-invalid={Boolean(
                                                 fieldErrors[waErrKey],

@@ -2,10 +2,18 @@
 
 import gsap from "gsap";
 import Image from "next/image";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/data/site";
+import {
+  type CSSProperties,
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useSiteMedia } from "./SiteMediaProvider";
 import { useTeamSession } from "./TeamSessionProvider";
+import { CountryHeroBackdrop } from "./themes/CountrySlots";
 
 interface HeroCharItem {
   id: string;
@@ -18,10 +26,6 @@ function toHeroChars(prefix: string, text: string): HeroCharItem[] {
     char,
   }));
 }
-
-const HERO_LINE1_CHARS = toHeroChars("l1", siteConfig.hero.line1);
-const HERO_LINE2_CHARS = toHeroChars("l2", siteConfig.hero.line2);
-const HERO_LINE3_CHARS = toHeroChars("l3", siteConfig.hero.line3);
 
 const VOLUMETRIC_RAYS = [
   {
@@ -88,10 +92,25 @@ const HERO_FLECKS = [
 ];
 
 export function HeroSection() {
+  const siteConfig = useSiteConfig();
+  const isComic = siteConfig.themeMode === "comic";
   const { assets } = useSiteMedia();
   const { status } = useTeamSession();
-  const bgUrl = assets[siteConfig.hero.bgAssetKey];
-  const frontUrl = assets[siteConfig.hero.frontAssetKey];
+  const bgUrl = isComic ? assets[siteConfig.hero.bgAssetKey] : null;
+  const frontUrl = isComic ? assets[siteConfig.hero.frontAssetKey] : null;
+
+  const heroLine1Chars = useMemo(
+    () => toHeroChars("l1", siteConfig.hero.line1),
+    [siteConfig.hero.line1],
+  );
+  const heroLine2Chars = useMemo(
+    () => toHeroChars("l2", siteConfig.hero.line2),
+    [siteConfig.hero.line2],
+  );
+  const heroLine3Chars = useMemo(
+    () => toHeroChars("l3", siteConfig.hero.line3),
+    [siteConfig.hero.line3],
+  );
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -109,6 +128,7 @@ export function HeroSection() {
   }, []);
 
   useEffect(() => {
+    if (!isComic) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -181,7 +201,7 @@ export function HeroSection() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
-  }, []);
+  }, [isComic]);
 
   useEffect(() => {
     const root = sectionRef.current;
@@ -261,151 +281,158 @@ export function HeroSection() {
       id="hero"
       aria-label="PlymHack 2027 overview"
       ref={sectionRef}
-      className="relative z-[1] w-full min-h-dvh overflow-hidden bg-brand-black riddler-pinstripe"
+      className={`relative z-[1] w-full min-h-dvh overflow-hidden bg-brand-black ${
+        isComic ? "riddler-pinstripe" : "hero-university"
+      }`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] riddler-halftone opacity-70"
-      />
+      {isComic ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] riddler-halftone opacity-70"
+          />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center overflow-hidden"
-      >
-        <div
-          className="w-[520px] h-[520px] md:w-[760px] md:h-[760px] rounded-full blur-[130px] opacity-35"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(34, 154, 72, 0.42) 0%, rgba(137, 217, 87, 0.12) 45%, transparent 72%)",
-          }}
-        />
-      </div>
-
-      <div className="absolute inset-0 z-[2] overflow-hidden">
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full block"
-        />
-      </div>
-
-      <div
-        className="absolute inset-0 z-[3] origin-center overflow-hidden will-change-transform"
-        style={{
-          transform: `translate3d(0, ${bgShiftY}px, 0) scale(${bgScale})`,
-        }}
-      >
-        <div className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full origin-center -translate-x-1/2">
-          {bgUrl ? (
-            <Image
-              src={bgUrl}
-              alt=""
-              fill
-              priority
-              className="object-cover object-center translate-y-[8%] scale-[1.09]"
-              sizes="100vw"
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center overflow-hidden"
+          >
+            <div
+              className="w-[520px] h-[520px] md:w-[760px] md:h-[760px] rounded-full blur-[130px] opacity-35"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(34, 154, 72, 0.42) 0%, rgba(137, 217, 87, 0.12) 45%, transparent 72%)",
+              }}
             />
-          ) : (
+          </div>
+
+          <div className="absolute inset-0 z-[2] overflow-hidden">
+            <canvas
+              ref={canvasRef}
+              className="absolute inset-0 w-full h-full block"
+            />
+          </div>
+
+          <div
+            className="absolute inset-0 z-[3] origin-center overflow-hidden will-change-transform"
+            style={{
+              transform: `translate3d(0, ${bgShiftY}px, 0) scale(${bgScale})`,
+            }}
+          >
+            <div className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full origin-center -translate-x-1/2">
+              {bgUrl ? (
+                <Image
+                  src={bgUrl}
+                  alt=""
+                  fill
+                  priority
+                  className="object-cover object-center translate-y-[8%] scale-[1.09]"
+                  sizes="100vw"
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+                >
+                  <span
+                    className="font-display font-black leading-none text-brand-emerald/[0.07]"
+                    style={{ fontSize: "clamp(24rem, 58vw, 48rem)" }}
+                  >
+                    ?
+                  </span>
+                </div>
+              )}
+
+              <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+                <div className="absolute inset-0 bg-gradient-to-b from-brand-black/30 via-brand-panel/25 to-brand-black/90 z-10 mix-blend-multiply" />
+
+                <div className="absolute inset-0 z-20 overflow-hidden mix-blend-screen [perspective:1000px]">
+                  {VOLUMETRIC_RAYS.map((ray) => (
+                    <div
+                      key={ray.left}
+                      className="hero-ray absolute top-[-20%] origin-top h-[150dvh]"
+                      style={
+                        {
+                          left: ray.left,
+                          width: `${ray.width}px`,
+                          background:
+                            "linear-gradient(rgba(137, 217, 87, 0.14) 0%, rgba(34, 154, 72, 0.03) 60%, transparent 100%)",
+                          "--ray-from": ray.from,
+                          "--ray-to": ray.to,
+                          "--ray-duration": ray.duration,
+                          "--ray-delay": ray.delay,
+                        } as CSSProperties
+                      }
+                    />
+                  ))}
+                </div>
+
+                <div className="absolute inset-0 z-30 overflow-hidden">
+                  {HERO_FLECKS.map((fleck) => (
+                    <div
+                      key={`${fleck.left}-${fleck.delay}`}
+                      className="hero-particle absolute bottom-[-20px] rotate-45 bg-brand-paper/35"
+                      style={
+                        {
+                          left: fleck.left,
+                          width: `${fleck.size}px`,
+                          height: `${fleck.size}px`,
+                          "--p-duration": fleck.duration,
+                          "--p-delay": fleck.delay,
+                          "--drift-x": fleck.driftX,
+                        } as CSSProperties
+                      }
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[4] pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(ellipse 62% 58% at 50% 48%, rgba(6,10,7,0.08) 0%, rgba(6,10,7,0.78) 100%), linear-gradient(to bottom, rgba(6,10,7,0.52) 0%, rgba(13,25,16,0.18) 46%, rgba(6,10,7,0.92) 100%)",
+            }}
+          />
+
+          {frontUrl ? (
             <div
               aria-hidden="true"
-              className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+              className="absolute inset-0 z-20 pointer-events-none overflow-hidden opacity-85"
             >
-              <span
-                className="font-display font-black leading-none text-brand-emerald/[0.07]"
-                style={{ fontSize: "clamp(24rem, 58vw, 48rem)" }}
-              >
-                ?
-              </span>
-            </div>
-          )}
-
-          <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-            <div className="absolute inset-0 bg-gradient-to-b from-brand-black/30 via-brand-panel/25 to-brand-black/90 z-10 mix-blend-multiply" />
-
-            <div className="absolute inset-0 z-20 overflow-hidden mix-blend-screen [perspective:1000px]">
-              {VOLUMETRIC_RAYS.map((ray) => (
+              <div className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full origin-center -translate-x-1/2">
                 <div
-                  key={ray.left}
-                  className="hero-ray absolute top-[-20%] origin-top h-[150dvh]"
-                  style={
-                    {
-                      left: ray.left,
-                      width: `${ray.width}px`,
-                      background:
-                        "linear-gradient(rgba(137, 217, 87, 0.14) 0%, rgba(34, 154, 72, 0.03) 60%, transparent 100%)",
-                      "--ray-from": ray.from,
-                      "--ray-to": ray.to,
-                      "--ray-duration": ray.duration,
-                      "--ray-delay": ray.delay,
-                    } as CSSProperties
-                  }
-                />
-              ))}
+                  className="absolute inset-0 origin-center will-change-transform"
+                  style={{
+                    transform: `translate3d(0, ${frontShiftY}px, 0) scale(${frontScale})`,
+                  }}
+                >
+                  <Image
+                    src={frontUrl}
+                    alt=""
+                    fill
+                    priority
+                    className="object-cover object-center"
+                    sizes="100vw"
+                  />
+                </div>
+              </div>
             </div>
+          ) : null}
 
-            <div className="absolute inset-0 z-30 overflow-hidden">
-              {HERO_FLECKS.map((fleck) => (
-                <div
-                  key={`${fleck.left}-${fleck.delay}`}
-                  className="hero-particle absolute bottom-[-20px] rotate-45 bg-brand-paper/35"
-                  style={
-                    {
-                      left: fleck.left,
-                      width: `${fleck.size}px`,
-                      height: `${fleck.size}px`,
-                      "--p-duration": fleck.duration,
-                      "--p-delay": fleck.delay,
-                      "--drift-x": fleck.driftX,
-                    } as CSSProperties
-                  }
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 z-[4] pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(ellipse 62% 58% at 50% 48%, rgba(6,10,7,0.08) 0%, rgba(6,10,7,0.78) 100%), linear-gradient(to bottom, rgba(6,10,7,0.52) 0%, rgba(13,25,16,0.18) 46%, rgba(6,10,7,0.92) 100%)",
-        }}
-      />
-
-      {frontUrl ? (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 z-20 pointer-events-none overflow-hidden opacity-85"
-        >
-          <div className="absolute inset-y-0 left-1/2 w-[140vw] md:w-full origin-center -translate-x-1/2">
-            <div
-              className="absolute inset-0 origin-center will-change-transform"
-              style={{
-                transform: `translate3d(0, ${frontShiftY}px, 0) scale(${frontScale})`,
-              }}
-            >
-              <Image
-                src={frontUrl}
-                alt=""
-                fill
-                priority
-                className="object-cover object-center"
-                sizes="100vw"
-              />
-            </div>
-          </div>
-        </div>
-      ) : null}
-
-      <div
-        aria-hidden="true"
-        className="absolute left-0 right-0 -bottom-5 h-[clamp(220px,40dvh,420px)] z-20 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(to bottom, transparent 0%, rgba(6, 10, 7, 0.25) 20%, rgba(6, 10, 7, 0.78) 60%, #060a07 100%)",
-        }}
-      />
+          <div
+            aria-hidden="true"
+            className="absolute left-0 right-0 -bottom-5 h-[clamp(220px,40dvh,420px)] z-20 pointer-events-none"
+            style={{
+              background: "var(--hero-bottom-fade)",
+            }}
+          />
+        </>
+      ) : (
+        <CountryHeroBackdrop country={siteConfig.country} />
+      )}
 
       <div className="relative z-30 flex min-h-dvh w-full flex-col items-center justify-between pt-28 sm:pt-[clamp(108px,13dvh,148px)] pb-[clamp(24px,4dvh,44px)]">
         <div
@@ -426,7 +453,7 @@ export function HeroSection() {
                 fontSize: "clamp(1.85rem, min(6.2vw, 7.4vh), 3.75rem)",
               }}
             >
-              {HERO_LINE1_CHARS.map((item) => (
+              {heroLine1Chars.map((item) => (
                 <span
                   key={item.id}
                   className="hero-char inline-block will-change-transform"
@@ -442,13 +469,12 @@ export function HeroSection() {
                 fontSize: "clamp(1.85rem, min(6.2vw, 7.4vh), 3.75rem)",
               }}
             >
-              {HERO_LINE2_CHARS.map((item) => (
+              {heroLine2Chars.map((item) => (
                 <span
                   key={item.id}
-                  className="hero-char inline-block will-change-transform"
+                  className="hero-char hero-line2-char inline-block will-change-transform"
                   style={{
-                    background:
-                      "linear-gradient(180deg, #a6ec72 0%, #89d957 46%, #229a48 100%)",
+                    background: "var(--hero-line2-gradient)",
                     WebkitBackgroundClip: "text",
                     backgroundClip: "text",
                     WebkitTextFillColor: "transparent",
@@ -465,11 +491,15 @@ export function HeroSection() {
                 fontSize: "clamp(1.85rem, min(6.2vw, 7.4vh), 3.75rem)",
               }}
             >
-              {HERO_LINE3_CHARS.map((item) => (
+              {heroLine3Chars.map((item) => (
                 <span
                   key={item.id}
                   className="hero-char inline-block will-change-transform"
-                  style={item.char === "." ? { color: "#89d957" } : undefined}
+                  style={
+                    item.char === "."
+                      ? { color: "var(--hero-period-color)" }
+                      : undefined
+                  }
                 >
                   {item.char === " " ? "\u00A0" : item.char}
                 </span>
@@ -478,46 +508,44 @@ export function HeroSection() {
           </h1>
 
           <div className="flex w-full max-w-4xl flex-col items-center gap-2.5 sm:gap-3.5 px-5">
-            <span className="hero-org-item font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-brand-paper/50 text-center">
+            <span
+              className={`hero-org-item text-brand-paper/50 text-center ${
+                isComic
+                  ? "font-mono text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase"
+                  : "text-[13px] font-medium tracking-normal"
+              }`}
+            >
               {siteConfig.hero.organizersLabel}
             </span>
             <div className="flex w-full items-center justify-center gap-4 sm:gap-8 md:gap-12">
-              <a
-                href="https://www.plymouth.ac.uk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="University of Plymouth"
-                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_6px_24px_rgba(3,8,5,0.85)] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
-              >
-                <Image
-                  src={siteConfig.logos.plymouthDark}
-                  alt="University of Plymouth"
-                  width={866}
-                  height={179}
-                  priority
-                  className="h-[34px] sm:h-[48px] md:h-[54px] lg:h-[60px] xl:h-[74px] w-auto select-none"
-                />
-              </a>
-              <span
-                aria-hidden="true"
-                className="hero-org-item w-px h-9 sm:h-12 md:h-14 xl:h-16 shrink-0 bg-gradient-to-b from-transparent via-brand-acid/45 to-transparent"
-              />
-              <a
-                href="https://www.nsbm.ac.lk"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="NSBM Green University Town"
-                className="hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] drop-shadow-[0_6px_24px_rgba(3,8,5,0.85)] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
-              >
-                <Image
-                  src={siteConfig.logos.nsbmDark}
-                  alt="NSBM Green University Town"
-                  width={448}
-                  height={202}
-                  priority
-                  className="h-[46px] sm:h-[64px] md:h-[72px] lg:h-[80px] xl:h-[96px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none"
-                />
-              </a>
+              {siteConfig.hero.organizers.map((org, idx) => (
+                <Fragment key={org.name}>
+                  {idx > 0 ? (
+                    <span
+                      aria-hidden="true"
+                      className="hero-org-item hero-org-divider w-px h-9 sm:h-12 md:h-14 xl:h-16 shrink-0 bg-gradient-to-b from-transparent via-brand-acid/45 to-transparent"
+                    />
+                  ) : null}
+                  <a
+                    href={org.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={org.name}
+                    className={`hero-org-item opacity-95 hover:opacity-100 transition-transform duration-300 hover:scale-[1.02] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid ${
+                      isComic ? "drop-shadow-[0_6px_24px_rgba(3,8,5,0.85)]" : ""
+                    }`}
+                  >
+                    <Image
+                      src={org.src}
+                      alt={org.name}
+                      width={org.width}
+                      height={org.height}
+                      priority
+                      className={org.className}
+                    />
+                  </a>
+                </Fragment>
+              ))}
             </div>
           </div>
         </div>
@@ -528,19 +556,27 @@ export function HeroSection() {
             opacity: contentOpacity,
           }}
         >
-          <div className="border-t border-brand-acid/15 pt-5 md:pt-6 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-5 md:gap-8">
+          <div
+            className={`border-t border-brand-acid/15 pt-5 md:pt-6 grid grid-cols-1 items-center gap-5 md:gap-8 ${
+              isComic
+                ? "md:grid-cols-[1fr_auto_1fr]"
+                : "md:grid-cols-[1fr_auto]"
+            }`}
+          >
             <p className="hero-bottom-item text-center md:text-left max-w-[44ch] mx-auto md:mx-0 leading-relaxed text-[0.92rem] md:text-[0.98rem] font-normal text-brand-paper/75">
               {siteConfig.hero.subtitle}
             </p>
 
-            <div className="hero-bottom-item hidden md:flex flex-col items-center gap-1.5">
-              <span className="font-mono text-[10px] tracking-[0.22em] text-brand-paper/40 uppercase font-medium">
-                {siteConfig.hero.scrollLabel}
-              </span>
-              <div className="flex justify-center w-[22px] h-[36px] border-[1.5px] border-brand-acid/35 rounded-full pt-[5px]">
-                <div className="scroll-dot size-1 rounded-full bg-brand-acid shrink-0" />
+            {isComic ? (
+              <div className="hero-bottom-item hidden md:flex flex-col items-center gap-1.5">
+                <span className="font-mono text-[10px] tracking-[0.22em] text-brand-paper/40 uppercase font-medium">
+                  {siteConfig.hero.scrollLabel}
+                </span>
+                <div className="flex justify-center w-[22px] h-[36px] border-[1.5px] border-brand-acid/35 rounded-full pt-[5px]">
+                  <div className="scroll-dot size-1 rounded-full bg-brand-acid shrink-0" />
+                </div>
               </div>
-            </div>
+            ) : null}
 
             <div className="hero-bottom-item flex items-center justify-center md:justify-end relative z-30">
               <a
@@ -586,14 +622,16 @@ export function HeroSection() {
               </a>
             </div>
 
-            <div className="hero-bottom-item flex md:hidden flex-col items-center gap-1.5 pt-1">
-              <span className="font-mono text-[10px] tracking-[0.22em] text-brand-paper/40 uppercase font-medium">
-                {siteConfig.hero.scrollLabel}
-              </span>
-              <div className="flex justify-center w-[22px] h-[36px] border-[1.5px] border-brand-acid/35 rounded-full pt-[5px]">
-                <div className="scroll-dot size-1 rounded-full bg-brand-acid shrink-0" />
+            {isComic ? (
+              <div className="hero-bottom-item flex md:hidden flex-col items-center gap-1.5 pt-1">
+                <span className="font-mono text-[10px] tracking-[0.22em] text-brand-paper/40 uppercase font-medium">
+                  {siteConfig.hero.scrollLabel}
+                </span>
+                <div className="flex justify-center w-[22px] h-[36px] border-[1.5px] border-brand-acid/35 rounded-full pt-[5px]">
+                  <div className="scroll-dot size-1 rounded-full bg-brand-acid shrink-0" />
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
         </div>
       </div>

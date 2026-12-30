@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { type AiPromptItem, siteConfig } from "@/data/site";
+import type { AiPromptItem } from "@/data/site";
+import { useSiteConfig } from "./SiteConfigProvider";
 
 interface ChatMessage {
   id: string;
@@ -24,6 +25,8 @@ const INITIAL_MESSAGES: ChatMessage[] = [
 ];
 
 export function AskAiSection() {
+  const siteConfig = useSiteConfig();
+  const isComic = siteConfig.themeMode === "comic";
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
@@ -70,7 +73,10 @@ export function AskAiSection() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ messages: payloadMessages }),
+        body: JSON.stringify({
+          messages: payloadMessages,
+          country: siteConfig.country,
+        }),
       });
 
       const data = (await response.json().catch(() => null)) as {
@@ -81,7 +87,7 @@ export function AskAiSection() {
       if (!response.ok || !data?.reply) {
         const errorText =
           data?.error ||
-          "Enigma AI could not answer right now. Try again in a moment.";
+          `${siteConfig.askAi.headerTitle} could not answer right now. Try again in a moment.`;
         setMessages((prev) => [
           ...prev,
           {
@@ -108,7 +114,7 @@ export function AskAiSection() {
         {
           id: `err-${Date.now()}`,
           role: "assistant",
-          text: "Could not reach Enigma AI. Check your connection and try again.",
+          text: `Could not reach ${siteConfig.askAi.headerTitle}. Check your connection and try again.`,
           isError: true,
         },
       ]);
@@ -140,22 +146,26 @@ export function AskAiSection() {
       id="ask-ai"
       className="relative w-full bg-brand-black pt-16 pb-20 md:pt-24 md:pb-32 overflow-hidden z-10"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[12%] top-[55%] w-[360px] h-[360px] rounded-full blur-[110px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(34, 154, 72, 0.24) 0%, transparent 70%)",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[12%] top-[45%] w-[320px] h-[320px] rounded-full blur-[110px]"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(137, 217, 87, 0.12) 0%, transparent 70%)",
-        }}
-      />
+      {isComic ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[12%] top-[55%] w-[360px] h-[360px] rounded-full blur-[110px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(34, 154, 72, 0.24) 0%, transparent 70%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-[12%] top-[45%] w-[320px] h-[320px] rounded-full blur-[110px]"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(137, 217, 87, 0.12) 0%, transparent 70%)",
+            }}
+          />
+        </>
+      ) : null}
 
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-center mb-10 md:mb-12">
@@ -167,29 +177,66 @@ export function AskAiSection() {
           </p>
         </div>
 
-        <div className="relative w-full max-w-3xl mx-auto rounded-2xl p-[1px] group">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 rounded-2xl bg-gradient-to-b from-brand-acid/30 via-brand-emerald/15 to-transparent opacity-60 pointer-events-none"
-          />
+        <div className="ask-ai-frame relative w-full max-w-3xl mx-auto rounded-2xl p-[1px] group">
+          {isComic ? (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-2xl bg-gradient-to-b from-brand-acid/30 via-brand-emerald/15 to-transparent opacity-60 pointer-events-none"
+            />
+          ) : null}
 
-          <div className="relative rounded-[15px] bg-brand-black/92 backdrop-blur-3xl overflow-hidden border border-brand-acid/20 shadow-[var(--shadow-elevated)] flex flex-col h-[560px] md:h-[640px]">
-            <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-brand-acid/12 bg-brand-panel/55">
+          <div className="ask-ai-shell relative rounded-[15px] bg-brand-black/92 backdrop-blur-3xl overflow-hidden border border-brand-acid/20 shadow-[var(--shadow-elevated)] flex flex-col h-[560px] md:h-[640px]">
+            <div className="ask-ai-header flex items-center justify-between px-5 sm:px-6 py-4 border-b border-brand-acid/12 bg-brand-panel/55">
               <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="siri-orb size-[34px]">
-                  <span className="siri-orb__blob" />
-                  <span className="siri-orb__gloss" />
-                </span>
+                {isComic ? (
+                  <span aria-hidden="true" className="siri-orb size-[34px]">
+                    <span className="siri-orb__blob" />
+                    <span className="siri-orb__gloss" />
+                  </span>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="ask-ai-badge size-[34px] rounded-full bg-brand-emerald text-white flex items-center justify-center shrink-0"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                  </span>
+                )}
                 <div className="flex flex-col">
-                  <span className="font-mono text-sm font-bold text-brand-paper tracking-wider uppercase leading-none">
+                  <span
+                    className={`ask-ai-title ${
+                      isComic
+                        ? "font-mono text-sm font-bold text-brand-paper tracking-wider uppercase"
+                        : "text-sm font-bold text-brand-paper"
+                    } leading-none`}
+                  >
                     {siteConfig.askAi.headerTitle}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-brand-acid/80 mt-1">
-                    <span
-                      aria-hidden="true"
-                      className="size-1.5 rounded-full bg-brand-acid"
-                    />
-                    <span>Booklet assistant</span>
+                  <span
+                    className={`ask-ai-status inline-flex items-center gap-1.5 mt-1 ${
+                      isComic
+                        ? "font-mono text-[10px] tracking-[0.14em] uppercase text-brand-acid/80"
+                        : "text-xs text-brand-paper/65"
+                    }`}
+                  >
+                    {isComic ? (
+                      <span
+                        aria-hidden="true"
+                        className="size-1.5 rounded-full bg-brand-acid"
+                      />
+                    ) : null}
+                    <span>{siteConfig.askAi.assistantStatusLabel}</span>
                   </span>
                 </div>
               </div>
@@ -246,7 +293,7 @@ export function AskAiSection() {
                 if (msg.role === "user") {
                   return (
                     <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[82%] px-4 py-3 rounded-xl rounded-tr-none bg-brand-emerald/25 border border-brand-acid/35 text-brand-paper text-sm font-normal leading-relaxed whitespace-pre-wrap">
+                      <div className="ask-ai-user-bubble max-w-[82%] px-4 py-3 rounded-xl rounded-tr-none bg-brand-emerald/25 border border-brand-acid/35 text-brand-paper text-sm font-normal leading-relaxed whitespace-pre-wrap">
                         {msg.text}
                       </div>
                     </div>
@@ -271,7 +318,9 @@ export function AskAiSection() {
               {isTyping ? (
                 <div className="flex justify-start" role="status">
                   <div className="w-60 px-5 py-4 rounded-xl rounded-tl-none bg-brand-panel/80 border border-brand-acid/25 space-y-2.5">
-                    <span className="sr-only">Enigma AI is responding</span>
+                    <span className="sr-only">
+                      {siteConfig.askAi.headerTitle} is responding
+                    </span>
                     <div className="h-2.5 w-44 rounded bg-brand-acid/25 animate-pulse" />
                     <div className="h-2.5 w-32 rounded bg-brand-acid/18 animate-pulse [animation-delay:150ms]" />
                   </div>
@@ -297,7 +346,7 @@ export function AskAiSection() {
                   type="submit"
                   disabled={isTyping || input.trim().length === 0}
                   aria-label="Send message"
-                  className="w-10 h-10 rounded-full bg-gradient-to-r from-brand-emerald to-brand-acid flex items-center justify-center text-brand-black shrink-0 hover:scale-105 active:scale-95 disabled:opacity-45 disabled:hover:scale-100 disabled:cursor-not-allowed transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid"
+                  className="ask-ai-send-btn w-10 h-10 rounded-full bg-gradient-to-r from-brand-emerald to-brand-acid flex items-center justify-center text-brand-black shrink-0 hover:scale-105 active:scale-95 disabled:opacity-45 disabled:hover:scale-100 disabled:cursor-not-allowed transition-transform cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-acid"
                 >
                   <svg
                     aria-hidden="true"

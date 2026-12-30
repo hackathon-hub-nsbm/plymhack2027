@@ -1,3 +1,7 @@
+import type { CountryCode } from "@/lib/country";
+
+export type ThemeMode = "comic" | "university";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -44,6 +48,24 @@ export interface AwardItem {
   borderRgba: string;
 }
 
+export interface OrganizerLogoItem {
+  name: string;
+  href: string;
+  src: string;
+  width: number;
+  height: number;
+  className: string;
+}
+
+export interface PartnerUniversityItem {
+  name: string;
+  href: string;
+  src: string;
+  width: number;
+  height: number;
+  className: string;
+}
+
 export interface PartnerSlot {
   key: string;
   name: string;
@@ -56,8 +78,24 @@ export interface FaqItem {
   curveY: number;
 }
 
+export interface FaqCampusFact {
+  label: string;
+  value: string;
+}
+
+export interface FaqCampusCard {
+  heading: string;
+  institution: string;
+  location: string;
+  facts: readonly FaqCampusFact[];
+  websiteLabel?: string;
+  websiteHref?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
 export interface SocialItem {
-  name: "instagram" | "linkedin" | "facebook" | "github";
+  name: "instagram" | "linkedin" | "facebook" | "github" | "youtube";
   label: string;
   href: string;
 }
@@ -72,7 +110,181 @@ export interface AiPromptItem {
   question: string;
 }
 
-export const siteConfig = {
+export interface RegistrationPlaceholders {
+  leaderEmail: string;
+  teamCode: string;
+  teamName: string;
+  university: string;
+  memberName: string;
+  memberEmail: string;
+  whatsapp: string;
+}
+
+export const SITE_LOGOS = {
+  plymhack: "/logos/plymhack-lattice.svg",
+  favicon: "/logos/plymhack-favicon.svg",
+  nsbm: "/logos/nsbm-logo.svg",
+  nsbmDark: "/logos/nsbm-logo-dark.svg",
+  plymouth: "/logos/plymouth-logo.svg",
+  plymouthDark: "/logos/plymouth-logo-dark.svg",
+  deltaUniversity: "/logos/delta-university-logo.svg",
+  peninsulaCollege: "/logos/peninsula-college-logo.svg",
+  universityOfLahore: "/logos/uol-logo.svg",
+  hackathonHub: "/logos/hackathon-hub-logo.svg",
+} as const;
+
+export interface SiteConfig {
+  country: CountryCode;
+  countryName: string;
+  basePath: `/${CountryCode}`;
+  themeMode: ThemeMode;
+  showContact: boolean;
+  meta: {
+    title: string;
+    description: string;
+    keywords: readonly string[];
+    siteName: string;
+  };
+  logos: typeof SITE_LOGOS;
+  logoAlt: string;
+  nav: readonly NavItem[];
+  registerCta: {
+    id: string;
+    label: string;
+    portalLabel: string;
+    href: string;
+  };
+  hero: {
+    line1: string;
+    line2: string;
+    line3: string;
+    organizersLabel: string;
+    organizers: readonly OrganizerLogoItem[];
+    subtitle: string;
+    ctaLabel: string;
+    ctaHref: string;
+    portalCtaLabel: string;
+    scrollLabel: string;
+    bgAssetKey: string;
+    frontAssetKey: string;
+  };
+  registration: {
+    heading: string;
+    subtitle: string;
+    portalEyebrow: string;
+    portalHeading: string;
+    portalSubtitle: string;
+    devpostUrl: string;
+    defaultUniversity: string;
+    placeholders: RegistrationPlaceholders;
+    bgAssetKey: string;
+    dossierAssetKey: string;
+    accentTopRightAssetKey: string;
+    accentBottomLeftAssetKey: string;
+  };
+  about: {
+    headingPrefix: string;
+    headingBrand: string;
+    paragraphs: readonly string[];
+    bookletLabel: string;
+    stats: readonly StatItem[];
+    floatingArtifacts: {
+      topLeft: string;
+      topRight: string;
+      bottomCenter: string;
+    };
+    video: {
+      caption: string;
+      placeholderTitle: string;
+      placeholderSubtitle: string;
+    };
+  };
+  criteria: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    items: readonly CriteriaItem[];
+  };
+  timeline: {
+    heading: string;
+    subtitleLine1: string;
+    subtitleLine2: string;
+    skipLabel: string;
+    mountainKey: string;
+    ruinsMidKey: string;
+    ruinsEndKey: string;
+    milestones: readonly TimelineMilestone[];
+  };
+  rewards: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    items: readonly AwardItem[];
+  };
+  marquee: {
+    topRow: readonly string[];
+    bottomRow: readonly string[];
+  };
+  memories: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    ctaPrompt: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
+  oc: {
+    eyebrow: string;
+    heading: string;
+    subtitle: string;
+    bgAssetKey: string;
+    cardBgAssetKeys: readonly string[];
+  };
+  partners: {
+    heading: string;
+    subtitle: string;
+    topRow: readonly PartnerUniversityItem[];
+    secondaryRow: readonly PartnerUniversityItem[];
+    slots: readonly PartnerSlot[];
+  };
+  faq: {
+    eyebrow: string;
+    heading: string;
+    characterAssetKey: string;
+    items: readonly FaqItem[];
+    campusCard?: FaqCampusCard;
+  };
+  askAi: {
+    heading: string;
+    subtitle: string;
+    headerTitle: string;
+    assistantStatusLabel: string;
+    placeholder: string;
+    greetingPrefix: string;
+    greetingBrand: string;
+    greetingSuffix: string;
+    prompts: readonly AiPromptItem[];
+  };
+  footer: {
+    circleAssetKey: string;
+    pillarAssetKey: string;
+    statueAssetKey: string;
+    leftDescription: string;
+    rightDescription: string;
+    copyright: string;
+    showHackathonHubWordmark: boolean;
+    wordmarkText?: string;
+    legalLinks: readonly LegalLinkItem[];
+    socials: readonly SocialItem[];
+  };
+}
+
+export const siteConfig: SiteConfig = {
+  country: "lk",
+  countryName: "Sri Lanka",
+  basePath: "/lk",
+  themeMode: "comic",
+  showContact: true,
   meta: {
     title: "PlymHack 2027 | International inter-university hackathon",
     description:
@@ -88,18 +300,7 @@ export const siteConfig = {
     ],
     siteName: "PlymHack 2027",
   },
-  logos: {
-    plymhack: "/logos/plymhack-lattice.svg",
-    favicon: "/logos/plymhack-favicon.svg",
-    nsbm: "/logos/nsbm-logo.svg",
-    nsbmDark: "/logos/nsbm-logo-dark.svg",
-    plymouth: "/logos/plymouth-logo.svg",
-    plymouthDark: "/logos/plymouth-logo-dark.svg",
-    deltaUniversity: "/logos/delta-university-logo.svg",
-    peninsulaCollege: "/logos/peninsula-college-logo.svg",
-    universityOfLahore: "/logos/uol-logo.svg",
-    hackathonHub: "/logos/hackathon-hub-logo.svg",
-  },
+  logos: SITE_LOGOS,
   logoAlt: "PlymHack 2027 logo",
   nav: [
     { label: "About", href: "#about", id: "about" },
@@ -108,7 +309,7 @@ export const siteConfig = {
     { label: "Memories", href: "#memories", id: "memories" },
     { label: "FAQ", href: "#faq", id: "faq" },
     { label: "Contact", href: "#oc", id: "oc" },
-  ] satisfies NavItem[],
+  ],
   registerCta: {
     id: "register",
     label: "Register",
@@ -120,6 +321,26 @@ export const siteConfig = {
     line2: "inter-university",
     line3: "hackathon.",
     organizersLabel: "Organized by",
+    organizers: [
+      {
+        name: "University of Plymouth",
+        href: "https://www.plymouth.ac.uk",
+        src: SITE_LOGOS.plymouthDark,
+        width: 866,
+        height: 179,
+        className:
+          "h-[34px] sm:h-[48px] md:h-[54px] lg:h-[60px] xl:h-[74px] w-auto select-none",
+      },
+      {
+        name: "NSBM Green University Town",
+        href: "https://www.nsbm.ac.lk",
+        src: SITE_LOGOS.nsbmDark,
+        width: 448,
+        height: 202,
+        className:
+          "h-[46px] sm:h-[64px] md:h-[72px] lg:h-[80px] xl:h-[96px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none",
+      },
+    ],
     subtitle:
       "Teams of 3 to 4 undergraduates across five countries build a working prototype in 24 hours on March 13, 2027.",
     ctaLabel: "Register your team",
@@ -138,6 +359,16 @@ export const siteConfig = {
     portalSubtitle:
       "Use your team code on Devpost or update your team details below.",
     devpostUrl: "https://plymhack-2027.devpost.com/",
+    defaultUniversity: "",
+    placeholders: {
+      leaderEmail: "kavindu@nsbm.ac.lk",
+      teamCode: "PH27-7X4K2",
+      teamName: "Example: Plymouth Devs",
+      university: "Example: NSBM Green University",
+      memberName: "Full name",
+      memberEmail: "amaya@plymouth.ac.uk",
+      whatsapp: "+94 77 418 2930",
+    },
     bgAssetKey: "registration.bg",
     dossierAssetKey: "registration.dossier",
     accentTopRightAssetKey: "registration.accentTopRight",
@@ -168,7 +399,7 @@ export const siteConfig = {
         sublabel: "UK, Sri Lanka, Egypt, Malaysia, and Pakistan",
         featured: true,
       },
-    ] satisfies StatItem[],
+    ],
     floatingArtifacts: {
       topLeft: "about.topLeft",
       topRight: "about.topRight",
@@ -182,7 +413,10 @@ export const siteConfig = {
     },
   },
   criteria: {
+    eyebrow: "Eligibility",
     heading: "Who can compete",
+    subtitle:
+      "Three core requirements apply to every team joining from the UK, Sri Lanka, Egypt, Malaysia, or Pakistan.",
     items: [
       {
         code: "01",
@@ -208,7 +442,7 @@ export const siteConfig = {
         assetKey: "criteria.icon3",
         gridColor: "#1B7A3B28",
       },
-    ] satisfies CriteriaItem[],
+    ],
   },
   timeline: {
     heading: "Event timeline",
@@ -275,9 +509,10 @@ export const siteConfig = {
         bgLeftVw: 179,
         isGrandFinal: true,
       },
-    ] satisfies TimelineMilestone[],
+    ],
   },
   rewards: {
+    eyebrow: "Prizes and recognition",
     heading: "PlymHack 2027 awards",
     subtitle:
       "Top teams win cash prizes and mentorship. We will publish exact prize amounts in the delegate booklet.",
@@ -318,13 +553,14 @@ export const siteConfig = {
         glowRgba: "rgba(198, 131, 86, 0.28)",
         borderRgba: "rgba(198, 131, 86, 0.26)",
       },
-    ] satisfies AwardItem[],
+    ],
   },
   marquee: {
     topRow: ["24 hours", "5 countries", "March 13, 2027", "PlymHack 2027"],
     bottomRow: ["PlymHack 2027", "3 to 4 per team", "Free entry", "24 hours"],
   },
   memories: {
+    eyebrow: "Archive",
     heading: "Past editions",
     subtitle:
       "Photos from previous PlymHack sprints at NSBM Green University and partner campuses.",
@@ -333,6 +569,7 @@ export const siteConfig = {
     ctaHref: "#oc",
   },
   oc: {
+    eyebrow: "Organizing committee",
     heading: "Contact us",
     subtitle:
       "The Hackathon Hub NSBM 2026/27 committee organizes PlymHack 2027 at NSBM Green University. We will publish direct email and phone links here soon.",
@@ -347,12 +584,57 @@ export const siteConfig = {
       "oc.card7",
       "oc.card8",
       "oc.card9",
-    ] as readonly string[],
+    ],
   },
   partners: {
     heading: "Our partners",
     subtitle:
       "The University of Plymouth hosts PlymHack 2027 with its partner universities and event sponsors.",
+    topRow: [
+      {
+        name: "University of Plymouth",
+        href: "https://www.plymouth.ac.uk",
+        src: SITE_LOGOS.plymouthDark,
+        width: 866,
+        height: 179,
+        className: "h-10 sm:h-12 md:h-14 w-auto select-none",
+      },
+      {
+        name: "NSBM Green University Town",
+        href: "https://www.nsbm.ac.lk",
+        src: SITE_LOGOS.nsbmDark,
+        width: 448,
+        height: 202,
+        className:
+          "h-14 sm:h-16 md:h-[74px] w-auto -translate-y-0.5 sm:-translate-y-1 select-none",
+      },
+    ],
+    secondaryRow: [
+      {
+        name: "Delta University for Science and Technology",
+        href: "https://new.deltauniv.edu.eg",
+        src: SITE_LOGOS.deltaUniversity,
+        width: 2777,
+        height: 589,
+        className: "h-11 sm:h-[54px] md:h-[60px] w-auto select-none",
+      },
+      {
+        name: "Peninsula College",
+        href: "https://peninsulacollege.edu.my",
+        src: SITE_LOGOS.peninsulaCollege,
+        width: 937,
+        height: 193,
+        className: "h-9 sm:h-11 md:h-[52px] w-auto select-none",
+      },
+      {
+        name: "The University of Lahore",
+        href: "https://uol.edu.pk",
+        src: SITE_LOGOS.universityOfLahore,
+        width: 190,
+        height: 81,
+        className: "h-11 sm:h-[54px] md:h-[62px] w-auto select-none",
+      },
+    ],
     slots: [
       { key: "partners.slot1", name: "Partner 1" },
       { key: "partners.slot2", name: "Partner 2" },
@@ -360,9 +642,10 @@ export const siteConfig = {
       { key: "partners.slot4", name: "Partner 4" },
       { key: "partners.slot5", name: "Partner 5" },
       { key: "partners.slot6", name: "Partner 6" },
-    ] as readonly PartnerSlot[],
+    ],
   },
   faq: {
+    eyebrow: "Answers",
     heading: "Frequently asked questions",
     characterAssetKey: "faq.character",
     items: [
@@ -408,13 +691,14 @@ export const siteConfig = {
           "Teams in the UK, Sri Lanka, Egypt, Malaysia, and Pakistan compete on a coordinated schedule under one judging panel. We post official schedules and updates on this site and on @hackathonhub.nsbm on Instagram.",
         curveY: -430,
       },
-    ] satisfies FaqItem[],
+    ],
   },
   askAi: {
     heading: "Ask Enigma AI",
     subtitle:
       "Ask questions about PlymHack 2027. Answers come from the official delegate booklet.",
     headerTitle: "Enigma AI",
+    assistantStatusLabel: "Booklet assistant",
     placeholder: "Ask a question about PlymHack 2027",
     greetingPrefix: "Welcome to ",
     greetingBrand: "PlymHack 2027",
@@ -449,7 +733,7 @@ export const siteConfig = {
         label: "Contact",
         question: "How can I contact the organizers?",
       },
-    ] satisfies AiPromptItem[],
+    ],
   },
   footer: {
     circleAssetKey: "footer.circle",
@@ -460,10 +744,11 @@ export const siteConfig = {
     rightDescription:
       "The University of Plymouth organizes PlymHack 2027 across its partner universities. Hackathon Hub NSBM hosts the Sri Lanka site at NSBM Green University.",
     copyright: "© 2027 PlymHack, Hackathon Hub NSBM.",
+    showHackathonHubWordmark: true,
     legalLinks: [
       { label: "Privacy", href: "/privacy" },
       { label: "Terms", href: "/terms" },
-    ] satisfies LegalLinkItem[],
+    ],
     socials: [
       {
         name: "instagram",
@@ -485,6 +770,6 @@ export const siteConfig = {
         label: "GitHub",
         href: "https://github.com/hackathon-hub-nsbm/",
       },
-    ] satisfies SocialItem[],
+    ],
   },
-} as const;
+};

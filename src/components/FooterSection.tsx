@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { type SocialItem, siteConfig } from "@/data/site";
+import type { SocialItem } from "@/data/site";
 import { HackathonHubWordmark } from "./HackathonHubWordmark";
 import { LatticeMark } from "./LatticeMark";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useSiteMedia } from "./SiteMediaProvider";
 
 function SocialIcon({ name }: { name: SocialItem["name"] }) {
@@ -77,17 +78,40 @@ function SocialIcon({ name }: { name: SocialItem["name"] }) {
           <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
         </svg>
       );
+    case "youtube":
+      return (
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+        </svg>
+      );
   }
 }
 
 export function FooterSection() {
+  const siteConfig = useSiteConfig();
+  const isComic = siteConfig.themeMode === "comic";
   const { assets } = useSiteMedia();
-  const circleUrl = assets[siteConfig.footer.circleAssetKey];
-  const pillarUrl = assets[siteConfig.footer.pillarAssetKey];
-  const statueUrl = assets[siteConfig.footer.statueAssetKey];
+  const circleUrl = isComic ? assets[siteConfig.footer.circleAssetKey] : null;
+  const pillarUrl = isComic ? assets[siteConfig.footer.pillarAssetKey] : null;
+  const statueUrl = isComic ? assets[siteConfig.footer.statueAssetKey] : null;
 
   return (
-    <footer className="w-full relative overflow-hidden bg-brand-black border-t border-brand-acid/12 riddler-pinstripe">
+    <footer
+      className={`site-footer w-full relative overflow-hidden bg-brand-black border-t border-brand-acid/12 ${
+        isComic ? "riddler-pinstripe" : ""
+      }`}
+    >
       {circleUrl ? (
         <div
           aria-hidden="true"
@@ -107,14 +131,16 @@ export function FooterSection() {
         </div>
       ) : null}
 
-      <div
-        aria-hidden="true"
-        className="hidden md:block absolute inset-0 pointer-events-none z-[1]"
-        style={{
-          background:
-            "linear-gradient(to right, rgba(6,10,7,0.6) 0%, transparent 24%, transparent 76%, rgba(6,10,7,0.6) 100%)",
-        }}
-      />
+      {isComic ? (
+        <div
+          aria-hidden="true"
+          className="hidden md:block absolute inset-0 pointer-events-none z-[1]"
+          style={{
+            background:
+              "linear-gradient(to right, rgba(6,10,7,0.6) 0%, transparent 24%, transparent 76%, rgba(6,10,7,0.6) 100%)",
+          }}
+        />
+      ) : null}
 
       {pillarUrl ? (
         <>
@@ -163,23 +189,27 @@ export function FooterSection() {
         </div>
       ) : null}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 z-[4]"
-        style={{
-          background:
-            "linear-gradient(to bottom, #060a07 0%, transparent 100%)",
-        }}
-      />
+      {isComic ? (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-28 z-[4]"
+            style={{
+              background:
+                "linear-gradient(to bottom, #060a07 0%, transparent 100%)",
+            }}
+          />
 
-      <div
-        aria-hidden="true"
-        className="md:hidden pointer-events-none absolute inset-0 z-[4]"
-        style={{
-          background:
-            "radial-gradient(ellipse 85% 60% at 50% 48%, rgba(6,10,7,0.48) 0%, rgba(6,10,7,0.72) 100%)",
-        }}
-      />
+          <div
+            aria-hidden="true"
+            className="md:hidden pointer-events-none absolute inset-0 z-[4]"
+            style={{
+              background:
+                "radial-gradient(ellipse 85% 60% at 50% 48%, rgba(6,10,7,0.48) 0%, rgba(6,10,7,0.72) 100%)",
+            }}
+          />
+        </>
+      ) : null}
 
       <div className="relative z-[5] flex flex-col pt-16 md:pt-24 pb-8 md:pb-12 px-6 md:px-8 lg:px-12">
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-8 mb-10 items-end">
@@ -188,13 +218,21 @@ export function FooterSection() {
               label={siteConfig.logoAlt}
               className="h-16 w-auto mb-5"
             />
-            <p className="text-xs md:text-sm text-brand-paper/78 font-normal leading-relaxed max-w-[320px] md:max-w-[280px] [text-shadow:0_2px_14px_rgba(3,8,5,0.95)]">
+            <p
+              className={`text-xs md:text-sm text-brand-paper/78 font-normal leading-relaxed max-w-[320px] md:max-w-[280px] ${
+                isComic ? "[text-shadow:0_2px_14px_rgba(3,8,5,0.95)]" : ""
+              }`}
+            >
               {siteConfig.footer.leftDescription}
             </p>
           </div>
 
           <div className="flex flex-col items-center md:items-end text-center md:text-right">
-            <p className="text-xs md:text-sm text-brand-paper/78 font-normal leading-relaxed max-w-[320px] md:max-w-[320px] [text-shadow:0_2px_14px_rgba(3,8,5,0.95)]">
+            <p
+              className={`text-xs md:text-sm text-brand-paper/78 font-normal leading-relaxed max-w-[320px] md:max-w-[320px] ${
+                isComic ? "[text-shadow:0_2px_14px_rgba(3,8,5,0.95)]" : ""
+              }`}
+            >
               {siteConfig.footer.rightDescription}
             </p>
           </div>
@@ -202,7 +240,11 @@ export function FooterSection() {
 
         <div className="max-w-7xl mx-auto w-full pt-5 border-t border-brand-acid/15 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2">
-            <p className="font-mono text-xs text-brand-paper/68 font-normal [text-shadow:0_2px_12px_rgba(3,8,5,0.95)]">
+            <p
+              className={`font-mono text-xs text-brand-paper/68 font-normal ${
+                isComic ? "[text-shadow:0_2px_12px_rgba(3,8,5,0.95)]" : ""
+              }`}
+            >
               {siteConfig.footer.copyright}
             </p>
             <nav
@@ -244,10 +286,19 @@ export function FooterSection() {
         </div>
 
         <div className="max-w-7xl mx-auto w-full pt-12 md:pt-16">
-          <HackathonHubWordmark
-            label="Hackathon Hub NSBM"
-            className="w-full h-auto text-brand-paper/90 select-none"
-          />
+          {siteConfig.footer.showHackathonHubWordmark ? (
+            <HackathonHubWordmark
+              label="Hackathon Hub NSBM"
+              className="w-full h-auto text-brand-paper/90 select-none"
+            />
+          ) : siteConfig.footer.wordmarkText ? (
+            <p
+              aria-hidden="true"
+              className="footer-university-wordmark font-display font-black uppercase tracking-[-0.03em] leading-none text-center text-[clamp(2.25rem,8.5vw,6.75rem)] text-brand-paper/90 select-none"
+            >
+              {siteConfig.footer.wordmarkText}
+            </p>
+          ) : null}
         </div>
       </div>
     </footer>

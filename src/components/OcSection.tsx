@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef } from "react";
-import { siteConfig } from "@/data/site";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useSiteMedia } from "./SiteMediaProvider";
 
 export function OcSection() {
+  const siteConfig = useSiteConfig();
   const { assets, coordinators } = useSiteMedia();
   const sectionBgUrl = assets[siteConfig.oc.bgAssetKey];
   const repeatedMembers = useMemo(

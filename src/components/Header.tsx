@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/data/site";
 import { LatticeMark } from "./LatticeMark";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useTeamSession } from "./TeamSessionProvider";
 
 export function Header() {
+  const siteConfig = useSiteConfig();
   const { status } = useTeamSession();
   const isLoggedIn = status === "authenticated";
   const [visible, setVisible] = useState(true);
@@ -59,7 +60,7 @@ export function Header() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [menuOpen]);
+  }, [menuOpen, siteConfig.nav, siteConfig.registerCta.id]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -107,7 +108,7 @@ export function Header() {
           }`}
         >
           <Link
-            href="/"
+            href={siteConfig.basePath}
             aria-label={siteConfig.logoAlt}
             className="flex items-center group relative z-50 pl-1 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-acid"
             onClick={() => setMenuOpen(false)}
@@ -221,7 +222,7 @@ export function Header() {
         </div>
 
         {menuOpen ? (
-          <div className="absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2.5 p-3.5 rounded-2xl bg-brand-black/92 backdrop-blur-2xl border border-brand-acid/20 shadow-[var(--shadow-elevated)] lg:hidden z-40">
+          <div className="site-header-drawer absolute top-full left-6 right-6 md:left-8 md:right-8 mt-2.5 p-3.5 rounded-2xl bg-brand-black/92 backdrop-blur-2xl border border-brand-acid/20 shadow-[var(--shadow-elevated)] lg:hidden z-40">
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
               {siteConfig.nav.map((item) => {
                 const isActive = activeId === item.id;

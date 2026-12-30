@@ -38,7 +38,7 @@ export function ScrollToTop() {
       type="button"
       aria-label="Scroll to top"
       onClick={scrollToTop}
-      className={`fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[var(--z-floating)] size-12 flex items-center justify-center rounded-full bg-brand-black/85 backdrop-blur-md shadow-[var(--shadow-elevated)] group border border-brand-acid/22 hover:bg-brand-emerald/25 active:scale-95 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-acid ${
+      className={`scroll-to-top fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[var(--z-floating)] size-12 flex items-center justify-center rounded-full bg-brand-black/85 backdrop-blur-md shadow-[var(--shadow-elevated)] group border border-brand-acid/22 hover:bg-brand-emerald/25 active:scale-95 transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-acid ${
         visible
           ? "opacity-100 scale-100 pointer-events-auto"
           : "opacity-0 scale-90 pointer-events-none"

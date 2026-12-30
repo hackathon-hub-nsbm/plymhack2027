@@ -20,6 +20,55 @@
   --foreground: #eef2e8;
   --shadow-soft: 0 10px 28px rgba(3, 8, 5, 0.52);
   --shadow-elevated: 0 20px 48px rgba(3, 8, 5, 0.72);
+  --color-error-text: #f2787c;
+  --lattice-accent: #2ea854;
+  --lattice-ink: #eef2e8;
+  --hero-line2-gradient: linear-gradient(
+    180deg,
+    #a6ec72 0%,
+    #89d957 46%,
+    #229a48 100%
+  );
+  --hero-period-color: #89d957;
+  --hero-bottom-fade: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(6, 10, 7, 0.25) 20%,
+    rgba(6, 10, 7, 0.78) 60%,
+    #060a07 100%
+  );
+  --timeline-rail: rgba(137, 217, 87, 0.16);
+  --timeline-beam: linear-gradient(
+    90deg,
+    transparent,
+    #229a48 48%,
+    #89d957 88%,
+    #eef2e8
+  );
+  --timeline-beam-shadow:
+    rgba(137, 217, 87, 0.55) 0px 0px 20px 5px,
+    rgba(34, 154, 72, 0.25) 0px 0px 40px 10px;
+  --timeline-dot-active: #89d957;
+  --timeline-dot-idle: rgba(137, 217, 87, 0.25);
+  --timeline-dot-shadow-active: 0 0 16px 4px rgba(137, 217, 87, 0.75);
+  --timeline-dot-shadow-idle: 0 0 8px rgba(34, 154, 72, 0.25);
+  --timeline-stem-active: rgba(137, 217, 87, 0.8);
+  --timeline-stem-idle: rgba(137, 217, 87, 0.22);
+  --timeline-final-gradient: linear-gradient(
+    135deg,
+    #eef2e8 15%,
+    #89d957 65%,
+    #229a48 100%
+  );
+  --timeline-final-shadow: drop-shadow(0 0 20px rgba(137, 217, 87, 0.35));
+  --timeline-bottom-fade: linear-gradient(
+    transparent 0%,
+    #060a07 28%,
+    #060a07 100%
+  );
+  --faq-curve-muted: rgba(137, 217, 87, 0.14);
+  --faq-curve-active: #89d957;
+  --faq-curve-glow: drop-shadow(0 0 8px rgba(137, 217, 87, 0.8));
   --z-base: 1;
   --z-content: 20;
   --z-sticky: 30;
@@ -71,9 +120,9 @@
   }
 
   body {
-    color: #eef2e8;
-    background: #060a07;
-    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    color: var(--color-brand-paper);
+    background: var(--color-brand-black);
+    font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -83,8 +132,7 @@
   h2,
   h3,
   h4 {
-    font-family:
-      var(--font-unbounded), var(--font-space-grotesk), system-ui, sans-serif;
+    font-family: var(--font-display);
     font-weight: 800;
     text-wrap: balance;
   }
@@ -891,4 +939,25 @@
   .btn-hero-stroke__arrow {
     transition: none;
   }
+}
+
+[data-theme-mode="university"] .riddler-halftone,
+[data-theme-mode="university"] .riddler-pinstripe {
+  background-image: none;
+}
+
+[data-theme-mode="university"] .comic-float {
+  animation: none;
+}
+
+[data-theme-mode="university"] .font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme-mode="university"] :is(.btn-primary) {
+  animation: none;
+}
+
+[data-theme-mode="university"] :is(.btn-primary)::before {
+  display: none;
 }

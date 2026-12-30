@@ -3,12 +3,14 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { siteConfig } from "@/data/site";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { type SiteMemory, useSiteMedia } from "./SiteMediaProvider";
 
 const MOBILE_INITIAL_INDICES = [3, 0, 1, 4, 7];
 
 export function MemoriesSection() {
+  const siteConfig = useSiteConfig();
+  const isComic = siteConfig.themeMode === "comic";
   const { memories } = useSiteMedia();
   const visibleMemories = memories.filter(
     (item): item is SiteMemory & { url: string } => Boolean(item.url),
@@ -67,7 +69,8 @@ export function MemoriesSection() {
 
   const handleCtaClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    const target = document.getElementById("oc");
+    const targetId = siteConfig.memories.ctaHref.replace(/^#/, "");
+    const target = document.getElementById(targetId);
     if (target) {
       target.scrollIntoView({ behavior: "smooth" });
     }
@@ -81,9 +84,11 @@ export function MemoriesSection() {
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-12 md:mb-14">
           <div className="space-y-3">
-            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/85">
-              Archive
-            </p>
+            {isComic ? (
+              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/85">
+                {siteConfig.memories.eyebrow}
+              </p>
+            ) : null}
             <h2 className="text-[clamp(1.6rem,4.8vw,2.75rem)] md:text-5xl font-black title-gradient tracking-[-0.03em] leading-[1.06]">
               {siteConfig.memories.heading}
             </h2>
@@ -128,9 +133,9 @@ export function MemoriesSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 z-10 bg-gradient-to-t from-brand-black via-brand-black/25 to-transparent opacity-90 md:via-transparent md:opacity-70 md:group-hover:opacity-90 transition-opacity duration-300 pointer-events-none"
+                    className="memory-card-scrim absolute inset-0 z-10 bg-gradient-to-t from-brand-black via-brand-black/25 to-transparent opacity-90 md:via-transparent md:opacity-70 md:group-hover:opacity-90 transition-opacity duration-300 pointer-events-none"
                   />
-                  <div className="absolute inset-0 z-20 flex flex-col justify-end p-4 md:p-6 transition-all duration-300 opacity-100 translate-y-0 md:opacity-0 md:translate-y-3 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus-visible:opacity-100 md:group-focus-visible:translate-y-0">
+                  <div className="memory-card-caption absolute inset-0 z-20 flex flex-col justify-end p-4 md:p-6 transition-all duration-300 opacity-100 translate-y-0 md:opacity-0 md:translate-y-3 md:group-hover:opacity-100 md:group-hover:translate-y-0 md:group-focus-visible:opacity-100 md:group-focus-visible:translate-y-0">
                     <h3 className="text-base md:text-lg font-extrabold text-brand-paper mb-1 leading-tight">
                       {item.title}
                     </h3>
@@ -163,10 +168,10 @@ export function MemoriesSection() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 z-10 bg-gradient-to-t from-brand-black/95 via-brand-black/40 to-transparent pointer-events-none"
+                    className="memory-card-scrim absolute inset-0 z-10 bg-gradient-to-t from-brand-black/95 via-brand-black/40 to-transparent pointer-events-none"
                   />
                   <div
-                    className={`absolute inset-0 z-20 flex flex-col justify-end ${
+                    className={`memory-card-caption absolute inset-0 z-20 flex flex-col justify-end ${
                       idx === 0 ? "p-4" : "p-2.5"
                     }`}
                   >
@@ -226,7 +231,9 @@ export function MemoriesSection() {
               role="dialog"
               aria-modal="true"
               aria-label={lightboxItem.title}
-              className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-brand-black/95 backdrop-blur-sm p-4"
+              data-country={siteConfig.country}
+              data-theme-mode={siteConfig.themeMode}
+              className="memory-lightbox fixed inset-0 z-[var(--z-modal)] flex items-center justify-center bg-brand-black/95 backdrop-blur-sm p-4"
             >
               <button
                 type="button"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { siteConfig } from "@/data/site";
+import { useSiteConfig } from "./SiteConfigProvider";
 
 function wrapOffset(offset: number, span: number): number {
   if (span <= 0) return 0;
@@ -47,6 +47,7 @@ function MarqueeStrip({
 }
 
 export function VelocityMarqueeSection() {
+  const siteConfig = useSiteConfig();
   const sectionRef = useRef<HTMLElement | null>(null);
   const topTrackRef = useRef<HTMLDivElement | null>(null);
   const bottomTrackRef = useRef<HTMLDivElement | null>(null);
@@ -149,7 +150,7 @@ export function VelocityMarqueeSection() {
     <section
       ref={sectionRef}
       aria-label="PlymHack highlights"
-      className="relative w-full overflow-hidden bg-brand-black border-y border-brand-acid/12 py-12 sm:py-14 md:py-18 z-10 select-none"
+      className="velocity-marquee relative w-full overflow-hidden bg-brand-black border-y border-brand-acid/12 py-12 sm:py-14 md:py-18 z-10 select-none"
     >
       <div className="flex flex-col gap-3 sm:gap-4 md:gap-5">
         <div className="overflow-hidden">

@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/data/site";
+import { useSiteConfig } from "./SiteConfigProvider";
 import { useSiteMedia } from "./SiteMediaProvider";
+import { CountryFaqSidePanel } from "./themes/CountrySlots";
 
 function RiddlerCipherTarget({ compact = false }: { compact?: boolean }) {
   return (
@@ -44,8 +45,12 @@ function RiddlerCipherTarget({ compact = false }: { compact?: boolean }) {
 }
 
 export function FaqSection() {
+  const siteConfig = useSiteConfig();
+  const isComic = siteConfig.themeMode === "comic";
   const { assets } = useSiteMedia();
-  const characterUrl = assets[siteConfig.faq.characterAssetKey];
+  const characterUrl = isComic
+    ? assets[siteConfig.faq.characterAssetKey]
+    : null;
 
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [curveOffsets, setCurveOffsets] = useState<number[]>(() =>
@@ -73,9 +78,10 @@ export function FaqSection() {
     });
 
     setCurveOffsets(nextOffsets);
-  }, []);
+  }, [siteConfig.faq.items]);
 
   useEffect(() => {
+    if (!isComic) return;
     recalcCurves();
     const timer = window.setTimeout(recalcCurves, 320);
     window.addEventListener("resize", recalcCurves);
@@ -83,14 +89,16 @@ export function FaqSection() {
       window.clearTimeout(timer);
       window.removeEventListener("resize", recalcCurves);
     };
-  }, [recalcCurves]);
+  }, [isComic, recalcCurves]);
 
   const toggleIndex = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx));
-    window.requestAnimationFrame(() => {
-      recalcCurves();
-      window.setTimeout(recalcCurves, 320);
-    });
+    if (isComic) {
+      window.requestAnimationFrame(() => {
+        recalcCurves();
+        window.setTimeout(recalcCurves, 320);
+      });
+    }
   };
 
   return (
@@ -100,16 +108,20 @@ export function FaqSection() {
     >
       <div className="max-w-7xl mx-auto px-6 md:px-8 lg:px-12 relative z-20">
         <div className="text-left mb-10 md:mb-14 space-y-3">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/85">
-            Answers
-          </p>
+          {isComic ? (
+            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-brand-acid/85">
+              {siteConfig.faq.eyebrow}
+            </p>
+          ) : null}
           <h2 className="text-[clamp(1.6rem,4.8vw,2.75rem)] md:text-5xl font-black title-gradient tracking-[-0.03em] leading-[1.06]">
             {siteConfig.faq.heading}
           </h2>
         </div>
 
         <div className="hidden lg:grid grid-cols-12 gap-12 items-start min-h-[500px]">
-          <div className="col-span-6 flex flex-col gap-3.5 relative z-20 py-4">
+          <div
+            className={`${isComic ? "col-span-6" : "col-span-7"} flex flex-col gap-3.5 relative z-20 py-4`}
+          >
             {siteConfig.faq.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               const deltaY = curveOffsets[idx] ?? item.curveY;
@@ -123,41 +135,43 @@ export function FaqSection() {
                   }}
                   className="relative"
                 >
-                  <div
-                    aria-hidden="true"
-                    className="hidden lg:block absolute top-[38px] left-[98%] w-[400px] pointer-events-none z-0"
-                  >
-                    <svg
+                  {isComic ? (
+                    <div
                       aria-hidden="true"
-                      width="400"
-                      height="2"
-                      className="overflow-visible absolute top-0 left-0"
+                      className="hidden lg:block absolute top-[38px] left-[98%] w-[400px] pointer-events-none z-0"
                     >
-                      <path
-                        d={pathD}
-                        fill="none"
-                        stroke="rgba(137,217,87,0.14)"
-                        strokeWidth="1.5"
-                      />
-                      <path
-                        d={pathD}
-                        fill="none"
-                        stroke="#89D957"
-                        strokeWidth="2.5"
-                        strokeDasharray="1000"
-                        strokeDashoffset={isOpen ? 0 : 1000}
-                        style={{
-                          filter: "drop-shadow(0 0 8px rgba(137,217,87,0.8))",
-                          transition: "stroke-dashoffset 0.7s ease-out",
-                        }}
-                      />
-                    </svg>
-                  </div>
+                      <svg
+                        aria-hidden="true"
+                        width="400"
+                        height="2"
+                        className="overflow-visible absolute top-0 left-0"
+                      >
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke="var(--faq-curve-muted)"
+                          strokeWidth="1.5"
+                        />
+                        <path
+                          d={pathD}
+                          fill="none"
+                          stroke="var(--faq-curve-active)"
+                          strokeWidth="2.5"
+                          strokeDasharray="1000"
+                          strokeDashoffset={isOpen ? 0 : 1000}
+                          style={{
+                            filter: "var(--faq-curve-glow)",
+                            transition: "stroke-dashoffset 0.7s ease-out",
+                          }}
+                        />
+                      </svg>
+                    </div>
+                  ) : null}
 
                   <div
-                    className={`relative overflow-hidden rounded-2xl border transition-all duration-300 backdrop-blur-md z-10 ${
+                    className={`faq-item-card relative overflow-hidden rounded-2xl border transition-all duration-300 backdrop-blur-md z-10 ${
                       isOpen
-                        ? "bg-brand-panel/90 border-brand-acid/45 shadow-[inset_0_1px_0_rgba(238,242,232,0.1),0_0_30px_rgba(34,154,72,0.18)]"
+                        ? "faq-item-card--open bg-brand-panel/90 border-brand-acid/45 shadow-[inset_0_1px_0_rgba(238,242,232,0.1),0_0_30px_rgba(34,154,72,0.18)]"
                         : "bg-brand-paper/[0.02] border-brand-acid/14 hover:bg-brand-panel/55 hover:border-brand-acid/25"
                     }`}
                   >
@@ -172,9 +186,9 @@ export function FaqSection() {
                       </span>
 
                       <span
-                        className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
+                        className={`faq-chevron w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
                           isOpen
-                            ? "bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(137,217,87,0.5)]"
+                            ? "faq-chevron--open bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(137,217,87,0.5)]"
                             : "bg-brand-paper/5 text-brand-paper/60"
                         }`}
                       >
@@ -213,39 +227,54 @@ export function FaqSection() {
             })}
           </div>
 
-          <div className="col-span-6 relative flex justify-center items-center h-full z-30 pointer-events-none pt-14">
-            <div ref={targetRef} className="w-full flex justify-center">
-              {characterUrl ? (
-                <Image
-                  src={characterUrl}
-                  alt="PlymHack FAQ artwork"
-                  width={600}
-                  height={720}
-                  className="max-w-[580px] w-full h-auto drop-shadow-[0_0_50px_rgba(137,217,87,0.2)] comic-float animate-[float_6s_ease-in-out_infinite]"
-                />
-              ) : (
-                <RiddlerCipherTarget />
-              )}
-            </div>
+          <div
+            className={`${
+              isComic
+                ? "col-span-6 relative flex justify-center items-center h-full z-30 pointer-events-none pt-14"
+                : "col-span-5 sticky top-28 z-20 py-4"
+            }`}
+          >
+            {isComic ? (
+              <div ref={targetRef} className="w-full flex justify-center">
+                {characterUrl ? (
+                  <Image
+                    src={characterUrl}
+                    alt="PlymHack FAQ artwork"
+                    width={600}
+                    height={720}
+                    className="max-w-[580px] w-full h-auto drop-shadow-[0_0_50px_rgba(137,217,87,0.2)] comic-float animate-[float_6s_ease-in-out_infinite]"
+                  />
+                ) : (
+                  <RiddlerCipherTarget />
+                )}
+              </div>
+            ) : (
+              <CountryFaqSidePanel
+                country={siteConfig.country}
+                card={siteConfig.faq.campusCard}
+              />
+            )}
           </div>
         </div>
 
         <div className="lg:hidden flex flex-col gap-10 relative z-20">
-          <div className="pointer-events-none">
-            {characterUrl ? (
-              <div className="max-w-[300px] mx-auto">
-                <Image
-                  src={characterUrl}
-                  alt="PlymHack FAQ artwork"
-                  width={300}
-                  height={360}
-                  className="w-full h-auto drop-shadow-[0_0_20px_rgba(137,217,87,0.18)] comic-float animate-[float_6s_ease-in-out_infinite]"
-                />
-              </div>
-            ) : (
-              <RiddlerCipherTarget compact />
-            )}
-          </div>
+          {isComic ? (
+            <div className="pointer-events-none">
+              {characterUrl ? (
+                <div className="max-w-[300px] mx-auto">
+                  <Image
+                    src={characterUrl}
+                    alt="PlymHack FAQ artwork"
+                    width={300}
+                    height={360}
+                    className="w-full h-auto drop-shadow-[0_0_20px_rgba(137,217,87,0.18)] comic-float animate-[float_6s_ease-in-out_infinite]"
+                  />
+                </div>
+              ) : (
+                <RiddlerCipherTarget compact />
+              )}
+            </div>
+          ) : null}
 
           <div className="flex flex-col gap-3 w-full">
             {siteConfig.faq.items.map((item, idx) => {
@@ -253,9 +282,9 @@ export function FaqSection() {
               return (
                 <div
                   key={`mobile-${item.question}`}
-                  className={`rounded-2xl border transition-all duration-300 backdrop-blur-md ${
+                  className={`faq-item-card rounded-2xl border transition-all duration-300 backdrop-blur-md ${
                     isOpen
-                      ? "bg-brand-panel/85 border-brand-acid/40"
+                      ? "faq-item-card--open bg-brand-panel/85 border-brand-acid/40"
                       : "bg-brand-paper/[0.02] border-brand-acid/14"
                   }`}
                 >
@@ -270,9 +299,9 @@ export function FaqSection() {
                     </span>
 
                     <span
-                      className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
+                      className={`faq-chevron w-8 h-8 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${
                         isOpen
-                          ? "bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(137,217,87,0.5)]"
+                          ? "faq-chevron--open bg-brand-acid text-brand-black rotate-180 shadow-[0_0_15px_rgba(137,217,87,0.5)]"
                           : "bg-brand-paper/5 text-brand-paper/60"
                       }`}
                     >
@@ -309,6 +338,13 @@ export function FaqSection() {
               );
             })}
           </div>
+
+          {!isComic && siteConfig.faq.campusCard ? (
+            <CountryFaqSidePanel
+              country={siteConfig.country}
+              card={siteConfig.faq.campusCard}
+            />
+          ) : null}
         </div>
       </div>
     </section>
