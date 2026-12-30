@@ -65,6 +65,23 @@ function readNonEmptyString(
   return trimmed.length > 0 ? trimmed : null;
 }
 
+type CountryCode = "uk" | "lk" | "eg" | "my" | "pk";
+
+const VALID_COUNTRIES: readonly CountryCode[] = ["uk", "lk", "eg", "my", "pk"];
+
+function readOptionalCountry(
+  obj: Record<string, unknown>,
+): CountryCode | undefined {
+  const value = obj.country;
+  if (typeof value !== "string") {
+    return undefined;
+  }
+  const normalized = value.trim().toLowerCase();
+  return (VALID_COUNTRIES as readonly string[]).includes(normalized)
+    ? (normalized as CountryCode)
+    : undefined;
+}
+
 type ParsedMember = {
   role: "leader" | "member";
   name: string;
@@ -193,6 +210,7 @@ http.route({
     const grantTokenHash = readNonEmptyString(body, "grantTokenHash");
     const teamName = readNonEmptyString(body, "teamName");
     const university = readNonEmptyString(body, "university");
+    const country = readOptionalCountry(body);
     const sessionTokenHash = readNonEmptyString(body, "sessionTokenHash");
     const members = parseMembers(body.members);
 
@@ -213,6 +231,7 @@ http.route({
         grantTokenHash,
         teamName,
         university,
+        ...(country ? { country } : {}),
         members,
         candidateTeamCodes,
         sessionTokenHash,

@@ -1,3 +1,4 @@
+import { resolveCountryFromHeader } from "@/lib/country";
 import { sendRegistrationConfirmationEmail } from "@/lib/loops";
 import {
   DEVPOST_SUBMISSION_URL,
@@ -87,12 +88,17 @@ export async function POST(request: Request) {
   const rawSessionToken = generateRandomTokenHex(32);
   const sessionTokenHash = await sha256Hex(rawSessionToken);
 
+  const resolvedCountry =
+    validated.data.country ??
+    resolveCountryFromHeader(request.headers.get("cf-ipcountry"));
+
   const completeResult = await callConvexBridge<CompleteBridgeResponse>(
     "/internal/registration/complete",
     {
       grantTokenHash,
       teamName: validated.data.teamName,
       university: validated.data.university,
+      country: resolvedCountry,
       members: validated.data.members,
       sessionTokenHash,
     },

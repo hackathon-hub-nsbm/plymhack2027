@@ -2,6 +2,7 @@ import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import type { Id } from "./_generated/dataModel";
 import { action, internalQuery } from "./_generated/server";
+import { countryCodeValidator } from "./schema";
 
 const EMBEDDING_DIMENSIONS = 768;
 
@@ -51,6 +52,7 @@ export const searchChunks = action({
     embedding: v.array(v.float64()),
     limit: v.optional(v.number()),
     documentId: v.optional(v.string()),
+    country: v.optional(countryCodeValidator),
   },
   returns: v.array(
     v.object({
@@ -71,11 +73,25 @@ export const searchChunks = action({
 
     const limit = Math.min(Math.max(Math.floor(args.limit ?? 5), 1), 10);
     const documentId = args.documentId;
-    const hits = await ctx.vectorSearch("knowledgeChunks", "by_embedding", {
-      vector: args.embedding,
-      limit,
-      ...(documentId ? { filter: (q) => q.eq("documentId", documentId) } : {}),
-    });
+    const targetCountry = args.country;
+
+    let hits = targetCountry
+      ? await ctx.vectorSearch("knowledgeChunks", "by_embedding", {
+          vector: args.embedding,
+          limit,
+          filter: (q) => q.eq("country", targetCountry),
+        })
+      : [];
+
+    if (hits.length === 0) {
+      hits = await ctx.vectorSearch("knowledgeChunks", "by_embedding", {
+        vector: args.embedding,
+        limit,
+        ...(documentId
+          ? { filter: (q) => q.eq("documentId", documentId) }
+          : {}),
+      });
+    }
 
     if (hits.length === 0) {
       return [];

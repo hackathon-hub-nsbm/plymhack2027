@@ -2,6 +2,11 @@ import { api } from "@convex/_generated/api";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { fetchAction } from "convex/nextjs";
 import {
+  type CountryCode,
+  normalizeCountryCode,
+  resolveCountryFromHeader,
+} from "@/lib/country";
+import {
   buildSystemPrompt,
   type ChatTurn,
   DEFAULT_EMBEDDING_MODEL,
@@ -133,6 +138,14 @@ export async function POST(request: Request) {
     );
   }
 
+  const bodyCountry =
+    body && typeof body === "object" && "country" in body
+      ? normalizeCountryCode((body as { country?: unknown }).country)
+      : null;
+  const country: CountryCode =
+    bodyCountry ??
+    resolveCountryFromHeader(request.headers.get("cf-ipcountry"));
+
   const envRecord = cfEnv as Record<string, unknown> | null;
   const geminiApiKey = readEnvVar("GEMINI_API_KEY", envRecord);
   const groqApiKey = readEnvVar("GROQ_API_KEY", envRecord);
@@ -159,12 +172,13 @@ export async function POST(request: Request) {
     const chunks = await fetchAction(api.knowledge.searchChunks, {
       embedding: queryEmbedding,
       limit: 5,
+      country,
     });
 
     const relevantChunks = chunks.filter(
       (chunk) => chunk.score >= MIN_CHUNK_SCORE,
     );
-    const systemPrompt = buildSystemPrompt(relevantChunks);
+    const systemPrompt = buildSystemPrompt(relevantChunks, country);
     const reply = await generateGroqReply(
       messages,
       systemPrompt,
@@ -174,10 +188,16 @@ export async function POST(request: Request) {
 
     return Response.json({ reply });
   } catch (error) {
+    const assistantLabel =
+      country === "lk"
+        ? "Enigma AI"
+        : country === "uk" || country === "eg"
+          ? "PlymHack Assistant"
+          : "PlymHack AI";
     if (error instanceof UpstreamApiError && error.status === 429) {
       return Response.json(
         {
-          error: "Enigma AI is busy right now. Try again in a moment.",
+          error: `${assistantLabel} is busy right now. Try again in a moment.`,
         },
         { status: 429 },
       );
@@ -185,7 +205,7 @@ export async function POST(request: Request) {
 
     return Response.json(
       {
-        error: "Enigma AI could not answer right now. Try again in a moment.",
+        error: `${assistantLabel} could not answer right now. Try again in a moment.`,
       },
       { status: 502 },
     );

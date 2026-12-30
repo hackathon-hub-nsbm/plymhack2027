@@ -1,6 +1,19 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
+export const countryCodeValidator = v.union(
+  v.literal("uk"),
+  v.literal("lk"),
+  v.literal("eg"),
+  v.literal("my"),
+  v.literal("pk"),
+);
+
+export const mediaScopeValidator = v.union(
+  v.literal("global"),
+  countryCodeValidator,
+);
+
 export const assetCategoryValidator = v.union(
   v.literal("brand"),
   v.literal("hero"),
@@ -29,9 +42,11 @@ export default defineSchema({
     storageId: v.union(v.id("_storage"), v.null()),
     alt: v.string(),
     contentType: v.union(v.string(), v.null()),
+    country: v.optional(mediaScopeValidator),
   })
     .index("by_key", ["key"])
-    .index("by_category", ["category"]),
+    .index("by_category", ["category"])
+    .index("by_country_and_key", ["country", "key"]),
 
   memories: defineTable({
     slug: v.string(),
@@ -40,9 +55,11 @@ export default defineSchema({
     caption: v.string(),
     featuredDesktop: v.boolean(),
     storageId: v.id("_storage"),
+    country: v.optional(mediaScopeValidator),
   })
     .index("by_slug", ["slug"])
-    .index("by_order", ["order"]),
+    .index("by_order", ["order"])
+    .index("by_country_and_order", ["country", "order"]),
 
   coordinators: defineTable({
     slug: v.string(),
@@ -53,9 +70,11 @@ export default defineSchema({
     phone: v.union(v.string(), v.null()),
     instagramUrl: v.string(),
     storageId: v.id("_storage"),
+    country: v.optional(mediaScopeValidator),
   })
     .index("by_slug", ["slug"])
-    .index("by_order", ["order"]),
+    .index("by_order", ["order"])
+    .index("by_country_and_order", ["country", "order"]),
 
   knowledgeChunks: defineTable({
     documentId: v.string(),
@@ -64,12 +83,13 @@ export default defineSchema({
     section: v.union(v.string(), v.null()),
     text: v.string(),
     embedding: v.array(v.float64()),
+    country: v.optional(mediaScopeValidator),
   })
     .index("by_documentId", ["documentId"])
     .vectorIndex("by_embedding", {
       vectorField: "embedding",
       dimensions: 768,
-      filterFields: ["documentId"],
+      filterFields: ["documentId", "country"],
     }),
 
   teams: defineTable({
@@ -77,6 +97,7 @@ export default defineSchema({
     teamName: v.string(),
     teamNameLower: v.string(),
     university: v.string(),
+    country: v.optional(countryCodeValidator),
     leaderEmail: v.string(),
     members: v.array(teamMemberValidator),
     createdAt: v.number(),
@@ -84,7 +105,8 @@ export default defineSchema({
   })
     .index("by_teamCode", ["teamCode"])
     .index("by_leaderEmail", ["leaderEmail"])
-    .index("by_teamNameLower", ["teamNameLower"]),
+    .index("by_teamNameLower", ["teamNameLower"])
+    .index("by_country", ["country"]),
 
   emailVerifications: defineTable({
     email: v.string(),

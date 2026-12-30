@@ -2,7 +2,7 @@ import { v } from "convex/values";
 import type { Doc } from "./_generated/dataModel";
 import { internalMutation, internalQuery } from "./_generated/server";
 import { rateLimiter } from "./rateLimits";
-import { teamMemberValidator } from "./schema";
+import { countryCodeValidator, teamMemberValidator } from "./schema";
 
 const OTP_TTL_MS = 15 * 60 * 1000;
 const GRANT_TTL_MS = 30 * 60 * 1000;
@@ -13,6 +13,7 @@ const publicTeamValidator = v.object({
   teamCode: v.string(),
   teamName: v.string(),
   university: v.string(),
+  country: v.optional(countryCodeValidator),
   leaderEmail: v.string(),
   members: v.array(teamMemberValidator),
   createdAt: v.number(),
@@ -24,6 +25,7 @@ function toPublicTeam(doc: Doc<"teams">) {
     teamCode: doc.teamCode,
     teamName: doc.teamName,
     university: doc.university,
+    ...(doc.country ? { country: doc.country } : {}),
     leaderEmail: doc.leaderEmail,
     members: doc.members,
     createdAt: doc.createdAt,
@@ -324,6 +326,7 @@ export const completeRegistration = internalMutation({
     grantTokenHash: v.string(),
     teamName: v.string(),
     university: v.string(),
+    country: v.optional(countryCodeValidator),
     members: v.array(teamMemberValidator),
     candidateTeamCodes: v.array(v.string()),
     sessionTokenHash: v.string(),
@@ -438,6 +441,7 @@ export const completeRegistration = internalMutation({
       teamName,
       teamNameLower,
       university: args.university.trim(),
+      ...(args.country ? { country: args.country } : {}),
       leaderEmail,
       members: normalizedMembers,
       createdAt: now,

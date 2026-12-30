@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { query } from "./_generated/server";
+import { countryCodeValidator } from "./schema";
 
 const memoryItemValidator = v.object({
   slug: v.string(),
@@ -22,21 +23,37 @@ const coordinatorItemValidator = v.object({
 });
 
 export const getSiteMedia = query({
-  args: {},
+  args: {
+    country: v.optional(countryCodeValidator),
+  },
   returns: v.object({
     assets: v.record(v.string(), v.union(v.string(), v.null())),
     memories: v.array(memoryItemValidator),
     coordinators: v.array(coordinatorItemValidator),
   }),
-  handler: async (ctx) => {
+  handler: async (ctx, args) => {
+    const targetCountry = args.country ?? "lk";
+
     const [assetRows, memoryRows, coordinatorRows] = await Promise.all([
-      ctx.db.query("siteAssets").withIndex("by_key").take(100),
-      ctx.db.query("memories").withIndex("by_order").order("asc").take(50),
-      ctx.db.query("coordinators").withIndex("by_order").order("asc").take(50),
+      ctx.db.query("siteAssets").withIndex("by_key").take(200),
+      ctx.db.query("memories").withIndex("by_order").order("asc").take(100),
+      ctx.db.query("coordinators").withIndex("by_order").order("asc").take(100),
     ]);
 
+    const selectedAssetRows = new Map<string, (typeof assetRows)[number]>();
+    for (const row of assetRows) {
+      if (row.country === undefined || row.country === "global") {
+        selectedAssetRows.set(row.key, row);
+      }
+    }
+    for (const row of assetRows) {
+      if (row.country === targetCountry) {
+        selectedAssetRows.set(row.key, row);
+      }
+    }
+
     const resolvedAssets = await Promise.all(
-      assetRows.map(async (row) => {
+      Array.from(selectedAssetRows.values()).map(async (row) => {
         const url = row.storageId
           ? await ctx.storage.getUrl(row.storageId)
           : null;
@@ -49,8 +66,18 @@ export const getSiteMedia = query({
       assets[key] = url;
     }
 
+    const countryMemories = memoryRows.filter(
+      (row) => row.country === targetCountry,
+    );
+    const activeMemories =
+      countryMemories.length > 0
+        ? countryMemories
+        : memoryRows.filter(
+            (row) => row.country === undefined || row.country === "global",
+          );
+
     const memories = await Promise.all(
-      memoryRows.map(async (row) => ({
+      activeMemories.slice(0, 50).map(async (row) => ({
         slug: row.slug,
         order: row.order,
         title: row.title,
@@ -60,8 +87,18 @@ export const getSiteMedia = query({
       })),
     );
 
+    const countryCoordinators = coordinatorRows.filter(
+      (row) => row.country === targetCountry,
+    );
+    const activeCoordinators =
+      countryCoordinators.length > 0
+        ? countryCoordinators
+        : coordinatorRows.filter(
+            (row) => row.country === undefined || row.country === "global",
+          );
+
     const coordinators = await Promise.all(
-      coordinatorRows.map(async (row) => ({
+      activeCoordinators.slice(0, 50).map(async (row) => ({
         slug: row.slug,
         order: row.order,
         name: row.name,
@@ -90,7 +127,7 @@ export const getAssetByKey = query({
     const row = await ctx.db
       .query("siteAssets")
       .withIndex("by_key", (q) => q.eq("key", args.key))
-      .unique();
+      .first();
     if (!row?.storageId) {
       return null;
     }

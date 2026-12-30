@@ -1,3 +1,5 @@
+import { type CountryCode, normalizeCountryCode } from "@/lib/country";
+
 export const DEVPOST_SUBMISSION_URL = "https://plymhack-2027.devpost.com/";
 export const MIN_TEAM_MEMBERS = 3;
 export const MAX_TEAM_MEMBERS = 4;
@@ -14,6 +16,7 @@ export interface PublicTeam {
   teamCode: string;
   teamName: string;
   university: string;
+  country?: CountryCode;
   leaderEmail: string;
   members: TeamMember[];
   createdAt: number;
@@ -23,6 +26,7 @@ export interface PublicTeam {
 export interface TeamPayloadInput {
   teamName: string;
   university: string;
+  country?: CountryCode;
   members: TeamMember[];
 }
 
@@ -78,6 +82,7 @@ export function validateTeamPayload(
     typeof record.teamName === "string" ? record.teamName.trim() : "";
   const university =
     typeof record.university === "string" ? record.university.trim() : "";
+  const country = normalizeCountryCode(record.country) ?? undefined;
 
   if (teamName.length < 2 || teamName.length > 60) {
     return {
@@ -169,6 +174,7 @@ export function validateTeamPayload(
     data: {
       teamName,
       university,
+      ...(country ? { country } : {}),
       members,
     },
   };
