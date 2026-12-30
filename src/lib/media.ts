@@ -4,5 +4,9 @@ import { cache } from "react";
 import type { CountryCode } from "@/lib/country";
 
 export const loadPreloadedSiteMedia = cache(async (country: CountryCode) => {
-  return await preloadQuery(api.media.getSiteMedia, { country });
+  try {
+    return await preloadQuery(api.media.getSiteMedia, { country });
+  } catch {
+    return await preloadQuery(api.media.getSiteMedia, {});
+  }
 });

@@ -14,6 +14,7 @@ import {
   embedTextWithGemini,
   generateGroqReply,
   MIN_CHUNK_SCORE,
+  type RetrievedChunk,
   UpstreamApiError,
 } from "@/lib/rag";
 
@@ -169,11 +170,19 @@ export async function POST(request: Request) {
       embeddingModel,
     );
 
-    const chunks = await fetchAction(api.knowledge.searchChunks, {
-      embedding: queryEmbedding,
-      limit: 5,
-      country,
-    });
+    let chunks: RetrievedChunk[];
+    try {
+      chunks = await fetchAction(api.knowledge.searchChunks, {
+        embedding: queryEmbedding,
+        limit: 5,
+        country,
+      });
+    } catch {
+      chunks = await fetchAction(api.knowledge.searchChunks, {
+        embedding: queryEmbedding,
+        limit: 5,
+      });
+    }
 
     const relevantChunks = chunks.filter(
       (chunk) => chunk.score >= MIN_CHUNK_SCORE,
